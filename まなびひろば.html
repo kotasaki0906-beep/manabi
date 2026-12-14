@@ -233,7 +233,29 @@ body{background-color:#fff7e8;background-image:radial-gradient(rgba(214,170,100,
 .uc.off .uc-main{cursor:default}
 .uc-badge{font-size:clamp(12px,1.8vmin,15px);background:#fff;color:#8a8090;border-radius:999px;padding:4px 12px}
 .foot-note{text-align:center;font-size:clamp(12px,1.8vmin,15px);color:var(--sub)}
-@media (orientation:portrait){.pg-home .h-grid{grid-template-columns:1fr;max-height:none}.pg-home .sc-deco{font-size:clamp(120px,22vmin,200px)}}
+/* v3：横長カード・すき間広め */
+.pg{gap:clamp(14px,2.6vmin,26px)}
+.u-rows,.u-row{gap:clamp(16px,3vmin,30px)}
+.h-grid,.h-row{gap:clamp(18px,3.4vmin,36px)}
+.h-grid{max-height:370px}
+@media (orientation:landscape){.pg-home .seg{margin-top:auto}.pg-home .h-row{margin-bottom:auto}}
+.uc-main{flex-direction:row;justify-content:flex-start;gap:clamp(14px,2.4vmin,24px);padding:clamp(16px,2.4vmin,24px) clamp(18px,3vmin,30px) 0}
+.uc-txt{align-items:flex-start;text-align:left}
+.ring{position:relative;top:auto;right:auto;margin-left:auto}
+.uc-foot{justify-content:flex-end;padding:10px clamp(18px,3vmin,30px) clamp(14px,2.2vmin,20px)}
+.uc-foot>span:empty{display:none}
+.u-row.c1 .uc-main{padding:14px clamp(18px,3vmin,30px)}
+.u-row.c1 .uc-foot{padding:14px clamp(18px,3vmin,30px) 14px 0}
+@media (orientation:portrait){
+ .pg-home .h-grid{grid-template-columns:1fr;max-height:none}
+ .pg-home .sc{display:grid;grid-template-columns:auto 1fr;align-content:center;justify-items:start;column-gap:clamp(28px,6vmin,56px);row-gap:clamp(4px,1vmin,10px);padding:24px clamp(32px,6vmin,60px)}
+ .pg-home .sc::before{display:none}
+ .pg-home .sc-art{grid-row:1/span 5;grid-column:1;align-self:center;width:clamp(110px,18vmin,150px);height:clamp(110px,18vmin,150px);font-size:clamp(56px,9vmin,80px);box-shadow:0 0 0 16px var(--l),0 0 0 22px rgba(255,255,255,.8)}
+ .pg-home .sc>*:not(.sc-art):not(.sc-deco){grid-column:2}
+ .pg-home .sc-t{margin-top:0}
+ .pg-home .meter{width:100%;max-width:320px}
+ .pg-home .sc-deco{font-size:clamp(120px,22vmin,200px)}
+}
 @media (max-width:640px){.u-row{flex-direction:column}.h-grid,.h-row,.pick-g{grid-template-columns:1fr}.hd-sp{display:none}.u-row.c1 .uc{flex-direction:column}}
 </style>
 </head>
@@ -568,7 +590,7 @@ function home(){
      :'<div class="mini none"><span class="mini-ic">✨</span><span class="mini-b"><span class="mini-l">にがて もんだい</span><span class="mini-v sm">いまは ないよ</span></span></div>')+
    '</div></div>');
 }
-function splitRows(n){if(n<=2)return [n];if(n===3)return [1,1,1];if(n===4)return [2,2];var cols=window.innerHeight>window.innerWidth?2:(n>=7?4:3),r=Math.ceil(n/cols),a=[],base=Math.floor(n/r),ex=n%r;for(var i=0;i<r;i++)a.push(base+(i<ex?1:0));return a;}
+function splitRows(n){var a0=[];if(window.innerHeight>window.innerWidth||n===3){for(var k=0;k<n;k++)a0.push(1);return a0;}var cols=2,r=Math.ceil(n/cols),a=[],base=Math.floor(n/r),ex=n%r;for(var i=0;i<r;i++)a.push(base+(i<ex?1:0));return a;}
 function ring(p){return '<span class="ring'+(p===null?' new':'')+'" style="--p:'+(p||0)+'"><b>'+(p===null?'NEW':p+'%')+'</b></span>';}
 function showSubj(subj){
   view=function(){showSubj(subj);};
