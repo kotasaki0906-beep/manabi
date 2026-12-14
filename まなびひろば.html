@@ -149,6 +149,92 @@ h2{font-size:clamp(24px,4vmin,40px)}
 .res .btn{font-size:clamp(20px,4vmin,40px);padding:2vmin 4vmin}
 .kgrid{grid-template-columns:repeat(auto-fill,minmax(clamp(60px,10vmin,100px),1fr))}
 .kg{font-size:clamp(30px,5.5vmin,56px)}
+/* ===== デザイン v2（ホーム・単元えらび） ===== */
+:root{--math:#3b82f6;--math-d:#2563c9;--math-l:#e6f0ff;--jp:#ec5a78;--jp-d:#c93d5c;--jp-l:#ffe8ee;--ink:#3a3340;--sub:#8a8090;--sh:0 6px 0 rgba(120,90,40,.12),0 12px 26px rgba(120,90,40,.08)}
+body{background-color:#fff7e8;background-image:radial-gradient(rgba(214,170,100,.2) 1.5px,transparent 1.7px);background-size:24px 24px;color:var(--ink)}
+.pg{width:100%;max-width:1100px;margin:0 auto;flex:1;display:flex;flex-direction:column;gap:clamp(10px,2vmin,20px)}
+.hd{display:flex;align-items:center;gap:12px;min-height:52px}
+.hd-c{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(22px,3.4vmin,32px);font-weight:900}
+.hd-c small{font-size:.5em;color:var(--sub);background:#fff;border-radius:999px;padding:4px 12px;margin-left:4px;font-weight:bold}
+.hd-ic{display:inline-flex;width:1.6em;height:1.6em;align-items:center;justify-content:center;border-radius:14px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.hd-sp{width:120px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#ffd36b,#ff9f6b);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 0 #e78a4f}
+.logo-t{font-size:clamp(22px,3.2vmin,30px);font-weight:900;letter-spacing:2px}
+.icbtn{width:52px;height:52px;border-radius:16px;border:none;background:#fff;font-size:24px;box-shadow:0 4px 0 rgba(0,0,0,.08);cursor:pointer}
+.back{border:none;background:#fff;border-radius:14px;padding:10px 0;width:120px;font-size:clamp(15px,2.2vmin,20px);font-weight:bold;box-shadow:0 4px 0 rgba(0,0,0,.08);cursor:pointer}
+.icbtn:active,.back:active,.sc:active,.uc-main:active,.mixbar:active,.mini.weak:active,.pill:active,.seg-b:active,.pk:active{transform:translateY(3px)}
+.seg{align-self:center;display:flex;background:#fff;border-radius:999px;padding:5px;box-shadow:0 4px 0 rgba(0,0,0,.06)}
+.seg-b{border:none;background:none;border-radius:999px;padding:10px clamp(18px,3.2vmin,34px);font-size:clamp(16px,2.4vmin,22px);font-weight:bold;color:var(--sub);cursor:pointer}
+.seg-b.on{background:linear-gradient(135deg,#ffc15e,#ff9b4a);color:#fff;box-shadow:0 3px 0 #e07f35}
+.greet{text-align:center;font-size:clamp(15px,2.3vmin,21px);color:var(--sub);font-weight:bold;margin-top:-4px}
+.h-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.4vmin,26px);min-height:0;max-height:440px}
+.sc{position:relative;overflow:hidden;border:none;border-radius:30px;background:#fff;box-shadow:var(--sh);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1vmin,10px);padding:clamp(14px,2.6vmin,28px);color:var(--ink)}
+.sc::before{content:"";position:absolute;left:0;right:0;top:0;height:42%;background:var(--l);border-radius:0 0 50% 50%/0 0 34% 34%}
+.sc>*:not(.sc-deco){position:relative}
+.sc-math,.is-math{--c:var(--math);--d:var(--math-d);--l:var(--math-l)}
+.sc-jp,.is-jp{--c:var(--jp);--d:var(--jp-d);--l:var(--jp-l)}
+.sc-deco{position:absolute;right:-14px;bottom:-22px;font-size:clamp(90px,17vmin,160px);opacity:.08;transform:rotate(-12deg)}
+.sc-art{width:clamp(76px,13vmin,116px);height:clamp(76px,13vmin,116px);border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(40px,7vmin,62px);box-shadow:0 0 0 7px rgba(255,255,255,.7),0 8px 18px rgba(0,0,0,.08)}
+.sc-t{font-size:clamp(26px,4.4vmin,40px);font-weight:900;color:var(--c);letter-spacing:4px;margin-top:6px}
+.sc-s{font-size:clamp(13px,2vmin,17px);color:var(--sub)}
+.meter{display:block;width:62%;max-width:280px;height:10px;border-radius:5px;background:#f0ebe4;overflow:hidden;margin-top:4px}
+.meter span{display:block;height:100%;background:var(--c);border-radius:5px}
+.sc-m{font-size:clamp(12px,1.9vmin,16px);color:var(--sub)}
+.sc-go{margin-top:8px;background:var(--c);color:#fff;font-weight:bold;font-size:clamp(16px,2.4vmin,21px);padding:10px 28px;border-radius:999px;box-shadow:0 4px 0 var(--d)}
+.h-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.4vmin,26px)}
+.mini{display:flex;align-items:center;gap:14px;background:#fff;border:none;border-radius:22px;padding:clamp(10px,1.8vmin,16px) 18px;box-shadow:0 4px 0 rgba(0,0,0,.06);text-align:left;color:var(--ink)}
+.mini-ic{width:50px;height:50px;border-radius:15px;background:#fff3dc;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.mini-b{display:flex;flex-direction:column;flex:1}
+.mini-l{font-size:clamp(12px,1.9vmin,15px);color:var(--sub)}
+.mini-v{font-size:clamp(22px,3.4vmin,30px);font-weight:900}
+.mini-v.sm{font-size:clamp(16px,2.4vmin,20px)}
+.mini-v small{font-size:.5em;color:var(--sub)}
+.mini.weak{cursor:pointer;background:linear-gradient(135deg,#fff 40%,#fff1dc)}
+.mini.weak .mini-ic{background:#ffe2c2}
+.mini-go{background:#ff9b4a;color:#fff;font-weight:bold;border-radius:999px;padding:8px 18px;font-size:clamp(14px,2vmin,18px);box-shadow:0 3px 0 #e07f35}
+.mini.none .mini-ic{background:#f1efff}
+.pick{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vmin}
+.pick-q{font-size:clamp(24px,4vmin,38px);font-weight:900}
+.pick-g{display:grid;grid-template-columns:1fr 1fr;gap:3vmin;width:100%;max-width:760px}
+.pk{border:none;border-radius:30px;background:#fff;box-shadow:var(--sh);padding:4vmin 2vmin;display:flex;flex-direction:column;align-items:center;gap:1.5vmin;cursor:pointer}
+.pk-e{font-size:clamp(56px,10vmin,96px)}
+.pk-t{font-size:clamp(22px,3.6vmin,34px);font-weight:900;color:var(--ink)}
+.mixbar{display:flex;align-items:center;gap:16px;border:none;border-radius:22px;padding:clamp(10px,1.8vmin,16px) 20px;background:linear-gradient(120deg,var(--c),var(--d));color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.14);cursor:pointer;text-align:left}
+.mix-ic{width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0}
+.mix-t{flex:1;display:flex;flex-direction:column;font-size:clamp(20px,3vmin,28px);font-weight:900;letter-spacing:1px}
+.mix-t small{font-size:clamp(12px,1.9vmin,16px);font-weight:normal;opacity:.92;letter-spacing:0}
+.mix-go{background:#fff;color:var(--d);font-weight:bold;padding:9px 22px;border-radius:999px;font-size:clamp(15px,2.2vmin,20px)}
+.u-rows{flex:1;display:flex;flex-direction:column;gap:clamp(10px,2vmin,18px);min-height:0}
+.u-row{flex:1;display:flex;gap:clamp(10px,2vmin,18px);min-height:0}
+.uc{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;background:#fff;border-radius:26px;box-shadow:var(--sh);overflow:hidden}
+.uc::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--c)}
+.uc-main{flex:1;position:relative;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.2vmin,12px);padding:clamp(14px,2vmin,22px) 14px 4px;color:var(--ink);min-height:0}
+.uc-ic{width:clamp(58px,10vmin,92px);height:clamp(58px,10vmin,92px);border-radius:26px;background:var(--l);color:var(--d);display:flex;align-items:center;justify-content:center;font-size:clamp(30px,5.4vmin,50px);font-weight:900;flex-shrink:0}
+.uc-txt{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.uc-name{font-size:clamp(18px,3vmin,28px);font-weight:900;line-height:1.25}
+.uc-meta{font-size:clamp(12px,1.8vmin,15px);color:var(--sub)}
+.ring{position:absolute;top:16px;right:14px;width:clamp(48px,7vmin,62px);height:clamp(48px,7vmin,62px);border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#f0ebe4 0);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ring::before{content:"";position:absolute;top:6px;left:6px;right:6px;bottom:6px;border-radius:50%;background:#fff}
+.ring b{position:relative;font-size:clamp(11px,1.7vmin,14px);color:var(--d)}
+.ring.new{background:#ffe9a8}.ring.new b{color:#b57b00}
+.uc-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px 14px;flex-wrap:wrap}
+.pill{border:none;border-radius:999px;padding:8px 14px;font-size:clamp(12px,1.8vmin,15px);font-weight:bold;background:var(--l);color:var(--d);cursor:pointer}
+.pill.ghost{background:#f3f0ec;color:#8a8090}
+.u-row.c1 .uc{flex-direction:row}
+.u-row.c1 .uc-main{flex-direction:row;justify-content:flex-start;gap:22px;padding:14px 26px}
+.u-row.c1 .uc-txt{align-items:flex-start;text-align:left}
+.u-row.c1 .ring{position:relative;top:auto;right:auto;margin-left:auto}
+.u-row.c1 .uc-foot{flex-direction:column;justify-content:center;align-items:stretch;padding:14px 22px 14px 0;flex-wrap:nowrap}
+.uc.off{background:#f6f3ef;box-shadow:0 4px 0 rgba(0,0,0,.05)}
+.uc.off::before{background:#d6cfc7}
+.uc.off .uc-ic{filter:grayscale(1);opacity:.55}
+.uc.off .uc-name{color:#a59da8}
+.uc.off .uc-main{cursor:default}
+.uc-badge{font-size:clamp(12px,1.8vmin,15px);background:#fff;color:#8a8090;border-radius:999px;padding:4px 12px}
+.foot-note{text-align:center;font-size:clamp(12px,1.8vmin,15px);color:var(--sub)}
+@media (orientation:portrait){.pg-home .h-grid{grid-template-columns:1fr;max-height:none}.pg-home .sc-deco{font-size:clamp(120px,22vmin,200px)}}
+@media (max-width:640px){.u-row{flex-direction:column}.h-grid,.h-row,.pick-g{grid-template-columns:1fr}.hd-sp{display:none}.u-row.c1 .uc{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -457,28 +543,49 @@ function hanamaru(){
 var app, view=function(){home();}, Q=null;
 function render(h){app.innerHTML=h;window.scrollTo(0,0);}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function subjSummary(g,subj){var n=0,ok=0;UNITS[g][subj].forEach(function(u){var s=S.stats[g+':'+u.id];if(s){n+=s.n;ok+=s.ok;}});return {n:n,rate:n?Math.round(ok/n*100):null};}
+function hd(left,center,right){return '<header class="hd">'+left+'<div class="hd-c">'+center+'</div>'+right+'</header>';}
+var LOGO='<div class="logo"><span class="logo-mark">🌈</span><span class="logo-t">まなびひろば</span></div>';
 function home(){
   view=home;
-  if(!S.grade){render('<div class="homewrap"><div class="top"><h1>🌈 まなびひろば</h1></div><h2>なんねんせい？</h2><div class="subjects"><button class="btn subj math" data-a="grade" data-v="1"><span class="em">🐣</span><br>1ねんせい</button><button class="btn subj jp" data-a="grade" data-v="4"><span class="em">🦊</span><br>4ねんせい</button></div></div>');return;}
+  if(!S.grade){
+    render('<div class="pg">'+hd(LOGO,'','')+'<div class="pick"><div class="pick-q">なんねんせい？</div><div class="pick-g">'+
+     '<button class="pk" data-a="grade" data-v="1"><span class="pk-e">🐣</span><span class="pk-t">1ねんせい</span></button>'+
+     '<button class="pk" data-a="grade" data-v="4"><span class="pk-e">🦊</span><span class="pk-t">4ねんせい</span></button></div></div></div>');return;}
   var g=S.grade,w=(S.weak[g]||[]).length,td=S.days[g+':'+today()]||0;
-  render('<div class="homewrap"><div class="top"><h1>🌈 まなびひろば</h1><button class="btn sm" data-a="settings">⚙️ せってい</button></div>'+
-   '<div class="tabs"><button class="tab'+(g===1?' on':'')+'" data-a="grade" data-v="1">🐣 1ねんせい</button><button class="tab'+(g===4?' on':'')+'" data-a="grade" data-v="4">🦊 4ねんせい</button></div>'+
-   '<div class="subjects"><button class="btn subj math" data-a="subj" data-v="math"><span class="em">🔢</span><br>さんすう</button><button class="btn subj jp" data-a="subj" data-v="jp"><span class="em">📖</span><br>こくご</button></div>'+
-   (w?'<button class="btn wide blue" data-a="start" data-v="weak">💪 にがて もんだいに ちょうせん（'+w+'もん）</button>':'')+
-   '<div class="info">きょう といた もんだい：<b>'+td+'</b> もん</div></div>');
+  var card=function(subj,emo,title){var us=UNITS[g][subj],sm=subjSummary(g,subj),off=us.filter(function(u){return isHidden(uKey(g,u.id));}).length;
+    return '<button class="sc sc-'+subj+'" data-a="subj" data-v="'+subj+'"><span class="sc-deco">'+emo+'</span><span class="sc-art">'+emo+'</span>'+
+      '<span class="sc-t">'+title+'</span><span class="sc-s">'+us.length+'つの たんげん'+(off?'（おやすみ '+off+'）':'')+'</span>'+
+      '<span class="meter"><span style="width:'+(sm.rate||0)+'%"></span></span><span class="sc-m">'+(sm.rate===null?'まだ はじめていないよ':'せいかいりつ '+sm.rate+'%・'+sm.n+'もん')+'</span>'+
+      '<span class="sc-go">はじめる ▶</span></button>';};
+  var greet=td===0?'きょうも いっしょに がんばろう！':td<20?'いいちょうし！ その まま つづけよう':'すごい！ きょうは たくさん がんばったね';
+  render('<div class="pg pg-home">'+hd(LOGO,'','<button class="icbtn" data-a="settings" aria-label="せってい">⚙️</button>')+
+   '<div class="seg"><button class="seg-b'+(g===1?' on':'')+'" data-a="grade" data-v="1">🐣 1ねんせい</button><button class="seg-b'+(g===4?' on':'')+'" data-a="grade" data-v="4">🦊 4ねんせい</button></div>'+
+   '<div class="greet">'+greet+'</div>'+
+   '<div class="h-grid">'+card('math','🔢','さんすう')+card('jp','📖','こくご')+'</div>'+
+   '<div class="h-row"><div class="mini"><span class="mini-ic">📅</span><span class="mini-b"><span class="mini-l">きょう といた もんだい</span><span class="mini-v">'+td+'<small> もん</small></span></span></div>'+
+   (w?'<button class="mini weak" data-a="start" data-v="weak"><span class="mini-ic">💪</span><span class="mini-b"><span class="mini-l">にがて もんだい</span><span class="mini-v">'+w+'<small> もん</small></span></span><span class="mini-go">ちょうせん ▶</span></button>'
+     :'<div class="mini none"><span class="mini-ic">✨</span><span class="mini-b"><span class="mini-l">にがて もんだい</span><span class="mini-v sm">いまは ないよ</span></span></div>')+
+   '</div></div>');
 }
+function splitRows(n){if(n<=2)return [n];if(n===3)return [1,1,1];if(n===4)return [2,2];var cols=window.innerHeight>window.innerWidth?2:(n>=7?4:3),r=Math.ceil(n/cols),a=[],base=Math.floor(n/r),ex=n%r;for(var i=0;i<r;i++)a.push(base+(i<ex?1:0));return a;}
+function ring(p){return '<span class="ring'+(p===null?' new':'')+'" style="--p:'+(p||0)+'"><b>'+(p===null?'NEW':p+'%')+'</b></span>';}
 function showSubj(subj){
   view=function(){showSubj(subj);};
-  var g=S.grade,us=UNITS[g][subj],h='<div class="top"><button class="btn sm" data-a="home">◀ もどる</button><h1>'+(subj==='math'?'🔢 さんすう':'📖 こくご')+'</h1></div>';
-  h+='<div class="units"><div class="unit mix"><button class="ubtn" data-a="start" data-v="mix:'+subj+'"><span class="ui">🎲</span><span class="un">ミックス<small>ならった ところから ぜんぶ</small></span></button></div>';
-  us.forEach(function(u){
+  var g=S.grade,us=UNITS[g][subj],t=subj==='math'?['🔢','さんすう']:['📖','こくご'];
+  var h='<div class="pg is-'+subj+'">'+hd('<button class="back" data-a="home">◀ もどる</button>','<span class="hd-ic">'+t[0]+'</span>'+t[1]+'<small>'+g+'ねんせい</small>','<span class="hd-sp"></span>')+
+   '<button class="mixbar" data-a="start" data-v="mix:'+subj+'"><span class="mix-ic">🎲</span><span class="mix-t">ミックス<small>ならった たんげんから ランダムに 10もん</small></span><span class="mix-go">スタート ▶</span></button><div class="u-rows">';
+  var cards=us.map(function(u){
     var key=uKey(g,u.id),st=S.stats[g+':'+u.id];
-    if(isHidden(key)){h+='<div class="unit off"><div class="ubtn"><span class="ui">'+u.icon+'</span><span class="un">'+u.name+'<small>まだ ならっていない（あと'+daysLeft(key)+'にちで もどります）</small></span></div><div class="uacts"><button class="btn sm" data-a="unhide" data-v="'+key+'">もどす</button></div></div>';return;}
+    if(isHidden(key))return '<div class="uc off"><div class="uc-main"><span class="uc-ic">'+u.icon+'</span><span class="uc-txt"><span class="uc-name">'+u.name+'</span><span class="uc-badge">😴 おやすみ中・あと'+daysLeft(key)+'にち</span></span></div><div class="uc-foot"><span></span><button class="pill" data-a="unhide" data-v="'+key+'">もどす</button></div></div>';
     var hc=u.items?u.items.filter(function(x){return isHidden(u.tag+x.k);}).length:0;
-    h+='<div class="unit"><button class="ubtn" data-a="start" data-v="unit:'+u.id+'"><span class="ui">'+u.icon+'</span><span class="un">'+u.name+'<small>'+(st?st.n+'もん・せいかい '+Math.round(st.ok/st.n*100)+'%':'まだ やっていません')+(hc?'／おやすみ中の字 '+hc:'')+'</small></span></button>'+
-       '<div class="uacts">'+(u.items?'<button class="btn sm" data-a="kpick" data-v="'+u.id+'">字を えらぶ</button>':'')+'<button class="btn sm gray" data-a="hideU" data-v="'+u.id+'">まだ ならってない</button></div></div>';
+    var rate=st?Math.round(st.ok/st.n*100):null;
+    return '<div class="uc"><button class="uc-main" data-a="start" data-v="unit:'+u.id+'"><span class="uc-ic">'+u.icon+'</span><span class="uc-txt"><span class="uc-name">'+u.name+'</span>'+
+      '<span class="uc-meta">'+(st?st.n+'もん といた':'まだ やっていないよ')+(hc?'・おやすみの字 '+hc:'')+'</span></span>'+ring(rate)+'</button>'+
+      '<div class="uc-foot">'+(u.items?'<button class="pill" data-a="kpick" data-v="'+u.id+'">📝 字を えらぶ</button>':'<span></span>')+'<button class="pill ghost" data-a="hideU" data-v="'+u.id+'">🙈 まだ ならってない</button></div></div>';
   });
-  render(h+'</div><div class="info note">「まだ ならってない」を おすと、その たんげんは 1しゅうかん でなくなります。</div>');
+  var i=0;splitRows(cards.length).forEach(function(c){h+='<div class="u-row c'+c+'">'+cards.slice(i,i+c).join('')+'</div>';i+=c;});
+  render(h+'</div><div class="foot-note">「まだ ならってない」を おすと、その たんげんは 1しゅうかん おやすみに なります</div></div>');
 }
 function kpick(id){
   view=function(){kpick(id);};
@@ -613,6 +720,7 @@ if(typeof document!=='undefined'&&document.getElementById('app')){
   app=document.getElementById('app');load();
   document.addEventListener('click',function(e){var el=e.target.closest('[data-a]');if(!el)return;initAudio();var a=el.getAttribute('data-a');if(ACT[a])ACT[a](el.getAttribute('data-v'),el);});
   home();
+  var rt=null;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(document.querySelector('.u-rows'))view();},200);});
 }
 </script>
 </body>
