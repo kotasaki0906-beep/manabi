@@ -521,7 +521,52 @@ body{background-color:#fff7e8;background-image:radial-gradient(rgba(214,170,100,
 .emo-row.nb{white-space:nowrap;font-size:clamp(28px,min(6vmin,5vw),52px)}
 .ang.gph{max-height:44vh}
 @media (orientation:portrait){.ang.gph{max-height:min(32vh,380px)}}
-</style>
+
+/* ① 読み上げ */
+.qtool.spk{background:#ede6ff;color:#5b3fc4;box-shadow:0 4px 0 #cfc2f5}
+/* ② バックアップ */
+.bk-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.bk-in{position:relative;overflow:hidden;cursor:pointer;display:inline-flex;align-items:center}
+.bk-in input{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.bk-ta{width:100%;height:90px;margin-top:10px;font-size:12px;border-radius:10px;border:2px solid #ddd;padding:6px}
+/* ③ ごほうび */
+.mini.rw{cursor:pointer;background:linear-gradient(135deg,#fff 40%,#fff1e6)}
+.mini.rw .mini-ic{background:#ffe3cc}
+.mini.rw .mini-go{background:#ff8a3d;box-shadow:0 3px 0 #d96a22}
+.mini.rw:active{transform:translateY(3px)}
+.rw-ns{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin-top:10px}
+.rw-n{background:#fff4d6;color:#8a5a00;border-radius:999px;padding:6px 16px;font-weight:900;font-size:clamp(14px,2.3vmin,20px)}
+.rw-n.bd{background:#ffe8f0;color:#b02a5b}
+.pg-rw{gap:clamp(12px,2vmin,20px)}
+.pg-rw .hd-c{font-size:clamp(18px,3vmin,30px)}
+.r-top.rw-top{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rw-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(12px,2vmin,20px);align-items:start}
+.cl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,.7vmin,6px)}
+.cl-w{text-align:center;font-size:clamp(11px,1.6vmin,14px);font-weight:900;color:#8a8090}
+.cl-w.su{color:#e05a5a}.cl-w.sa{color:#3d7bd6}
+.cl-d{position:relative;aspect-ratio:1/1;border-radius:12px;background:#f6f2ec;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;overflow:hidden}
+.cl-d.em{background:none}
+.cl-d b{position:absolute;top:3px;left:6px;font-size:clamp(10px,1.4vmin,13px);color:#a59da8}
+.cl-d i{font-style:normal;font-size:clamp(20px,3.6vmin,34px);line-height:1}
+.cl-d small{font-size:clamp(9px,1.3vmin,12px);font-weight:900;color:#ff8a3d;line-height:1.15;text-align:center;margin-top:8px}
+.cl-d.st{background:#fff1e0}
+.cl-d.now{box-shadow:inset 0 0 0 3px #ff8a3d}
+.bds{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(96px,14vmin,130px),1fr));gap:clamp(6px,1.2vmin,10px)}
+.bd{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:clamp(8px,1.4vmin,12px) 4px;border-radius:16px;background:#f4f1ee;min-width:0}
+.bd-e{font-size:clamp(26px,4.6vmin,42px);line-height:1.1;filter:grayscale(1);opacity:.45}
+.bd-n{font-weight:900;font-size:clamp(12px,1.8vmin,15px);color:#a59da8}
+.bd-c{font-size:clamp(10px,1.4vmin,12px);color:#a59da8;line-height:1.3}
+.bd.got{background:linear-gradient(160deg,#fff8e1,#ffe9c7);box-shadow:0 3px 0 #f1d39a}
+.bd.got .bd-e{filter:none;opacity:1}.bd.got .bd-n{color:#6b4500}.bd.got .bd-c{color:#b07a1a}
+@media (orientation:portrait),(max-width:900px){.rw-main{grid-template-columns:1fr}}
+@media (max-width:640px){.r-top.rw-top{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.res.has-rw{padding-top:8px}
+.res.has-rw .hm{width:clamp(90px,17vmin,190px);height:clamp(90px,17vmin,190px)}
+.res.has-rw .stars{font-size:clamp(32px,6.5vmin,72px)}
+.res.has-rw .score{font-size:clamp(44px,10vmin,110px);line-height:1.1}
+.res.has-rw .q-main{font-size:clamp(18px,3.6vmin,38px)}
+.res .btn.rwb{background:#fff1e0;color:#b25a12}
+@media (orientation:portrait){.cl-d{aspect-ratio:auto;height:clamp(44px,6.4vh,74px)}}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -2093,13 +2138,14 @@ function home(){
    '<div class="seg">'+GRADES.map(function(i){return '<button class="seg-b'+(g===i?' on':'')+'" data-a="grade" data-v="'+i+'"><span class="seg-e">'+GEMO[i]+'</span>'+i+'{年|ねん}</button>';}).join('')+'</div>'+
    '<div class="greet">'+greet+'</div>'+
    '<div class="h-grid n'+ss.length+'">'+ss.map(card).join('')+'</div>'+
-   '<div class="h-row"><div class="mini"><span class="mini-ic">📅</span><span class="mini-b"><span class="mini-l">{今日|きょう} {解|と}いた {問題|もんだい}</span><span class="mini-v">'+td+'<small> {問|もん}</small></span></span></div>'+
+   '<div class="h-row">'+rwMini()+
    (w?'<button class="mini weak" data-a="start" data-v="weak"><span class="mini-ic">💪</span><span class="mini-b"><span class="mini-l">{苦手|にがて} {問題|もんだい}</span><span class="mini-v">'+w+'<small> {問|もん}</small></span></span><span class="mini-go">ちょうせん ▶</span></button>'
      :'<div class="mini none"><span class="mini-ic">✨</span><span class="mini-b"><span class="mini-l">{苦手|にがて} {問題|もんだい}</span><span class="mini-v sm">いまは ないよ</span></span></div>')+
    '<button class="mini rec" data-a="rec"><span class="mini-ic">📊</span><span class="mini-b"><span class="mini-l">がんばりの {記録|きろく}</span><span class="mini-v sm">グラフで {見|み}る</span></span><span class="mini-go">▶</span></button>'+
    '<button class="mini free" data-a="wbFree"><span class="mini-ic">🎨</span><span class="mini-b"><span class="mini-l">ホワイトボード</span><span class="mini-v sm">じゆうちょう</span></span><span class="mini-go">▶</span></button>'+
    '</div></div>');
 }
+function rwMini(){var n=dayTotal(today()),ok=n>=STAMP_N;return '<button class="mini rw" data-a="rwd"><span class="mini-ic">'+(ok?'💮':'📅')+'</span><span class="mini-b"><span class="mini-l">{今日|きょう}の スタンプ</span><span class="mini-v">'+(ok?'ゲット<small> '+n+'{問|もん}</small>':n+'<small> / '+STAMP_N+'{問|もん}</small>')+'</span></span><span class="mini-go">▶</span></button>';}
 function splitRows(n){var W=window.innerWidth,port=window.innerHeight>W,cols=port?(n>=7&&W>=700?2:1):(n===3?1:n>=7&&W>=900?3:2);
   if(cols===1){var a0=[];for(var k=0;k<n;k++)a0.push(1);return a0;}var r=Math.ceil(n/cols),a=[],base=Math.floor(n/r),ex=n%r;for(var i=0;i<r;i++)a.push(base+(i<ex?1:0));return a;}
 function ring(p){return '<span class="ring'+(p===null?' new':'')+'" style="--p:'+(p||0)+'"><b>'+(p===null?'NEW':p+'%')+'</b></span>';}
@@ -2157,6 +2203,7 @@ function settings(){
   var cu=curUser();
   if(cu)h+='<div class="set"><h3>つかう ひと</h3><div class="hrow"><span class="set-u"><span class="set-ui">'+cu.icon+'</span>'+nm()+'</span><span><button class="btn sm" data-a="pedit" data-v="'+cu.id+'">✏️ なまえと アイコン</button> <button class="btn sm" data-a="who">👥 きりかえ・ふやす</button></span></div></div>';
   h+='<div class="set"><h3>{音|おと}</h3><button class="btn sm" data-a="sound">'+(S.sound?'🔊 オン（タップで オフ）':'🔇 オフ（タップで オン）')+'</button></div>';
+  if(TTS)h+='<div class="set"><h3>{読|よ}みあげ</h3><button class="btn sm" data-a="autoRead">'+(S.autoRead?'🔊 {問題|もんだい}が {出|で}たら {自動|じどう}で {読|よ}む：オン':'🔈 {問題|もんだい}が {出|で}たら {自動|じどう}で {読|よ}む：オフ')+'</button><div class="note">{問題|もんだい}の {画面|がめん}の「🔊 よむ」で いつでも {読|よ}めます（{漢字|かんじ}の {読|よ}みの {問題|もんだい}では {出|で}ません）</div></div>';
   h+='<div class="set"><h3>お{休|やす}み{中|ちゅう}（まだ {習|なら}っていない）</h3>';
   var ks=Object.keys(S.hidden).filter(isHidden);
   if(!ks.length)h+='<div class="note">ありません</div>';
@@ -2164,6 +2211,7 @@ function settings(){
     h+='<div class="hrow"><span>'+hideLabel(k)+'（あと'+daysLeft(k)+'{日|にち}）</span><button class="btn sm" data-a="unhide" data-v="'+esc(k)+'">もどす</button></div>';});
   h+='</div><div class="set"><h3>{記録|きろく}</h3><div class="note">{記録|きろく}は この タブレットの ブラウザに {保存|ほぞん}されます。ブラウザの「{履歴|りれき}とWebサイトデータ」を {消|け}すと、{記録|きろく}も {消|き}えます。</div><br>'+
     '<button class="btn sm gray" data-a="reset" data-v="'+S.grade+'">'+S.grade+'{年生|ねんせい}の {記録|きろく}を {消|け}す</button></div>';
+  h+=bkSection();
   render(h);
 }
 
@@ -2255,8 +2303,9 @@ function drawQ(){
   Q.hl=0;
   render('<div class="qwrap"><div class="qtop"><button class="btn sm" data-a="quit">✕ やめる</button><div class="prog">'+(Q.i+1)+' / '+Q.n+'</div><div class="uname">'+(Q.mode==='weak'?'💪 {苦手|にがて} ':'')+u.icon+' '+u.name+'</div></div>'+
     '<div class="qbody"><div class="qleft"><div class="bar"><div style="width:'+(Q.i/Q.n*100)+'%"></div></div><div class="qcard">'+q.prompt+'<div class="hintbox" id="hintbox" hidden></div></div></div><div class="qright">'+a+'</div></div>'+
-    '<div class="qfoot"><div class="qtools"><button class="qtool hint" id="hintbtn" data-a="hint">💡 ヒント</button><button class="qtool wbt" data-a="wb">✏️ かく</button></div>'+
+    '<div class="qfoot"><div class="qtools">'+(canSpeak(q)?'<button class="qtool spk" data-a="speak">🔊 よむ</button>':'')+'<button class="qtool hint" id="hintbtn" data-a="hint">💡 ヒント</button><button class="qtool wbt" data-a="wb">✏️ かく</button></div>'+
     '<button class="link" data-a="qhide">🙈 '+(isSub?'この しゅるいは':isItem?'この {字|じ}は':'この {単元|たんげん}は')+' まだ {習|なら}ってない</button></div></div>');
+  if(S.autoRead)speakQ();
 }
 function showHint(){
   var q=Q.cur,box=document.getElementById('hintbox'),btn=document.getElementById('hintbtn');if(!q||!box||Q.locked)return;
@@ -2275,7 +2324,7 @@ function checkNum(inp,ans){
   var b=parseFloat(inp);return !isNaN(b)&&Math.abs(parseFloat(ans)-b)<1e-9;
 }
 function judge(ok){
-  var q=Q.cur,g=Q.g;Q.locked=true;
+  var q=Q.cur,g=Q.g;Q.locked=true;ttsStop();
   var hinted=ok&&Q.hl>0;
   var sk=g+':'+q.u,st=S.stats[sk]||{n:0,ok:0};st.n++;if(ok)st.ok+=hinted?0.5:1;st.r=((st.r||'')+(hinted?'h':ok?'1':'0')).slice(-10);S.stats[sk]=st;
   var dk=g+':'+today();S.days[dk]=(S.days[dk]||0)+1;
@@ -2292,10 +2341,10 @@ function judge(ok){
   document.body.appendChild(d);
 }
 function result(){
-  var r=Q.score/Q.n,st=r===1?3:r>=.7?2:r>=.4?1:0;
+  var r=Q.score/Q.n,st=r===1?3:r>=.7?2:r>=.4?1:0;if(r===1&&Q.n>=5){S.perf=(S.perf||0)+1;save();}var rwn=rwNote();
   var msg=r===1?nmc()+'{全問|ぜんもん} {正解|せいかい}！すごい！':r>=.7?nmc()+'よく がんばりました！':r>=.4?nmc()+'もう すこし！ その {調子|ちょうし}！':nmc()+'もう{一度|いちど} やってみよう！';
-  render('<div class="res">'+(r>=.7?hanamaru():'')+'<div class="stars">'+'⭐'.repeat(st)+'☆'.repeat(3-st)+'</div><div class="score">'+Q.score+' / '+Q.n+'</div><div class="q-main">'+msg+'</div><br>'+
-    '<button class="btn pri" data-a="start" data-v="'+Q.v+'">もう{一度|いちど}</button>&nbsp;&nbsp;<button class="btn" data-a="'+(Q.subj?'subj':'home')+'" data-v="'+(Q.subj||'')+'">メニューへ</button></div>');
+  render('<div class="res'+(rwn?' has-rw':'')+'">'+(r>=.7?hanamaru():'')+'<div class="stars">'+'⭐'.repeat(st)+'☆'.repeat(3-st)+'</div><div class="score">'+Q.score+' / '+Q.n+'</div><div class="q-main">'+msg+'</div>'+rwn+'<br>'+
+    '<button class="btn pri" data-a="start" data-v="'+Q.v+'">もう{一度|いちど}</button>&nbsp;&nbsp;<button class="btn" data-a="'+(Q.subj?'subj':'home')+'" data-v="'+(Q.subj||'')+'">メニューへ</button>'+(rwn?'&nbsp;&nbsp;<button class="btn rwb" data-a="rwd">🏆 ごほうび</button>':'')+'</div>');
 }
 
 /* ========== 操作 ========== */
@@ -2454,6 +2503,108 @@ ACT.wbGrid=function(v,el){WB.grid=!WB.grid;WB.el.querySelector('.wb-area').class
 ACT.wbClr=function(){if(!WB.strokes.length)return;if(!confirm(J('かいた ものを ぜんぶ {消|け}しますか？')))return;WB.strokes=[];wbRedraw();};
 ACT.wbClose=function(){if(WB&&WB.q)wbClose(false);else wbClose(true);};
 if(typeof window!=='undefined')window.addEventListener('resize',function(){if(WB&&!WB.el.hidden)setTimeout(wbFit,120);});
+
+
+/* ========== ① 読み上げ ========== */
+var TTS=(typeof window!=='undefined'&&window.speechSynthesis&&typeof SpeechSynthesisUtterance!=='undefined')?window.speechSynthesis:null;
+function canSpeak(q){if(!TTS||!q)return false;var u=unitById(Q.g,q.u);return !!u&&!u.items&&u.id!=='g3romaji';}
+function ttsStop(){try{if(TTS)TTS.cancel();}catch(e){}}
+function speakText(t){if(!TTS||!t)return;ttsStop();var ut=new SpeechSynthesisUtterance(t);ut.lang='ja-JP';ut.rate=0.9;
+  var vs=TTS.getVoices().filter(function(v){return /^ja/i.test(v.lang);});if(vs.length)ut.voice=vs[0];TTS.speak(ut);}
+function qSpeech(){var c=document.querySelector('.qcard');if(!c)return '';var n=c.cloneNode(true);
+  var rm=function(sel){[].forEach.call(n.querySelectorAll(sel),function(x){x.parentNode.removeChild(x);});};
+  rm('.hintbox');rm('svg');rm('rt');rm('table');
+  [].forEach.call(n.querySelectorAll('.fr'),function(x){var s=x.children;if(s.length>1)x.textContent=' '+s[1].textContent+'ぶんの'+s[0].textContent+' ';});
+  [].forEach.call(n.querySelectorAll('.blank'),function(x){if(/^[\s　]*[？?][\s　]*$/.test(x.textContent))x.textContent=' なに ';});
+  [].forEach.call(n.querySelectorAll('br,div'),function(x){x.insertAdjacentText('beforebegin','、');});
+  var t=n.textContent;
+  t=t.replace(/[\uD83C-\uD83E][\uDC00-\uDFFF]|[☀-➿]|️|‍/g,' ')
+   .replace(/＝\s*[？?]/g,' は いくつ？').replace(/[＋+]/g,' たす ').replace(/−/g,' ひく ').replace(/×/g,' かける ').replace(/÷/g,' わる ').replace(/＝/g,' は ')
+   .replace(/□/g,'しかく').replace(/○/g,'まる').replace(/(、\s*)+/g,'、').replace(/^[、\s]+/,'');
+  return t;}
+function speakQ(){if(Q&&Q.cur&&canSpeak(Q.cur))speakText(qSpeech());}
+
+/* ========== ② きろくの バックアップ ========== */
+function bkObj(){save();return {app:'manabi',v:1,at:today(),users:U.list.map(function(u){var d=null;try{d=JSON.parse(localStorage.getItem(udk(u.id)));}catch(e){}return {name:u.name,icon:u.icon,suf:u.suf,data:d};})};}
+function bkMark(){U.bk=today();saveU();}
+function bkFile(){var o=bkObj(),txt=JSON.stringify(o);
+  try{var b=new Blob([txt],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='manabi_kiroku_'+o.at+'.json';document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.parentNode.removeChild(a);},1500);bkMark();settings();}
+  catch(e){alert(J('ファイルに {保存|ほぞん}できませんでした。「コードを コピー」を {使|つか}ってください'));}}
+function bkCode(){var c='MNB1:'+btoa(unescape(encodeURIComponent(JSON.stringify(bkObj()))));
+  var done=function(){bkMark();alert(J('コードを コピーしました。メモアプリなどに はりつけて {保存|ほぞん}してください'));settings();};
+  var fb=function(){var ta=document.getElementById('bk-ta');if(ta){ta.hidden=false;ta.value=c;ta.focus();ta.select();try{document.execCommand('copy');done();return;}catch(e){}}
+    alert(J('{下|した}の わくの コードを {長|なが}おしして コピーしてください'));bkMark();};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c).then(done,fb);else fb();}
+function bkApply(txt){var o;
+  try{txt=String(txt).trim();if(txt.indexOf('MNB1:')===0)txt=decodeURIComponent(escape(atob(txt.slice(5))));o=JSON.parse(txt);}catch(e){o=null;}
+  if(!o||o.app!=='manabi'||!o.users||!o.users.length){alert(J('バックアップの {形|かたち}では ありません。もう{一度|いちど} たしかめてください'));return;}
+  var names=o.users.map(function(u){return u.icon+' '+u.name+(u.suf||'');}).join('、');
+  if(!confirm(J(o.at+' の {記録|きろく}を {読|よ}みこみます。\n'+names+'\n\nおなじ {名前|なまえ}の {人|ひと}の {記録|きろく}は、バックアップの {内容|ないよう}に {入|い}れかわります。よろしいですか？')))return;
+  o.users.forEach(function(b,i){if(!b||!b.name)return;var ex=null;U.list.forEach(function(u){if(u.name===b.name&&u.suf===b.suf)ex=u;});
+    if(!ex){ex={id:'u'+Date.now().toString(36)+i,name:b.name,icon:b.icon||'🐶',suf:b.suf||''};U.list.push(ex);}else ex.icon=b.icon||ex.icon;
+    if(b.data)try{localStorage.setItem(udk(ex.id),JSON.stringify(b.data));}catch(e){}});
+  if(!curUser())U.cur=U.list[0].id;saveU();load();recSubj=null;alert(J('{読|よ}みこみが おわりました'));settings();}
+function bkPaste(){var c=prompt(J('バックアップの コードを はりつけてください'));if(c)bkApply(c);}
+function bkLoadFile(inp){var f=inp.files&&inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){bkApply(r.result);};r.readAsText(f);inp.value='';}
+function bkSection(){var last=U.bk?U.bk:'まだ ありません';
+  return '<div class="set"><h3>{記録|きろく}の バックアップ（おうちの {人|ひと}と いっしょに）</h3><div class="note">{別|べつ}の タブレットに {記録|きろく}を うつす ときや、ブラウザの データを {消|け}す {前|まえ}に {使|つか}います。ぜんいんの {記録|きろく}を まとめて {保存|ほぞん}します。<br>さいごに バックアップした {日|ひ}：<b>'+last+'</b></div>'+
+    '<div class="bk-row"><button class="btn sm" data-a="bkFile">💾 ファイルに {保存|ほぞん}</button><label class="btn sm bk-in">📂 ファイルから {読|よ}みこむ<input type="file" accept=".json,application/json,text/plain" onchange="bkLoadFile(this)"></label></div>'+
+    '<div class="bk-row"><button class="btn sm" data-a="bkCode">📋 コードを コピー</button><button class="btn sm" data-a="bkPaste">📥 コードを はりつけて {読|よ}みこむ</button></div>'+
+    '<textarea id="bk-ta" class="bk-ta" readonly hidden></textarea></div>';}
+
+/* ========== ③ ごほうび（スタンプ・れんぞく・バッジ） ========== */
+var STAMP_N=10;
+function dayTotal(dk){var n=0;for(var g=1;g<=6;g++)n+=S.days[g+':'+dk]||0;return n;}
+function hasStamp(dk){return dayTotal(dk)>=STAMP_N;}
+function stampStreak(){var b=hasStamp(dkey(0))?0:1,s=0;while(s<999&&hasStamp(dkey(b+s)))s++;return s;}
+function rwStats(){var byDay={},tot=0,maxDay=0;Object.keys(S.days).forEach(function(k){var d=k.slice(k.indexOf(':')+1);byDay[d]=(byDay[d]||0)+S.days[k];tot+=S.days[k];});
+  var stamps=0;Object.keys(byDay).forEach(function(d){if(byDay[d]>=STAMP_N)stamps++;if(byDay[d]>maxDay)maxDay=byDay[d];});
+  var st=stampStreak();S.bestSt=Math.max(S.bestSt||0,st);
+  var good=0,subjDone={};Object.keys(S.stats).forEach(function(k){var x=S.stats[k];if(x.n>=REC_MIN&&x.ok/x.n>=GOOD/100)good++;});
+  var gs=S.grade||1;subjs(gs).forEach(function(s){if(UNITS[gs][s].some(function(u){var x=S.stats[gs+':'+u.id];return x&&x.n>0;}))subjDone[s]=1;});
+  return {tot:tot,stamps:stamps,maxDay:maxDay,st:st,best:S.bestSt,perf:S.perf||0,good:good,allSubj:Object.keys(subjDone).length>=subjs(gs).length,kuku:S.stats['2:g2kuku']};}
+var BADGES=[['first','🐣','はじめの いっぽ','1{問|もん} とく',function(r){return r.tot>=1;}],
+ ['q100','💯','100{問|もん} たっせい','ぜんぶで 100{問|もん} とく',function(r){return r.tot>=100;}],
+ ['q500','🏅','500{問|もん} たっせい','ぜんぶで 500{問|もん} とく',function(r){return r.tot>=500;}],
+ ['q1000','👑','1000{問|もん} たっせい','ぜんぶで 1000{問|もん} とく',function(r){return r.tot>=1000;}],
+ ['day50','⚡','1{日|にち}で 50{問|もん}','1{日|にち}に 50{問|もん} とく',function(r){return r.maxDay>=50;}],
+ ['stamp10','💮','スタンプ 10こ','スタンプを 10こ あつめる',function(r){return r.stamps>=10;}],
+ ['st3','🔥','{3日|みっか} れんぞく','{3日|みっか} つづけて スタンプ',function(r){return r.best>=3;}],
+ ['st7','🌈','{7日|なのか} れんぞく','{7日|なのか} つづけて スタンプ',function(r){return r.best>=7;}],
+ ['st30','🏆','30{日|にち} れんぞく','30{日|にち} つづけて スタンプ',function(r){return r.best>=30;}],
+ ['perf','🎯','{全問|ぜんもん} {正解|せいかい}','10{問|もん} ぜんぶ {正解|せいかい}する',function(r){return r.perf>=1;}],
+ ['perf10','🎖️','{全問|ぜんもん} {正解|せいかい} 10{回|かい}','{全問|ぜんもん} {正解|せいかい}を 10{回|かい}',function(r){return r.perf>=10;}],
+ ['good1','⭐','とくいが 1つ','{正解率|せいかいりつ} 80%の {単元|たんげん}を 1つ',function(r){return r.good>=1;}],
+ ['good10','✨','とくいが 10こ','{正解率|せいかいりつ} 80%の {単元|たんげん}を 10こ',function(r){return r.good>=10;}],
+ ['allsubj','🎒','ぜんぶの {教科|きょうか}','いまの {学年|がくねん}の {教科|きょうか}を ぜんぶ やる',function(r){return r.allSubj;}],
+ ['kuku','✖️','{九九|くく}マスター','{九九|くく}を 30{問|もん} いじょう・90%',function(r){return !!r.kuku&&r.kuku.n>=30&&r.kuku.ok/r.kuku.n>=0.9;}]];
+function checkRewards(){S.badges=S.badges||{};var r=rwStats(),nb=[];BADGES.forEach(function(b){if(!S.badges[b[0]]&&b[4](r)){S.badges[b[0]]=today();nb.push(b);}});
+  var ns=false;if(hasStamp(today())&&S.lastStamp!==today()){S.lastStamp=today();ns=true;}save();return {badges:nb,stamp:ns};}
+function rwNote(){var c=checkRewards(),h='';
+  if(c.stamp)h+='<div class="rw-n">💮 {今日|きょう}の スタンプ ゲット！'+(stampStreak()>1?' 🔥'+stampStreak()+'{日|にち} れんぞく！':'')+'</div>';
+  if(c.badges.length)h+='<div class="rw-n bd">🎉 あたらしい バッジ：'+c.badges[0][1]+' '+c.badges[0][2]+(c.badges.length>1?' ほか '+(c.badges.length-1)+'こ':'')+'</div>';
+  return h?'<div class="rw-ns">'+h+'</div>':'';}
+function rewards(){view=rewards;checkRewards();var r=rwStats(),tdv=dayTotal(today()),cu=curUser();
+  var tile=function(ic,l,v,u){return '<div class="r-tile"><span class="r-ti">'+ic+'</span><span class="r-tb"><span class="r-tl">'+l+'</span><span class="r-tv">'+v+'<small> '+u+'</small></span></span></div>';};
+  var d0=new Date(),y=d0.getFullYear(),m=d0.getMonth(),first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate(),cal='',i;
+  ['にち','げつ','か','すい','もく','きん','ど'].forEach(function(w,k){cal+='<span class="cl-w'+(k===0?' su':k===6?' sa':'')+'">'+w+'</span>';});
+  for(i=0;i<first;i++)cal+='<span class="cl-d em"></span>';
+  for(i=1;i<=last;i++){var dk=y+'-'+(m+1)+'-'+i,isT=i===d0.getDate(),sp=hasStamp(dk);
+    cal+='<span class="cl-d'+(sp?' st':'')+(isT?' now':'')+'"><b>'+i+'</b>'+(sp?'<i>'+(cu?cu.icon:'💮')+'</i>':isT?'<small>あと<br>'+(STAMP_N-tdv)+'{問|もん}</small>':'')+'</span>';}
+  var bd=BADGES.map(function(b){var got=S.badges&&S.badges[b[0]];return '<div class="bd'+(got?' got':'')+'"><span class="bd-e">'+(got?b[1]:'🔒')+'</span><span class="bd-n">'+b[2]+'</span><span class="bd-c">'+(got?got.replace(/^\d+-/,'').replace('-','/')+' ゲット':b[3])+'</span></div>';}).join('');
+  var got=Object.keys(S.badges||{}).length;
+  render('<div class="pg pg-rw">'+hd('<button class="back" data-a="home">◀ もどる</button>','<span class="hd-ic">🏆</span><span class="hd-tt">'+(nm()?nm()+'の ':'')+'ごほうび</span>','<span class="hd-sp"></span>')+
+    '<div class="r-msg">1{日|にち} '+STAMP_N+'{問|もん} とくと スタンプが 1つ もらえるよ！'+(hasStamp(today())?' {今日|きょう}は ゲットずみ 💮':' {今日|きょう}は あと '+(STAMP_N-tdv)+'{問|もん}！')+'</div>'+
+    '<div class="r-top rw-top">'+tile('💮','スタンプ',r.stamps,'こ')+tile('🔥','れんぞく',r.st,'{日|にち}')+tile('🏆','さいこう れんぞく',r.best,'{日|にち}')+tile('🎖️','バッジ',got+' / '+BADGES.length,'')+'</div>'+
+    '<div class="rw-main"><div class="r-card rw-cal"><div class="r-h">📅 '+(m+1)+'{月|がつ}の スタンプカード</div><div class="cl">'+cal+'</div></div>'+
+    '<div class="r-card rw-bd"><div class="r-h">🎖️ バッジ</div><div class="bds">'+bd+'</div></div></div></div>');}
+ACT.speak=function(){speakQ();};
+ACT.rwd=function(){rewards();};
+ACT.bkFile=function(){bkFile();};
+ACT.bkCode=function(){bkCode();};
+ACT.bkPaste=function(){bkPaste();};
+ACT.autoRead=function(){S.autoRead=!S.autoRead;save();settings();};
 </script>
 </body>
 </html>
