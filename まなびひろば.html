@@ -256,6 +256,26 @@ body{background-color:#fff7e8;background-image:radial-gradient(rgba(214,170,100,
  .pg-home .meter{width:100%;max-width:320px}
  .pg-home .sc-deco{font-size:clamp(120px,22vmin,200px)}
 }
+/* v4：ホームのカードを横長に／高さが足りない画面でも重ならない */
+.h-grid,.u-rows,.u-row,.qbody,.qleft,.qright{min-height:auto}
+.h-grid{flex:1 1 auto;max-height:300px}
+.sc{display:grid;grid-template-columns:auto 1fr;align-content:center;justify-items:start;column-gap:clamp(24px,4.4vmin,48px);row-gap:clamp(3px,.8vmin,8px);padding:clamp(18px,3vmin,30px) clamp(24px,4.4vmin,48px);text-align:left;background:linear-gradient(100deg,var(--l) 0,#fff 42%)}
+.sc::before{display:none}
+.sc-art{grid-row:1/span 5;grid-column:1;align-self:center;width:clamp(84px,14vmin,128px);height:clamp(84px,14vmin,128px);font-size:clamp(44px,7.5vmin,68px);margin-left:clamp(10px,1.8vmin,16px);box-shadow:0 0 0 clamp(8px,1.6vmin,14px) rgba(255,255,255,.75),0 8px 18px rgba(0,0,0,.08)}
+.sc>*:not(.sc-art):not(.sc-deco){grid-column:2}
+.sc-t{margin-top:0}
+.meter{width:100%;max-width:300px;margin-top:2px}
+.sc-go{margin-top:clamp(4px,1vmin,8px)}
+@media (orientation:portrait){.pg-home .h-grid{max-height:620px}.pg-home .sc-art{box-shadow:0 0 0 clamp(8px,1.6vmin,14px) rgba(255,255,255,.75),0 8px 18px rgba(0,0,0,.08)}}
+.ang{width:100%;max-width:640px;max-height:40vh}
+@media (orientation:portrait){.ang{max-height:min(20vh,210px)}.qcard{padding:14px 16px;gap:6px}.pad .btn{min-height:7vmin}.u-rows{gap:clamp(12px,2vmin,20px)}.u-row.c1 .uc-main{padding:12px clamp(18px,3vmin,30px)}}
+@media (orientation:landscape) and (max-height:800px){
+ .pg{gap:12px}.hd{min-height:44px}.icbtn{width:46px;height:46px}.logo-mark{width:42px;height:42px}
+ .u-rows,.u-row{gap:14px}
+ .uc-main{padding-top:12px;gap:14px}.uc-ic{width:56px;height:56px;font-size:30px;border-radius:18px}
+ .uc-foot{padding-top:4px;padding-bottom:10px}
+ .mixbar{padding:8px 18px}.mix-ic{width:42px;height:42px;font-size:24px}
+}
 @media (max-width:640px){.u-row{flex-direction:column}.h-grid,.h-row,.pick-g{grid-template-columns:1fr}.hd-sp{display:none}.u-row.c1 .uc{flex-direction:column}}
 </style>
 </head>
