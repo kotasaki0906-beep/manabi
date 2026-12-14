@@ -293,6 +293,94 @@ body{background-color:#fff7e8;background-image:radial-gradient(rgba(214,170,100,
 .u-rows.dense .uc-foot .ring::before{top:5px;left:5px;right:5px;bottom:5px}
 .u-rows.dense .uc-foot .ring b{font-size:clamp(10px,1.5vmin,12px)}
 .u-rows.dense .u-row.c1 .uc-foot{flex-direction:row;padding:10px clamp(18px,3vmin,30px) 10px 0}
+/* 理科・社会 */
+:root{--sci:#1fa36a;--sci-d:#148052;--sci-l:#e2f6ec;--soc:#8b5cf6;--soc-d:#6b3fd4;--soc-l:#efe8ff}
+.sc-sci,.is-sci{--c:var(--sci);--d:var(--sci-d);--l:var(--sci-l)}
+.sc-soc,.is-soc{--c:var(--soc);--d:var(--soc-d);--l:var(--soc-l)}
+/* 教科が4つの ときの ホーム（2×2） */
+.pg-home .h-grid.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;max-height:none;gap:clamp(12px,2.2vmin,24px)}
+.h-grid.n4 .sc{padding:clamp(10px,1.8vmin,20px) clamp(16px,3vmin,30px);row-gap:clamp(2px,.5vmin,6px);column-gap:clamp(14px,2.6vmin,30px);border-radius:24px}
+.pg-home .h-grid.n4 .sc-art{width:clamp(54px,9vmin,96px);height:clamp(54px,9vmin,96px);font-size:clamp(28px,5vmin,52px);margin-left:4px;box-shadow:0 0 0 clamp(6px,1.2vmin,10px) rgba(255,255,255,.75),0 6px 14px rgba(0,0,0,.08)}
+.h-grid.n4 .sc-t{font-size:clamp(20px,3.4vmin,34px);letter-spacing:2px}
+.h-grid.n4 .sc-go{margin-top:2px;padding:6px 18px;font-size:clamp(14px,2vmin,18px)}
+.h-grid.n4 .sc-deco{font-size:clamp(70px,12vmin,120px)}
+/* ホーム下段：記録カード（3つ並び） */
+.h-row{grid-template-columns:1fr 1fr 1fr}
+.mini{gap:12px;padding-left:16px;padding-right:16px}
+.mini-ic{width:46px;height:46px;font-size:24px}
+.mini-go{padding:8px 14px;white-space:nowrap}
+.mini.rec{cursor:pointer;background:linear-gradient(135deg,#fff 40%,#e3f4fb)}
+.mini.rec .mini-ic{background:#d3eefa}
+.mini.rec .mini-go{background:#2fa7d6;box-shadow:0 3px 0 #1d84ad}
+.mini.rec:active{transform:translateY(3px)}
+/* がんばりの きろく */
+.pg-rec{gap:clamp(12px,2vmin,20px)}
+.r-msg{align-self:center;text-align:center;font-weight:bold;font-size:clamp(15px,2.3vmin,20px);background:#fff;border-radius:999px;padding:9px 24px;box-shadow:0 4px 0 rgba(0,0,0,.06)}
+.r-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.7fr);gap:clamp(12px,2vmin,20px)}
+.r-tile{background:#fff;border-radius:22px;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 0 rgba(0,0,0,.06);min-width:0}
+.r-ti{width:46px;height:46px;border-radius:15px;background:#fff3dc;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.r-tb{display:flex;flex-direction:column;min-width:0}
+.r-tl{font-size:clamp(12px,1.7vmin,14px);color:var(--sub);line-height:1.3}
+.r-tv{font-size:clamp(24px,3.6vmin,34px);font-weight:900;line-height:1.15}
+.r-tv small{font-size:.48em;color:var(--sub)}
+.r-card{background:#fff;border-radius:24px;padding:clamp(12px,2vmin,18px) clamp(14px,2.4vmin,22px);box-shadow:var(--sh);min-width:0}
+.r-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font-size:clamp(16px,2.3vmin,20px);font-weight:900;margin-bottom:6px}
+.r-h small{font-size:.7em;font-weight:normal;color:var(--sub)}
+.r-wk{padding-top:10px;padding-bottom:8px;box-shadow:0 4px 0 rgba(0,0,0,.06)}
+.r-wk .r-h{margin-bottom:2px;font-size:clamp(14px,2vmin,17px)}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wk-c{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.wk-a{width:100%;height:clamp(44px,6.4vmin,64px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:2px solid #eee4d8}
+.wk-v{font-size:12px;font-weight:bold;line-height:1.2}
+.wk-b{width:min(24px,70%);background:#ffc98c;border-radius:4px 4px 0 0}
+.wk-c.now .wk-b{background:#ff8a3d}
+.wk-l{font-size:11px;color:var(--sub);white-space:nowrap}
+.wk-c.now .wk-l{color:#e0701f;font-weight:bold}
+.r-main{display:flex;flex-direction:column;gap:clamp(14px,2.4vmin,24px)}
+.r-side{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vmin,24px);min-width:0}
+.r-item{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:2px dashed #f1e9de}
+.r-h+.r-item,.r-empty+.r-item{border-top:none}
+.r-ic{width:46px;height:46px;border-radius:15px;background:var(--l);color:var(--d);display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:900;flex-shrink:0}
+.r-tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.r-chip{font-size:clamp(11px,1.5vmin,13px);font-weight:bold;color:var(--d);background:var(--l);border-radius:999px;padding:1px 10px}
+.r-nm{font-size:clamp(15px,2.2vmin,19px);font-weight:900;line-height:1.25}
+.r-sb{font-size:clamp(12px,1.7vmin,14px);color:var(--sub)}
+.r-pc{font-size:clamp(22px,3.2vmin,30px);font-weight:900;flex-shrink:0}
+.r-pc small{font-size:.5em;color:var(--sub)}
+.r-go{border:none;border-radius:999px;background:var(--c);color:#fff;font-weight:bold;padding:9px 14px;font-size:clamp(13px,1.9vmin,16px);box-shadow:0 3px 0 var(--d);white-space:nowrap;cursor:pointer;flex-shrink:0}
+.r-go:active,.r-tab:active,.r-weak:active{transform:translateY(3px)}
+.r-empty{color:var(--sub);font-size:clamp(13px,1.9vmin,16px);padding:6px 0 4px}
+.r-weak{display:block;width:100%;margin-top:10px;border:none;border-radius:16px;background:#fff1dc;color:#c0601a;font-weight:bold;padding:11px;font-size:clamp(14px,2vmin,17px);cursor:pointer;box-shadow:0 3px 0 #f3d2ad}
+.r-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.r-tab{border:2px solid var(--l);background:#fff;color:var(--d);border-radius:999px;padding:7px 16px;font-weight:bold;font-size:clamp(14px,2vmin,17px);cursor:pointer}
+.r-tab.on{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 3px 0 var(--d)}
+.bars{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(70px,2fr) auto 1.5em;column-gap:12px;row-gap:clamp(9px,1.5vmin,14px);align-items:center}
+.br{display:contents}
+.br-nm{display:flex;align-items:center;gap:8px;min-width:0}
+.br-ic{width:34px;height:34px;border-radius:11px;background:var(--l);color:var(--d);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex-shrink:0}
+.br-t{font-size:clamp(13px,1.9vmin,16px);font-weight:bold;line-height:1.25;min-width:0}
+.br-tr{position:relative;height:clamp(14px,2.2vmin,20px);background:#f3eee7;border-radius:4px}
+.br-f{position:absolute;left:0;top:0;bottom:0;background:var(--c);border-radius:4px}
+.br-goal{position:absolute;left:80%;top:-4px;bottom:-4px;border-left:2px dashed #f0a530}
+.br-v{font-size:clamp(15px,2.2vmin,19px);font-weight:900;text-align:right;line-height:1.1;white-space:nowrap;min-width:2.6em}
+.br-v small{display:block;font-size:11px;font-weight:normal;color:var(--sub)}
+.br-mk{font-size:clamp(17px,2.4vmin,22px);text-align:center}
+.br.off>*{opacity:.45}
+.br.hdr .br-tr{background:none;height:14px}
+.ax b{position:absolute;top:0;transform:translateX(-50%);font-size:11px;font-weight:normal;color:var(--sub);white-space:nowrap;line-height:14px}
+.ax b:first-child{left:0;transform:none}
+.ax b:last-child{transform:translateX(-100%)}
+.ax b.gl{color:#d98a12;font-weight:bold}
+.up{display:inline-block;margin-left:6px;font-size:11px;font-weight:bold;background:#e3f8ea;color:#17824a;border-radius:999px;padding:1px 8px;white-space:nowrap;vertical-align:middle}
+.r-leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;padding-top:10px;border-top:2px dashed #f1e9de;font-size:clamp(11px,1.6vmin,13px);color:var(--sub)}
+.r-leg i{display:inline-block;height:13px;border-left:2px dashed #f0a530;vertical-align:middle;margin-right:5px}
+@media (orientation:portrait){
+ .r-top{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .r-wk{grid-column:1/-1}
+}
+@media (max-width:960px){.r-side{grid-template-columns:1fr}}
+@media (max-width:900px) and (orientation:landscape){.r-top{grid-template-columns:repeat(3,minmax(0,1fr))}.r-wk{grid-column:1/-1}}
+@media (max-width:640px){.r-side{grid-template-columns:1fr}.r-tile{flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px}.r-ti{width:36px;height:36px;font-size:19px}.h-row{grid-template-columns:1fr}}
 @media (max-width:760px){.seg-e{display:none}.seg-b{padding:9px clamp(10px,2.4vw,18px)}}
 @media (max-width:640px){.pick-g{grid-template-columns:1fr 1fr}}
 </style>
@@ -941,6 +1029,293 @@ function g6juku(){var k=ri(0,4),w=pick(JUKU[k]);
   if(Math.random()<.6)return mc(sub('「'+w+'」の 組み立ては？'),JTYPE[k],JTYPE.filter(function(x,i){return i!==k;}),{small:true});
   return mc(sub(JTYPE[k]+'の 熟語は どれ？'),w,shuffle([0,1,2,3,4].filter(function(i){return i!==k;})).map(function(i){return pick(JUKU[i]);}));}
 
+/* ========== 理科・社会（3〜6年） ========== */
+/* [問題, 答え, [まちがい], せつめい] */
+function bank(L){return function(){var it=pick(L);return mc(qm(it[0]),it[1],shuffle(it[2]),it[3]?{exp:it[3]}:{});};}
+
+/* ---- 3年 理科 ---- */
+var S3BUG=[['こん虫の 体は いくつの 部分に<br>分かれて いる？','3つ',['2つ','4つ','6つ'],'頭・むね・はらの 3つ'],
+ ['こん虫の あしは 何本？','6本',['4本','8本','10本'],'あしは むねに 6本 ついて いる'],
+ ['こん虫の あしが ついて いるのは<br>体の どこ？','むね',['頭','はら','せなか']],
+ ['こん虫の 目や しょっ角が あるのは<br>体の どこ？','頭',['むね','はら','あし']],
+ ['こん虫では ない 生き物は どれ？','クモ',['アリ','トンボ','カブトムシ'],'クモの あしは 8本'],
+ ['こん虫では ない 生き物は どれ？','ダンゴムシ',['バッタ','チョウ','セミ']],
+ ['チョウの 育ち方の じゅんばんは？','たまご→よう虫→さなぎ→せい虫',['たまご→さなぎ→よう虫→せい虫','たまご→よう虫→せい虫','よう虫→たまご→さなぎ→せい虫']],
+ ['さなぎに ならない こん虫は どれ？','バッタ',['チョウ','カブトムシ','テントウムシ'],'バッタ・トンボ・セミは さなぎに ならない'],
+ ['モンシロチョウの よう虫が 食べる 葉は？','キャベツ',['サクラ','ミカン','イネ']],
+ ['植物の 体は、根・くき と 何から<br>できて いる？','葉',['花びら','実','たね']],
+ ['たねから 出て、さいしょに ひらく 葉を<br>何と いう？','子葉',['本葉','花びら','がく']],
+ ['植物が 花を さかせた あとに できる ものは？','実',['根','子葉','くき']]];
+var S3LIGHT=[['{鏡|かがみ}で はね返した 日光は<br>どのように 進む？','まっすぐ 進む',['曲がって 進む','広がって 消える','止まる']],
+ ['虫めがねで 日光を 集め、明るい 部分を<br>小さく するほど どうなる？','あつく なる',['つめたく なる','暗く なる','色が かわる']],
+ ['はね返した 日光を 重ねるほど、<br>明るさは どうなる？','明るく なる',['暗く なる','かわらない','色が つく']],
+ ['はね返した 日光を 重ねるほど、<br>あたたかさは どうなる？','あたたかく なる',['つめたく なる','かわらない','暗く なる']],
+ ['音が 出て いる ものは どうなって いる？','ふるえて いる',['止まって いる','つめたく なって いる','光って いる']],
+ ['大きな 音が 出て いる とき、<br>ものの ふるえは？','大きい',['小さい','止まって いる','かわらない']],
+ ['糸電話の 糸を 指で つまむと どうなる？','音が 聞こえなく なる',['音が 大きく なる','音が 高く なる','かわらない']],
+ ['糸電話の 糸を ぴんと はると、音は？','よく 聞こえる',['聞こえなく なる','小さく なる','ひくく なる']]];
+var S3SUN=[['かげは、太陽の どちら{側|がわ}に できる？','反対{側|がわ}',['同じ{側|がわ}','上の{側|がわ}','どこにでも']],
+ ['太陽が のぼる {方位|ほうい}は？','東',['西','南','北']],
+ ['太陽が いちばん 高く なる {方位|ほうい}は？','南',['東','西','北']],
+ ['太陽が しずむ {方位|ほうい}は？','西',['東','南','北']],
+ ['太陽が 動くと、かげの 向きは どうなる？','かわる',['かわらない','なくなる','2つに なる']],
+ ['かげの 向きは、朝から 夕方に かけて<br>どう かわる？','西から 北を 通って 東へ',['東から 南を 通って 西へ','北から 南へ','かわらない']],
+ ['日なたと 日かげ、地面が あたたかいのは？','日なた',['日かげ','どちらも 同じ','わからない']],
+ ['{方位|ほうい}を 調べる 道具は？','{方位|ほうい}じしん',['温度計','虫めがね','ものさし']],
+ ['地面の 温度を はかる 道具は？','温度計',['{方位|ほうい}じしん','虫めがね','はかり']]];
+var S3MAG=[['じしゃくに つく ものは どれ？','鉄の くぎ',['アルミニウムの かん','木の わりばし','10円玉']],
+ ['じしゃくの 同じ きょくどうしを<br>近づけると？','しりぞけ合う',['引き合う','くっつく','何も おきない']],
+ ['じしゃくの N きょくと S きょくを<br>近づけると？','引き合う',['しりぞけ合う','電気が 流れる','何も おきない']],
+ ['じしゃくの 引きつける 力が<br>いちばん 強いのは どこ？','両はしの きょく',['まん中','どこも 同じ','じしゃくの 外']],
+ ['自由に 動く じしゃくの N きょくは<br>どの {方位|ほうい}を さす？','北',['南','東','西']],
+ ['鉄の くぎを じしゃくで こすると<br>くぎは どうなる？','じしゃくに なる',['とける','重く なる','光る']],
+ ['電気を 通す ものは どれ？','鉄の スプーン',['紙','ガラス','プラスチック']],
+ ['電気を 通さない ものは どれ？','木',['鉄','{銅|どう}','アルミニウム']],
+ ['豆電球に 明かりが つくのは、<br>電気の 通り道が どう なって いる とき？','1つの 「わ」の ように つながって いる',['とちゅうで 切れて いる','電池が 2つ ない','ぬれて いる']],
+ ['電気の 通り道の ことを 何と いう？','回路',['電池','{導線|どうせん}','スイッチ']]];
+var S3WIND=[['風を 強く すると、車の 進む きょりは？','長く なる',['短く なる','かわらない','0に なる']],
+ ['ゴムを 長く のばすと、車の 進む きょりは？','長く なる',['短く なる','かわらない','0に なる']],
+ ['わゴムを 2本に すると、<br>ものを 動かす はたらきは？','大きく なる',['小さく なる','かわらない','なくなる']],
+ ['ねん土の 形を かえると、重さは どうなる？','かわらない',['重く なる','軽く なる','なくなる']],
+ ['アルミニウムはくを 丸めると、<br>重さは どうなる？','かわらない',['重く なる','軽く なる','0に なる']],
+ ['同じ {体積|たいせき}の 鉄と 木。重いのは？','鉄',['木','同じ','わからない']],
+ ['重さを はかる 道具は？','はかり',['ものさし','温度計','虫めがね']],
+ ['重さの たんいは？','g（グラム）',['cm（センチメートル）','L（リットル）','℃（ど）']]];
+/* ---- 3年 社会 ---- */
+var MAPSYM=[['〒','ゆうびん局'],['卍','寺'],['⛩','神社'],['♨','温{泉|せん}'],['⚓','港'],['文','学校'],['⊗','けいさつしょ'],['Y','{消防署|しょうぼうしょ}'],['⚙','工場'],['◎','市役所']];
+var HOUI=[['東の 反対の {方位|ほうい}は？','西',['北','南','北東']],['北の 反対の {方位|ほうい}は？','南',['東','西','南東']],['北と 東の 間の {方位|ほうい}は？','北東',['南東','北西','南西']],
+ ['南と 西の 間の {方位|ほうい}は？','南西',['北東','南東','北西']],['地図では ふつう、上が どの {方位|ほうい}？','北',['南','東','西']],['北西の 反対の {方位|ほうい}は？','南東',['北東','南西','西']]];
+function ss3map(){var t=ri(0,2);
+  if(t===0){var it=pick(MAPSYM);return mc(sub('この 地図記号は 何を あらわす？')+'<div class="q-word" style="font-size:80px">'+it[0]+'</div>',it[1],shuffle(MAPSYM.filter(function(x){return x!==it;})).map(function(x){return x[1];}));}
+  if(t===1){it=pick(MAPSYM);return mc(qm('「'+it[1]+'」の 地図記号は どれ？'),it[0],shuffle(MAPSYM.filter(function(x){return x!==it;})).map(function(x){return x[0];}));}
+  it=pick(HOUI);return mc(qm(it[0]),it[1],shuffle(it[2]));}
+var SS3SHOP=[['スーパーマーケットで、食べ物が どこで<br>とれたかを あらわす ものは？','{産地|さんち}',['ねだん','{賞味期限|しょうみきげん}','重さ']],
+ ['お店が チラシを 作る 主な わけは？','お客さんに 来て もらう ため',['ごみを へらす ため','工場を 作る ため','道を きれいに する ため']],
+ ['レジで バーコードを 読みとると<br>何が わかる？','{品物|しなもの}の ねだんや 売れた 数',['お客さんの 名前','天気','店の 場所']],
+ ['ビニールハウスで {野菜|やさい}を 作る<br>よい ところは？','寒い 時期でも 育てられる',['雨が たくさん ふる','虫が ふえる','土が いらない']],
+ ['食べ物の 工場で はたらく 人が<br>白い ぼうしや 服を 着るのは なぜ？','かみの毛や ごみが 入らない ように',['かっこいい から','寒い から','名前を 書く ため']],
+ ['農家の 人が とれた {野菜|やさい}を 運ぶ<br>おもな 行き先は？','{農協|のうきょう}や 市場',['交番','学校','{消防署|しょうぼうしょ}']],
+ ['お店で 回しゅうして、リサイクル<br>される ものは？','{牛乳|ぎゅうにゅう}パック',['生ごみ','お{客|きゃく}さんの かさ','ねだんの ふだ']],
+ ['工場で 作られた ものを トラックで 運ぶ<br>ことが 多いのは なぜ？','{高速道路|こうそくどうろ}などの 道が 整って いる から',['トラックしか ない から','道が せまい から','雨が ふらない から']]];
+var SS3SAFE=[['火事の ときに 電話する 番号は？','119',['110','117','177'],'119番は {消防|しょうぼう}・きゅう急'],
+ ['{事件|じけん}や {事故|じこ}の ときに 電話する 番号は？','110',['119','117','104'],'110番は けいさつ'],
+ ['火事を 消す しごとを する 人は？','{消防士|しょうぼうし}',['けいさつかん','お{医者|いしゃ}さん','運転手']],
+ ['けいさつの 人が いて、地いきの<br>安全を 守る 場所は？','交番',['{消防署|しょうぼうしょ}','病院','図書館']],
+ ['まちの 中に ある、火事の とき<br>水を とる せつびは？','消火せん',['ポスト','{信号|しんごう}き','電ちゅう']],
+ ['子どもが こまった ときに にげこめる<br>家や 店を 何と いう？','こども110番の 家',['交番','{公民館|こうみんかん}','病院']],
+ ['火事の ときに 119番の 電話が<br>つながる ところは？','{通信|つうしん}{指令|しれい}センター',['市役所','学校','交番']],
+ ['けが人や 病人を 病院に 運ぶ 車は？','きゅう急車',['{消防車|しょうぼうしゃ}','パトカー','バス']]];
+var SS3OLD=[['昔、ごはんを たく ときに 使った 道具は？','かまど',['電子レンジ','れいぞう庫','せんたくき']],
+ ['昔、せんたくに 使った 道具は？','せんたく板',['そうじき','アイロン','すいはんき']],
+ ['昔、部屋を あたためる ために 使った 道具は？','火ばち',['エアコン','せん風き','れいぞう庫']],
+ ['昔、明かりに 使った 道具は？','あんどん',['けい光とう','LED','テレビ']],
+ ['昔の 道具を 見る ことが できる しせつは？','きょう土 しりょう館',['駅','交番','工場']],
+ ['電気せんたくきが 家に 広まったのは<br>今から 何年くらい 前？','60〜70年くらい 前',['500年くらい 前','1000年くらい 前','5年くらい 前']],
+ ['昔、水を くむ ために 使った ものは？','いど',['じゃ口','ペットボトル','ポンプ車']]];
+
+/* ---- 4年 理科 ---- */
+var S4WEA=[['晴れた 日の 気温が いちばん 高いのは？','午後2時ごろ',['朝6時ごろ','正午ちょうど','夜8時ごろ']],
+ ['雨の 日の 1日の 気温の 変化は？','小さい',['大きい','とても 大きい','急に 上がる']],
+ ['気温は 地面から 何m くらいの<br>高さで はかる？','1.2〜1.5m',['10cm','3m','5m']],
+ ['気温を はかる ときに 気を つける ことは？','{直接|ちょくせつ} 日光が 当たらない ように する',['日なたで はかる','温度計を 手で にぎる','地面に おく']],
+ ['水が こおり はじめる 温度は？','0℃',['10℃','100℃','−10℃']],
+ ['水が ふっとう する 温度は 約何℃？','100℃',['50℃','80℃','200℃']],
+ ['ふっとう して いる 水から 出る<br>あわの 正体は？','{水蒸気|すいじょうき}',['空気','{酸素|さんそ}','けむり']],
+ ['水が こおると、体積は どうなる？','ふえる',['へる','かわらない','なくなる']],
+ ['水が 水面から {水蒸気|すいじょうき}に なって<br>出て いく ことを 何と いう？','{蒸発|じょうはつ}',['ふっとう','こおる','とける']]];
+var S4ELEC=[['かん電池 2こを 直列に つなぐと、<br>モーターの 回り方は？','速く なる',['おそく なる','かわらない','止まる']],
+ ['かん電池 2こを {並|へい}列に つなぐと、<br>豆電球の 明るさは？','1この ときと ほぼ 同じ',['とても 明るく なる','つかない','暗く なる']],
+ ['電流の 向きや 大きさを 調べる 道具は？','{検流計|けんりゅうけい}',['温度計','{方位|ほうい}じしん','ものさし']],
+ ['かん電池の 向きを 反対に すると、<br>モーターは？','反対に 回る',['止まる','速く 回る','同じ 向きに 回る']],
+ ['とじこめた 空気を おすと、体積は？','小さく なる',['大きく なる','かわらない','0に なる']],
+ ['とじこめた 水を おすと、体積は？','かわらない',['小さく なる','大きく なる','0に なる']],
+ ['空気を あたためると、体積は？','大きく なる',['小さく なる','かわらない','0に なる']],
+ ['金ぞくの ぼうの はしを 熱すると、<br>どのように あたたまる？','熱した ところから じゅんに',['上の 方から','全体が 同時に','あたたまらない']],
+ ['水を 下から 熱すると、<br>あたためられた 水は？','上に 動く',['下に 動く','動かない','こおる']]];
+var S4MOON=[['月は どの {方位|ほうい}から のぼる？','東',['西','南','北']],
+ ['満月が 南の 空に 見えるのは いつごろ？','真夜中',['正午','夕方','朝']],
+ ['星の 明るさは？','星に よって ちがう',['全部 同じ','形で 決まる','昼だけ 光る']],
+ ['夏の 大三角を つくる 星は、<br>ベガ・アルタイルと 何？','デネブ',['シリウス','ベテルギウス','北極星']],
+ ['オリオン{座|ざ}が よく 見える 季節は？','冬',['夏','春','秋']],
+ ['時間が たつと、星の ならび方は？','かわらない',['かわる','ばらばらに なる','星が 消える']],
+ ['北の 空で ほとんど 動かない 星は？','北極星',['ベガ','デネブ','シリウス']],
+ ['ベテルギウスは 何色に 見える？','赤っぽい 色',['青白い 色','緑色','黒色']],
+ ['月の 形が かわっても、かわらない ことは？','東から のぼり 南を 通って 西に しずむ',['いつも 夜中に のぼる','いつも 北に 見える','いつも 同じ 明るさ']]];
+var S4BODY=[['うでを 曲げる とき、ちぢむのは？','内{側|がわ}の {筋肉|きんにく}',['外{側|がわ}の {筋肉|きんにく}','ほね','関節']],
+ ['ほねと ほねの つなぎ目を 何と いう？','関節',['{筋肉|きんにく}','血管','ひふ']],
+ ['体を ささえたり、{脳|のう}や {心臓|しんぞう}を<br>守ったり するのは？','ほね',['{筋肉|きんにく}','血','ひふ']],
+ ['ツバメが 南の 国から やって くる 季節は？','春',['冬','秋','夏']],
+ ['冬の サクラの えだに 見られるのは？','芽',['花','実','葉']],
+ ['冬の カマキリは どの すがたで すごす？','たまご',['せい虫','よう虫','さなぎ']],
+ ['気温が 高く なると、動物の 活動は？','活発に なる',['にぶく なる','止まる','かわらない']],
+ ['ヘチマの 実が かれて、たねが<br>できるのは いつごろ？','秋',['春','夏','冬']]];
+/* ---- 4年 社会 ---- */
+var PREF=[['北海道',0,'{札幌|さっぽろ}市'],['青森県',1],['岩手県',1,'{盛岡|もりおか}市'],['宮城県',1,'{仙台|せんだい}市'],['秋田県',1],['山形県',1],['福島県',1],
+ ['茨城県',2,'{水戸|みと}市'],['栃木県',2,'{宇都宮|うつのみや}市'],['群馬県',2,'{前橋|まえばし}市'],['埼玉県',2,'さいたま市'],['千葉県',2],['東京都',2],['神奈川県',2,'{横浜|よこはま}市'],
+ ['新潟県',3],['富山県',3],['石川県',3,'{金沢|かなざわ}市'],['福井県',3],['山梨県',3,'{甲府|こうふ}市'],['長野県',3],['岐阜県',3],['静岡県',3],['愛知県',3,'{名古屋|なごや}市'],
+ ['三重県',4,'{津|つ}市'],['滋賀県',4,'{大津|おおつ}市'],['京都府',4],['大阪府',4],['兵庫県',4,'{神戸|こうべ}市'],['奈良県',4],['和歌山県',4],
+ ['鳥取県',5],['島根県',5,'{松江|まつえ}市'],['岡山県',5],['広島県',5],['山口県',5],['徳島県',5],['香川県',5,'{高松|たかまつ}市'],['愛媛県',5,'{松山|まつやま}市'],['高知県',5],
+ ['福岡県',6],['佐賀県',6],['長崎県',6],['熊本県',6],['大分県',6],['宮崎県',6],['鹿児島県',6],['沖縄県',6,'{那覇|なは}市']];
+var REG=['北海道','東北','関東','中部','{近畿|きんき}','中国・四国','九州'].map(function(r){return r+'地方';});
+var KENCHO='{県庁所在地|けんちょうしょざいち}';
+function ss4pref(){var t=ri(0,2),it;
+  if(t===0){var cs=PREF.filter(function(p){return p[2];});it=pick(cs);
+    return mc(qm(it[0]+'の '+KENCHO+'は？'),it[2],shuffle(cs.filter(function(p){return p!==it;})).map(function(p){return p[2];}));}
+  if(t===1){it=pick(PREF);return mc(qm(it[0]+'は 何地方に ある？'),REG[it[1]],shuffle(REG.filter(function(r,i){return i!==it[1];})));}
+  var r=ri(1,6),ins=PREF.filter(function(p){return p[1]===r;});
+  return mc(qm(REG[r]+'に ある 都道府県は どれ？'),pick(ins)[0],shuffle(PREF.filter(function(p){return p[1]!==r;})).map(function(p){return p[0];}));}
+var SS4LIFE=[['川の 水を きれいに して、飲める 水を<br>つくる しせつは？','{浄水場|じょうすいじょう}',['{下水処理場|げすいしょりじょう}','{清掃工場|せいそうこうじょう}','発電所']],
+ ['使った 水を きれいに して、川や 海に<br>もどす しせつは？','{下水処理場|げすいしょりじょう}',['{浄水場|じょうすいじょう}','{清掃工場|せいそうこうじょう}','ダム']],
+ ['森林が「緑の ダム」と よばれるのは なぜ？','雨水を たくわえ、少しずつ 流す から',['ダムが ある から','緑色の 水が 出る から','木で ダムを 作る から']],
+ ['もえる ごみを もやす しせつは？','{清掃工場|せいそうこうじょう}',['{浄水場|じょうすいじょう}','発電所','市役所']],
+ ['使い終わった ものを しげんとして、<br>もう一度 使える ように する ことは？','リサイクル',['リデュース','リユース','ポイすて']],
+ ['ごみの 量を へらす ことを 何と いう？','リデュース',['リサイクル','リユース','分別']],
+ ['同じ ものを くり返し 使う ことを<br>何と いう？','リユース',['リサイクル','リデュース','分別']],
+ ['ごみを しゅるいごとに 分けて 出す ことを<br>何と いう？','分別',['リユース','回しゅう','{清掃|せいそう}']],
+ ['日本で つくられる 電気で、<br>いちばん 多いのは？','火力発電',['水力発電','風力発電','太陽光発電']]];
+var SS4SAI=[['地しんの あと、海から おしよせる<br>大きな 波は？','{津波|つなみ}',['台風','こう水','なだれ']],
+ ['{災害|さいがい}の とき にげる 場所や きけんな<br>場所を しめした 地図は？','ハザードマップ',['天気図','路線図','観光マップ']],
+ ['{災害|さいがい}に そなえて 家で じゅんび<br>して おく ものは？','水や 食料',['ゲーム機','花火','おもちゃ']],
+ ['地いきの 人どうしが 助け合う ことを<br>何と いう？','共助',['自助','公助','{救助|きゅうじょ}']],
+ ['自分の 命は 自分で 守る ことを<br>何と いう？','自助',['共助','公助','{救助|きゅうじょ}']],
+ ['国や 県・市などが 助ける ことを<br>何と いう？','公助',['自助','共助','{救助|きゅうじょ}']],
+ ['大雨で 川の 水が あふれる ことを<br>何と いう？','こう水',['{津波|つなみ}','なだれ','かんばつ']],
+ ['地しんが おきた とき、教室で<br>まず する ことは？','つくえの 下に もぐる',['すぐに 外へ 走る','まどを 開ける','エレベーターに のる']]];
+
+/* ---- 5年 理科 ---- */
+var S5PLANT=[['種子が 発芽する ために 必要な 条件は、<br>水・空気と もう一つ 何？','適当な 温度',['日光','肥料','土']],
+ ['インゲンマメの 種子で、養分を<br>たくわえて いる 部分は？','子葉',['根','くき','葉']],
+ ['でんぷんが あるかを 調べる 薬は？','ヨウ素液',['{石灰水|せっかいすい}','食塩水','{酢|す}']],
+ ['ヨウ素液を でんぷんに つけると<br>何色に なる？','青むらさき色',['赤色','黄色','白色']],
+ ['植物が よく 育つ ために、発芽の<br>条件の ほかに 必要な ものは？','日光と 肥料',['暗い 場所','つめたい 水','{砂|すな}だけ']],
+ ['アサガオの 花で、花粉が できる ところは？','おしべ',['めしべ','がく','花びら']],
+ ['めしべの 先に 花粉が つく ことを<br>何と いう？','受粉',['発芽','{蒸発|じょうはつ}','成長']],
+ ['ヘチマや カボチャの 花の しゅるいは？','お花と め花の 2しゅるい',['お花だけ','め花だけ','花は さかない']]];
+var S5FISH=[['メダカの おすの せびれの 特ちょうは？','切れこみが ある',['切れこみが ない','とても 長い','せびれが ない']],
+ ['メダカの たまごが 受精して から、<br>子メダカが 生まれるまで 約何日？','約11日',['約1日','約3か月','約1年']],
+ ['生まれた ばかりの メダカが しばらく<br>何も 食べないのは なぜ？','はらの ふくろの 養分を 使う から',['ねむって いる から','水だけで 育つ から','口が ない から']],
+ ['人の 子どもが 母親の 体内で<br>育つ ところは？','子宮',['{心臓|しんぞう}','{胃|い}','{肺|はい}']],
+ ['人の 子どもは、母親の 体内で<br>約何週 育つ？','約38週',['約8週','約20週','約80週']],
+ ['子宮の 中を みたし、子どもを<br>守る 液体は？','{羊|よう}水',['血液','食塩水','あせ']],
+ ['子どもが 母親から 養分を<br>受け取る ところは？','たいばん',['{肺|はい}','{胃|い}','{心臓|しんぞう}']],
+ ['けんび鏡で、さいしょに 使う レンズの<br>倍率は？','いちばん 低い 倍率',['いちばん 高い 倍率','どれでも よい','まん中の 倍率']]];
+var S5WEA=[['日本付近の 天気は、おおよそ<br>どちらから どちらへ 変わる？','西から 東',['東から 西','北から 南','南から 北']],
+ ['空全体の 雲の 量が 0〜8の ときの 天気は？','晴れ',['くもり','雨','雪']],
+ ['台風が 日本付近に 近づきやすい 季節は？','夏から 秋',['冬','春','冬から 春']],
+ ['流れる 水が 土地を けずる はたらきを<br>何と いう？','{侵食|しんしょく}',['{運搬|うんぱん}','{堆積|たいせき}','{蒸発|じょうはつ}']],
+ ['流れる 水が 土や 石を 運ぶ はたらきを<br>何と いう？','{運搬|うんぱん}',['{侵食|しんしょく}','{堆積|たいせき}','{蒸発|じょうはつ}']],
+ ['流れる 水が 土や 石を つもらせる<br>はたらきを 何と いう？','{堆積|たいせき}',['{侵食|しんしょく}','{運搬|うんぱん}','受粉']],
+ ['川の 曲がって いる ところで、<br>流れが 速いのは？','外{側|がわ}',['内{側|がわ}','まん中だけ','どこも 同じ']],
+ ['山の 中を 流れる 川の 石は？','大きく 角ばって いる',['小さく 丸い','{砂|すな}だけ','どろだけ']],
+ ['平地を 流れる 川の 下流の 石は？','小さく 丸みが ある',['大きく 角ばって いる','岩だけ','とがって いる']]];
+var S5SOL=[['ものが 水に とけた 液を 何と いう？','水{溶|よう}液',['ろ液だけ','{石灰水|せっかいすい}だけ','{蒸発|じょうはつ}液']],
+ ['水 50gに 食塩 10gを とかすと、<br>全体の 重さは？','60g',['50g','40g','10g']],
+ ['水の 温度を 上げると、ミョウバンの<br>とける 量は？','ふえる',['へる','かわらない','0に なる']],
+ ['水の 温度を 上げても、とける 量が<br>あまり 変わらないのは？','食塩',['ミョウバン','ホウ酸','{砂糖|さとう}']],
+ ['ろ紙で こして、まざって いる ものを<br>取りのぞく ことを 何と いう？','ろ過',['{蒸発|じょうはつ}','ふっとう','受粉']],
+ ['ふりこが 1往復 する 時間を<br>変えるのは？','ふりこの 長さ',['おもりの 重さ','ふれはば','おもりの 色']],
+ ['ふりこの 長さを 長く すると、<br>1往復 する 時間は？','長く なる',['短く なる','変わらない','0に なる']],
+ ['電{磁|じ}石を 強く する 方法は？','コイルの まき数を ふやす',['電流を 弱く する','鉄しんを ぬく','かん電池を へらす']],
+ ['電流の 向きを 反対に すると、<br>電{磁|じ}石の N極と S極は？','入れかわる',['変わらない','なくなる','両方 N極に なる']]];
+/* ---- 5年 社会 ---- */
+var SS5LAND=[['日本の 国土の 約何分の何が 山地？','約4分の3',['約4分の1','約2分の1','約10分の1']],
+ ['日本で いちばん 長い 川は？','{信濃川|しなのがわ}',['{利根川|とねがわ}','{石狩川|いしかりがわ}','最上川']],
+ ['日本で いちばん 高い 山は？','富士山',['{北岳|きただけ}','{浅間山|あさまやま}','{阿蘇山|あそさん}']],
+ ['日本で いちばん 広い 湖は？','{琵琶湖|びわこ}',['{霞ケ浦|かすみがうら}','十和田湖','{猪苗代湖|いなわしろこ}']],
+ ['日本の いちばん 北に ある 島は？','{択捉島|えとろふとう}',['{与那国島|よなぐにじま}','沖ノ鳥島','南鳥島']],
+ ['日本の いちばん 南に ある 島は？','沖ノ鳥島',['南鳥島','{与那国島|よなぐにじま}','{択捉島|えとろふとう}']],
+ ['夏と 冬で ふく 向きが 変わる 風を<br>何と いう？','季節風',['{偏西風|へんせいふう}','台風','つむじ風']],
+ ['冬に 雪が 多く ふるのは、日本の<br>どちら{側|がわ}？','日本海{側|がわ}',['太平洋{側|がわ}','{瀬戸内|せとうち}','南西{諸島|しょとう}']],
+ ['1年中 あたたかく 雨が 多い 気候の<br>地いきは？','南西{諸島|しょとう}',['北海道','中央高地','日本海{側|がわ}']],
+ ['日本の 4つの 大きな 島で、<br>いちばん 大きいのは？','本州',['北海道','九州','四国']]];
+var SS5IND=[['米の 生産量が 多い 地方は？','東北地方',['{近畿|きんき}地方','四国地方','九州地方']],
+ ['りんごの 生産量が 日本一の 県は？','青森県',['長野県','山梨県','愛媛県']],
+ ['みかんの 生産が さかんな 県は？','和歌山県',['北海道','青森県','新潟県']],
+ ['外国から ものを 買い入れる ことを<br>何と いう？','輸入',['輸出','生産','消費']],
+ ['国内で 食べる 食料の うち、国内で 作られる<br>わりあいを 何と いう？','食料自給率',['生産率','輸入率','消費率']],
+ ['魚の たまごを かえして 育て、川や 海に<br>放す 漁業は？','{栽培|さいばい}漁業',['養{殖|しょく}業','遠洋漁業','沖合漁業']],
+ ['いけすなどで 大きく なるまで<br>育てる 漁業は？','養{殖|しょく}業',['{栽培|さいばい}漁業','遠洋漁業','沖合漁業']],
+ ['工業が さかんな、関東から 九州北部に<br>のびる 帯の ような 地いきは？','太平洋ベルト',['シルクロード','日本アルプス','リアス海岸']],
+ ['工業生産額が 日本一の 工業地帯は？','中京工業地帯',['{京浜|けいひん}工業地帯','{阪神|はんしん}工業地帯','北九州工業地帯']],
+ ['日本の 工業で、生産額が いちばん 多いのは？','機械工業',['せんい工業','食料品工業','化学工業']]];
+var SS5INFO=[['新聞・テレビ・ラジオなど、多くの 人に<br>情報を 伝える ものを 何と いう？','マスメディア',['SNS','メール','手紙']],
+ ['インターネットの 情報が 正しいか<br>たしかめる ために 大切な ことは？','いくつかの 情報を くらべる',['すぐに 信じる','すぐに 友だちに 送る','自分の 名前を 書く']],
+ ['インターネットに 書いては いけない ものは？','自分の 住所や 電話番号',['好きな 本の 感想','天気','自分で かいた 絵の 感想']],
+ ['工場の けむりや はい水で、人の 健康に<br>ひがいが 出る ことを 何と いう？','公害',['{災害|さいがい}','台風','地しん']],
+ ['四大公害病の 一つで、熊本県で<br>おきたのは？','{水俣病|みなまたびょう}',['イタイイタイ病','四日市ぜんそく','新潟{水俣病|みなまたびょう}']],
+ ['森林の はたらきで ないのは？','海の 水を ふやす',['木材を 生み出す','土しゃくずれを ふせぐ','空気を きれいに する']],
+ ['世界の 平均気温が 上がる ことを<br>何と いう？','地球温{暖|だん}化',['オゾン{層|そう}','{酸性雨|さんせいう}','{砂漠化|さばくか}']]];
+
+/* ---- 6年 理科 ---- */
+var S6BURN=[['ものが 燃える ために 必要な 気体は？','酸素',['ちっ素','二酸化炭素','水素']],
+ ['空気中に いちばん 多く ふくまれる 気体は？','ちっ素',['酸素','二酸化炭素','水蒸気']],
+ ['ものが 燃えた あとに ふえる 気体は？','二酸化炭素',['酸素','ちっ素','水素']],
+ ['二酸化炭素を 通すと、石灰水は どうなる？','白く にごる',['青く なる','赤く なる','変わらない']],
+ ['青色リトマス紙を 赤色に 変える<br>水{溶|よう}液の 性質は？','酸性',['アルカリ性','中性','どれでもない']],
+ ['赤色リトマス紙を 青色に 変える<br>水{溶|よう}液の 性質は？','アルカリ性',['酸性','中性','どれでもない']],
+ ['塩酸に アルミニウムを 入れると？','あわを 出して とける',['何も おこらない','かたまる','色が 赤く なる']],
+ ['炭酸水に とけて いる 気体は？','二酸化炭素',['酸素','ちっ素','水素']],
+ ['食塩水の 性質は？','中性',['酸性','アルカリ性','どれでもない']]];
+var S6BODY=[['食べ物の 養分を おもに 吸収する ところは？','小腸',['大腸','胃','食道']],
+ ['血液を 全身に 送り出す ところは？','心臓',['肺','{肝臓|かんぞう}','じん臓']],
+ ['吸った 空気から 酸素を 取り入れる ところは？','肺',['胃','心臓','小腸']],
+ ['口の 中で 出て、でんぷんを 変化させる 液は？','だ液',['胃液','血液','あせ']],
+ ['血液中の いらない ものを こし出して<br>にょうを つくるのは？','じん臓',['{肝臓|かんぞう}','肺','心臓']],
+ ['葉に 日光が 当たると つくられる 養分は？','でんぷん',['塩','酸素','ちっ素']],
+ ['植物の 体から 水が 水蒸気に なって<br>出て いく ことを 何と いう？','蒸散',['蒸発','受粉','呼吸']],
+ ['生き物どうしの「食べる・食べられる」の<br>つながりを 何と いう？','食物{連鎖|れんさ}',['光合成','呼吸','受粉']],
+ ['植物が 日光を 受けて 出す 気体は？','酸素',['二酸化炭素','ちっ素','水素']]];
+var S6LEVER=[['てこで、ぼうを 支える 点を 何と いう？','支点',['力点','作用点','中心']],
+ ['てこで、力を 加える 点を 何と いう？','力点',['支点','作用点','中心']],
+ ['てこで、ものに 力が はたらく 点は？','作用点',['支点','力点','中心']],
+ ['支点から 力点までの きょりを 長く すると、<br>手ごたえは？','小さく なる',['大きく なる','変わらない','0に なる']],
+ ['てこが つり合う とき、左右で 等しいのは？','おもりの 重さ×支点からの きょり',['おもりの 重さだけ','きょりだけ','おもりの 数']],
+ ['電気を つくる ことが できる 道具は？','手回し発電機',['豆電球','電子ブザー','発光ダイオード']],
+ ['電気を ためる ことが できる ものは？','コンデンサー',['豆電球','発光ダイオード','電熱線']],
+ ['同じ 量の 電気で、長い 時間 明かりが<br>つくのは？','発光ダイオード',['豆電球','電熱線','モーター']],
+ ['電気を 熱に 変えて 使って いる ものは？','電気ストーブ',['スピーカー','発光ダイオード','せん風機']]];
+var S6EARTH=[['月が 光って 見えるのは なぜ？','太陽の 光を はね返して いる から',['自分で 光って いる から','地球が 光って いる から','星の 光を 集めて いる から']],
+ ['満月の とき、月は どこに ある？','地球を はさんで 太陽の 反対{側|がわ}',['太陽と 同じ 方向','太陽の 真上','地球の かげの 外']],
+ ['夕方、西の 空に 見える、右{側|がわ}が<br>細く 光る 月は？','三日月',['満月','下げんの 月','新月']],
+ ['がけで 地層が しま模様に 見えるのは なぜ？','つぶの 大きさや 色が ちがう 層が 重なる から',['ペンキで ぬった から','光の かげん','木の 根の あと']],
+ ['火山灰の つぶの 形は？','角ばって いる',['丸みが ある','すべて 同じ 大きさ','とけて いる']],
+ ['水の はたらきで できた 地層の つぶは？','丸みが ある',['角ばって いる','とがって いる','ガラスの ようだ']],
+ ['大昔の 生き物の 体や 足あとが 残った ものは？','化石',['地層','火山灰','断層']],
+ ['大きな 地しんで 土地に できる ずれを<br>何と いう？','断層',['地層','化石','火山']]];
+/* ---- 6年 社会 ---- */
+var SS6POL=[['日本国憲法の 三つの 原則で ないのは？','天皇主権',['国民主権','基本的人権の尊重','平和主義']],
+ ['法律を つくる ところは？','国会',['内閣','裁判所','市役所']],
+ ['法律に もとづいて 実際に 政治を 行う ところは？','内閣',['国会','裁判所','市役所']],
+ ['争いごとを 法律に もとづいて 解決する ところは？','裁判所',['国会','内閣','市役所']],
+ ['国会・内閣・裁判所で 役割を 分けて いる<br>しくみを 何と いう？','三権分立',['三大義務','国民主権','地方自治']],
+ ['内閣の 最高責任者は？','内閣総理大臣',['天皇','衆議院議長','最高裁判所長官']],
+ ['選挙で 投票 できるのは 何才から？','18才',['16才','20才','25才']],
+ ['国民の 三大義務で ないのは？','選挙に 行く 義務',['子どもに 教育を 受けさせる 義務','働く 義務','税金を おさめる 義務']],
+ ['国会の 二つの 議院は、衆議院と 何？','参議院',['市議会','県議会','町議会']],
+ ['5月3日は 何の 日？','憲法記念日',['こどもの日','文化の日','勤労感謝の日']]];
+var ERAS=['縄文','{弥生|やよい}','{古墳|こふん}','飛鳥','奈良','平安','{鎌倉|かまくら}','室町','安土{桃山|ももやま}','{江戸|えど}','明治','大正','昭和'].map(function(e){return e+'時代';});
+var HIST=[['{卑弥呼|ひみこ}',1],['{聖徳太子|しょうとくたいし}',3],['聖武天皇',4],['{鑑真|がんじん}',4],['{紫式部|むらさきしきぶ}',5],['清少納言',5],['{藤原道長|ふじわらのみちなが}',5],
+ ['{源頼朝|みなもとのよりとも}',6],['足利義満',7],['{雪舟|せっしゅう}',7],['織田信長',8],['{豊臣秀吉|とよとみひでよし}',8],['徳川家康',9],['徳川家光',9],['{杉田玄白|すぎたげんぱく}',9],
+ ['{伊能忠敬|いのうただたか}',9],['{福沢諭吉|ふくざわゆきち}',10],['{伊藤博文|いとうひろぶみ}',10],['野口英世',11],
+ ['縄文土器が 使われる',0],['米づくりが 広まる',1],['前方後円{墳|ふん}が つくられる',2],['十七条の憲法',3],['大化の改新',3],['東大寺の 大仏が つくられる',4],
+ ['源氏物語が 書かれる',5],['ご恩と{奉公|ほうこう}',6],['元（モンゴル）が せめて くる',6],['金閣が 建てられる',7],['銀閣が 建てられる',7],['鉄{砲|ぽう}が 伝わる',7],
+ ['{刀狩|かたながり}',8],['参勤交代',9],['{鎖国|さこく}',9],['{廃藩置県|はいはんちけん}',10],['日本国憲法が つくられる',12],['東京オリンピック（1964年）',12]];
+function ss6hist(){
+  if(Math.random()<.7){var it=pick(HIST),e=it[1];
+    return mc(qm('「'+it[0]+'」と 関係の 深い 時代は？'),ERAS[e],shuffle(ERAS.filter(function(x,i){return Math.abs(i-e)>=2;})),{small:true});}
+  var ids=shuffle(ERAS.map(function(x,i){return i;})).slice(0,4),old=Math.random()<.6,a=old?Math.min.apply(null,ids):Math.max.apply(null,ids);
+  return mc(qm('いちばん '+(old?'古い':'新しい')+' 時代は どれ？'),ERAS[a],ids.filter(function(i){return i!==a;}).map(function(i){return ERAS[i];}),{small:true});}
+var SS6WORLD=[['戦争を しない ことを ちかった、<br>日本国憲法の 考え方は？','平和主義',['国民主権','三権分立','地方自治']],
+ ['1945年に 原子ばくだんが 落とされた<br>都市は、広島と どこ？','長崎',['東京','大阪','沖縄']],
+ ['世界の 平和と 安全を 守るために<br>つくられた 国際的な 組織は？','国際連合',['オリンピック委員会','国会','{赤十字|せきじゅうじ}']],
+ ['世界の 子どもたちの 命と 健康を 守る<br>国連の 機関は？','ユニセフ',['ユネスコ','WTO','PKO']],
+ ['教育・科学・文化を 通して 平和を めざす<br>国連の 機関は？','ユネスコ',['ユニセフ','WTO','PKO']],
+ ['首都が ソウルの 国は？','{大韓民国|だいかんみんこく}',['{中華|ちゅうか}人民共和国','アメリカ合衆国','ブラジル']],
+ ['首都が ペキンの 国は？','{中華|ちゅうか}人民共和国',['{大韓民国|だいかんみんこく}','アメリカ合衆国','サウジアラビア']],
+ ['日本から 多くの 人が 移住し、日系人が<br>多い 南アメリカの 国は？','ブラジル',['フランス','インド','エジプト']],
+ ['1964年、アジアで はじめて オリンピックが<br>開かれた 都市は？','東京',['ペキン','ソウル','大阪']],
+ ['8月15日は 何の 日？','終戦の日',['憲法記念日','文化の日','こどもの日']]];
+
 /* ========== 単元 ========== */
 var HK='{筆|ひっ}算';
 var UNITS={
@@ -964,6 +1339,15 @@ var UNITS={
    {id:'g6moji',name:'文字と 式',icon:'🔤',gen:g6moji},{id:'g6case',name:'場合の 数',icon:'🎲',gen:g6case}],
    jp:[{id:'g6kanji',name:'6年の {漢字|かんじ}',icon:'漢',gen:g6kanji,items:K6,tag:'k6:'},{id:'g6yoji',name:'四字熟語',icon:'四',gen:g6yoji},{id:'g6juku',name:'熟語の 組み立て',icon:'🧩',gen:g6juku}]}
 };
+function U(id,name,icon,gen){return {id:id,name:name,icon:icon,gen:gen};}
+UNITS[3].sci=[U('s3bug','こん虫と 植物','🦋',bank(S3BUG)),U('s3light','光と 音','🔦',bank(S3LIGHT)),U('s3sun','太陽と かげ','☀️',bank(S3SUN)),U('s3mag','じしゃくと 電気','🧲',bank(S3MAG)),U('s3wind','風・ゴム・重さ','🎐',bank(S3WIND))];
+UNITS[3].soc=[U('ss3map','地図記号と {方位|ほうい}','🗺️',ss3map),U('ss3shop','まちの しごと','🏪',bank(SS3SHOP)),U('ss3safe','くらしを 守る','🚒',bank(SS3SAFE)),U('ss3old','昔の くらし','🏮',bank(SS3OLD))];
+UNITS[4].sci=[U('s4wea','天気と 水の すがた','🌡️',bank(S4WEA)),U('s4elec','電流・空気・水','🔋',bank(S4ELEC)),U('s4moon','月と 星','🌙',bank(S4MOON)),U('s4body','体の つくりと 季節','💪',bank(S4BODY))];
+UNITS[4].soc=[U('ss4pref','都道府県','🗾',ss4pref),U('ss4life','水・ごみ・電気','🚰',bank(SS4LIFE)),U('ss4sai','自然{災害|さいがい}に そなえる','⛑️',bank(SS4SAI))];
+UNITS[5].sci=[U('s5plant','植物の 発芽と 実','🌱',bank(S5PLANT)),U('s5fish','メダカと 人の たんじょう','🐟',bank(S5FISH)),U('s5wea','天気と 流れる 水','🌀',bank(S5WEA)),U('s5sol','とけ方・ふりこ・電{磁|じ}石','⚗️',bank(S5SOL))];
+UNITS[5].soc=[U('ss5land','日本の 国土','⛰️',bank(SS5LAND)),U('ss5ind','農業・水産業・工業','🏭',bank(SS5IND)),U('ss5info','情報と {環境|かんきょう}','📡',bank(SS5INFO))];
+UNITS[6].sci=[U('s6burn','燃え方と 水{溶|よう}液','🔥',bank(S6BURN)),U('s6body','体と 植物の はたらき','🌿',bank(S6BODY)),U('s6lever','てこと 電気','⚖️',bank(S6LEVER)),U('s6earth','月と 大地','🌋',bank(S6EARTH))];
+UNITS[6].soc=[U('ss6pol','政治の しくみ','🏛️',bank(SS6POL)),U('ss6hist','歴史（人物・できごと）','📜',ss6hist),U('ss6world','世界の中の 日本','🌏',bank(SS6WORLD))];
 var SUBJ={math:{e:'🔢',t:'{算数|さんすう}'},jp:{e:'📖',t:'{国語|こくご}'},sci:{e:'🔬',t:'{理科|りか}'},soc:{e:'🗾',t:'{社会|しゃかい}'}};
 var SUBJ_ORDER=['math','jp','sci','soc'];
 var GEMO={1:'🐣',2:'🐰',3:'🐼',4:'🦊',5:'🦁',6:'🦅'};
@@ -1012,6 +1396,7 @@ function home(){
    '<div class="h-row"><div class="mini"><span class="mini-ic">📅</span><span class="mini-b"><span class="mini-l">{今日|きょう} {解|と}いた {問題|もんだい}</span><span class="mini-v">'+td+'<small> {問|もん}</small></span></span></div>'+
    (w?'<button class="mini weak" data-a="start" data-v="weak"><span class="mini-ic">💪</span><span class="mini-b"><span class="mini-l">{苦手|にがて} {問題|もんだい}</span><span class="mini-v">'+w+'<small> {問|もん}</small></span></span><span class="mini-go">ちょうせん ▶</span></button>'
      :'<div class="mini none"><span class="mini-ic">✨</span><span class="mini-b"><span class="mini-l">{苦手|にがて} {問題|もんだい}</span><span class="mini-v sm">いまは ないよ</span></span></div>')+
+   '<button class="mini rec" data-a="rec"><span class="mini-ic">📊</span><span class="mini-b"><span class="mini-l">がんばりの {記録|きろく}</span><span class="mini-v sm">グラフで {見|み}る</span></span><span class="mini-go">▶</span></button>'+
    '</div></div>');
 }
 function splitRows(n){var W=window.innerWidth,port=window.innerHeight>W,cols=port?(n>=7&&W>=700?2:1):(n===3?1:n>=7&&W>=900?3:2);
@@ -1064,6 +1449,58 @@ function settings(){
   render(h);
 }
 
+/* ========== がんばりの きろく ========== */
+var recSubj=null,REC_MIN=3,GOOD=80;
+function dkey(back){var d=new Date();d.setDate(d.getDate()-back);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function unitRec(g,subj,u){var st=S.stats[g+':'+u.id],n=st?st.n:0,rate=n?Math.round(st.ok/n*100):null,up=false;
+  if(st&&st.r&&st.r.length>=5&&n-st.r.length>=3){var rk=st.r.split('').filter(function(c){return c==='1';}).length;up=rk/st.r.length-(st.ok-rk)/(n-st.r.length)>=0.15;}
+  return {subj:subj,u:u,n:n,rate:rate,up:up,off:isHidden(uKey(g,u.id))};}
+function recItem(r,kind){
+  var sb=kind==='good'?(r.rate===100?'{全問|ぜんもん} {正解|せいかい}！ すごい！':'この {調子|ちょうし}で いこう！'):(GOOD-r.rate<=20?'🌟まで あと '+(GOOD-r.rate)+'%！':'れんしゅうで のびるよ！');
+  return '<div class="r-item is-'+r.subj+'"><span class="r-ic">'+r.u.icon+'</span><span class="r-tx"><span class="r-chip">'+SUBJ[r.subj].e+' '+SUBJ[r.subj].t+'</span><span class="r-nm">'+r.u.name+'</span><span class="r-sb">'+sb+'</span></span>'+
+    '<span class="r-pc">'+r.rate+'<small>%</small></span>'+(kind==='grow'?'<button class="r-go" data-a="start" data-v="unit:'+r.u.id+'">れんしゅう ▶</button>':'')+'</div>';}
+function records(){
+  var g=S.grade;if(!g||!UNITS[g]){home();return;}
+  view=records;
+  var ss=subjs(g);if(ss.indexOf(recSubj)<0)recSubj=ss[0];
+  var all=[];ss.forEach(function(s){UNITS[g][s].forEach(function(u){all.push(unitRec(g,s,u));});});
+  var tot=0,ok=0;all.forEach(function(r){var st=S.stats[g+':'+r.u.id];if(st){tot+=st.n;ok+=st.ok;}});
+  var b=S.days[g+':'+dkey(0)]?0:1,streak=0;while(streak<999&&S.days[g+':'+dkey(b+streak)])streak++;
+  var tried=all.filter(function(r){return !r.off&&r.n>=REC_MIN;});
+  var goodAll=tried.filter(function(r){return r.rate>=GOOD;}).sort(function(a,c){return c.rate-a.rate||c.n-a.n;});
+  var grow=tried.filter(function(r){return r.rate<GOOD;}).sort(function(a,c){return a.rate-c.rate||c.n-a.n;});
+  var fresh=all.filter(function(r){return !r.off&&r.n===0;});
+  var w=(S.weak[g]||[]).length;
+  var msg=!tot?'まだ {記録|きろく}が ないよ。{問題|もんだい}を といて グラフを のばそう！':
+    !tried.length?'3{問|もん} いじょう とくと、グラフに 🌟や 💪の マークが つくよ':
+    !grow.length?'すごい！ ぜんぶ 🌟だよ！ まだの {単元|たんげん}にも ちょうせんしよう！':
+    goodAll.length?'🌟が '+goodAll.length+'こ！ 💪の ところを れんしゅうして 🌟を ふやそう！':'💪の ところを れんしゅうして、🌟を めざそう！';
+  var tile=function(ic,l,v,u){return '<div class="r-tile"><span class="r-ti">'+ic+'</span><span class="r-tb"><span class="r-tl">'+l+'</span><span class="r-tv">'+v+'<small> '+u+'</small></span></span></div>';};
+  var wk=[];for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);wk.push({v:S.days[g+':'+dkey(i)]||0,l:i===0?'きょう':(d.getMonth()+1)+'/'+d.getDate()});}
+  var mx=Math.max.apply(null,wk.map(function(x){return x.v;}))||1;
+  var wkH='<div class="r-card r-wk"><div class="r-h">📅 この 1{週間|しゅうかん}<small>{解|と}いた {問題|もんだい}の {数|かず}</small></div><div class="wk">'+wk.map(function(x,i){
+    return '<div class="wk-c'+(i===6?' now':'')+'"><span class="wk-a"><span class="wk-v">'+(x.v||'')+'</span><span class="wk-b" style="height:'+(x.v?Math.max(8,Math.round(x.v/mx*100)):0)+'%"></span></span><span class="wk-l">'+x.l+'</span></div>';}).join('')+'</div></div>';
+  var goodH='<div class="r-card"><div class="r-h">🌟 {得意|とくい}な ところ</div>'+(goodAll.length?goodAll.slice(0,3).map(function(r){return recItem(r,'good');}).join(''):
+    '<div class="r-empty">3{問|もん} いじょう といて、{正解率|せいかいりつ}が 80%を こえると ここに のるよ</div>')+'</div>';
+  var growH='<div class="r-card"><div class="r-h">💪 これから のびる ところ</div>'+(grow.length?grow.slice(0,3).map(function(r){return recItem(r,'grow');}).join(''):
+    '<div class="r-empty">'+(tried.length?'いまは ないよ！ すごい！':'まだ {記録|きろく}が すくないよ')+'</div>'+
+    (fresh.length?'<div class="r-item is-'+fresh[0].subj+'"><span class="r-ic">'+fresh[0].u.icon+'</span><span class="r-tx"><span class="r-chip">'+SUBJ[fresh[0].subj].e+' '+SUBJ[fresh[0].subj].t+'</span><span class="r-nm">'+fresh[0].u.name+'</span><span class="r-sb">まだ やっていないよ</span></span><button class="r-go" data-a="start" data-v="unit:'+fresh[0].u.id+'">ちょうせん ▶</button></div>':''))+
+    (w?'<button class="r-weak" data-a="start" data-v="weak">💪 {苦手|にがて} {問題|もんだい} '+w+'{問|もん}に ちょうせん ▶</button>':'')+'</div>';
+  var rows=UNITS[g][recSubj].map(function(u){var r=unitRec(g,recSubj,u);
+    var mk=r.off?'😴':r.n<REC_MIN?'':r.rate>=GOOD?'🌟':'💪';
+    return '<div class="br'+(r.off?' off':'')+'"><span class="br-nm"><span class="br-ic">'+u.icon+'</span><span class="br-t">'+u.name+(r.up&&!r.off?'<span class="up">📈 のびてる！</span>':'')+'</span></span>'+
+      '<span class="br-tr"><span class="br-f" style="width:'+(r.off?0:r.rate||0)+'%"></span><i class="br-goal"></i></span>'+
+      '<span class="br-v">'+(r.off?'<small>お{休|やす}み</small>':r.n===0?'<small>まだ</small>':r.rate+'%<small>'+r.n+'{問|もん}</small>')+'</span><span class="br-mk">'+mk+'</span></div>';}).join('');
+  var chart='<div class="r-card r-chart is-'+recSubj+'"><div class="r-h">📊 {単元|たんげん}ごとの {正解率|せいかいりつ}</div><div class="r-tabs">'+
+    ss.map(function(s){return '<button class="r-tab is-'+s+(s===recSubj?' on':'')+'" data-a="recs" data-v="'+s+'">'+SUBJ[s].e+' '+SUBJ[s].t+'</button>';}).join('')+'</div>'+
+    '<div class="bars"><div class="br hdr"><span></span><span class="br-tr ax"><b>0</b><b style="left:50%">50</b><b class="gl" style="left:80%">🌟80</b><b style="left:100%">100%</b></span><span></span><span></span></div>'+rows+'</div>'+
+    '<div class="r-leg"><span>🌟 80% いじょう … {得意|とくい}</span><span>💪 80% より {下|した} … のびしろ</span><span><i></i>{得意|とくい}ライン</span><span>📈 {最近|さいきん} {上|あ}がってきた</span></div></div>';
+  render('<div class="pg pg-rec">'+hd('<button class="back" data-a="home">◀ もどる</button>','<span class="hd-ic">📊</span>がんばりの {記録|きろく}<small>'+g+'{年生|ねんせい}</small>','<span class="hd-sp"></span>')+
+    '<div class="r-msg">'+msg+'</div>'+
+    '<div class="r-top">'+tile('✏️','{解|と}いた {問題|もんだい}',tot,'{問|もん}')+tile('🎯','{正解率|せいかいりつ}',tot?Math.round(ok/tot*100):'－','%')+tile('🔥','{連続|れんぞく}で がんばった',streak,'{日|にち}')+wkH+'</div>'+
+    '<div class="r-main"><div class="r-side">'+goodH+growH+'</div>'+chart+'</div></div>');
+}
+
 /* ========== クイズ ========== */
 function startQuiz(v){
   var g=S.grade,p=v.split(':');
@@ -1108,7 +1545,7 @@ function checkNum(inp,ans){
 }
 function judge(ok){
   var q=Q.cur,g=Q.g;Q.locked=true;
-  var sk=g+':'+q.u,st=S.stats[sk]||{n:0,ok:0};st.n++;if(ok)st.ok++;S.stats[sk]=st;
+  var sk=g+':'+q.u,st=S.stats[sk]||{n:0,ok:0};st.n++;if(ok)st.ok++;st.r=((st.r||'')+(ok?'1':'0')).slice(-10);S.stats[sk]=st;
   var dk=g+':'+today();S.days[dk]=(S.days[dk]||0)+1;
   var wl=S.weak[g]=S.weak[g]||[];
   if(ok){Q.score++;if(Q.mode==='weak')S.weak[g]=wl.filter(function(w){return w.q.prompt!==q.prompt;});}
@@ -1135,6 +1572,8 @@ var ACT={
   grade:function(v){S.grade=+v;save();home();},
   subj:function(v){showSubj(v);},
   settings:function(){settings();},
+  rec:function(){records();},
+  recs:function(v){var y=window.pageYOffset||0;recSubj=v;records();window.scrollTo(0,y);},
   start:function(v){startQuiz(v);},
   hideU:function(id){var u=unitById(S.grade,id);if(confirm(J('「'+u.name+'」を 1{週間|しゅうかん} {出|で}ないように しますか？'))){hideKey(uKey(S.grade,id));view();}},
   unhide:function(k){unhideKey(k);view();},
