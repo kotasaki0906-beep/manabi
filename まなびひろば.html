@@ -277,6 +277,24 @@ body{background-color:#fff7e8;background-image:radial-gradient(rgba(214,170,100,
  .mixbar{padding:8px 18px}.mix-ic{width:42px;height:42px;font-size:24px}
 }
 @media (max-width:640px){.u-row{flex-direction:column}.h-grid,.h-row,.pick-g{grid-template-columns:1fr}.hd-sp{display:none}.u-row.c1 .uc{flex-direction:column}}
+/* v5：1〜6年 */
+.pick-g{grid-template-columns:repeat(3,1fr);max-width:900px;gap:clamp(12px,2.6vmin,28px)}
+.pk{padding:clamp(14px,3vmin,30px) 1vmin;gap:1vmin}
+.pk-e{font-size:clamp(44px,8vmin,80px)}
+.seg{max-width:100%}
+.seg-b{padding:9px clamp(10px,1.9vmin,22px);font-size:clamp(15px,2.2vmin,21px);white-space:nowrap}
+.seg-e{margin-right:4px}
+/* 単元が多い（7つ以上）ときの こみあった並び */
+.u-rows.dense .uc-main{gap:clamp(10px,1.8vmin,18px);padding-top:clamp(12px,2vmin,20px)}
+.u-rows.dense .uc-ic{width:clamp(46px,7.4vmin,70px);height:clamp(46px,7.4vmin,70px);font-size:clamp(24px,4vmin,38px);border-radius:18px}
+.u-rows.dense .uc-name{font-size:clamp(17px,2.6vmin,24px)}
+.u-rows.dense .uc-foot{justify-content:space-between;align-items:center;padding-top:6px;padding-bottom:clamp(10px,1.6vmin,16px)}
+.u-rows.dense .uc-foot .ring{width:clamp(40px,5.4vmin,50px);height:clamp(40px,5.4vmin,50px);margin-left:0}
+.u-rows.dense .uc-foot .ring::before{top:5px;left:5px;right:5px;bottom:5px}
+.u-rows.dense .uc-foot .ring b{font-size:clamp(10px,1.5vmin,12px)}
+.u-rows.dense .u-row.c1 .uc-foot{flex-direction:row;padding:10px clamp(18px,3vmin,30px) 10px 0}
+@media (max-width:760px){.seg-e{display:none}.seg-b{padding:9px clamp(10px,2.4vw,18px)}}
+@media (max-width:640px){.pick-g{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -316,6 +334,22 @@ function unhideKey(k){delete S.hidden[k];save();}
 function daysLeft(k){return Math.max(1,Math.ceil((S.hidden[k]-Date.now())/DAY));}
 function uKey(g,id){return 'u:'+g+':'+id;}
 function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+
+
+/* ========== 学年別漢字（学年別漢字配当表）と表示の切りかえ ========== */
+var KG={
+1:'一右雨円王音下火花貝学気九休玉金空月犬見五口校左三山子四糸字耳七車手十出女小上森人水正生青夕石赤千川先早草足村大男竹中虫町天田土二日入年白八百文木本名目立力林六',
+2:'引羽雲園遠何科夏家歌画回会海絵外角楽活間丸岩顔汽記帰弓牛魚京強教近兄形計元言原戸古午後語工公広交光考行高黄合谷国黒今才細作算止市矢姉思紙寺自時室社弱首秋週春書少場色食心新親図数西声星晴切雪船線前組走多太体台地池知茶昼長鳥朝直通弟店点電刀冬当東答頭同道読内南肉馬売買麦半番父風分聞米歩母方北毎妹万明鳴毛門夜野友用曜来里理話',
+3:'悪安暗医委意育員院飲運泳駅央横屋温化荷界開階寒感漢館岸起期客究急級宮球去橋業曲局銀区苦具君係軽血決研県庫湖向幸港号根祭皿仕死使始指歯詩次事持式実写者主守取酒受州拾終習集住重宿所暑助昭消商章勝乗植申身神真深進世整昔全相送想息速族他打対待代第題炭短談着注柱丁帳調追定庭笛鉄転都度投豆島湯登等動童農波配倍箱畑発反坂板皮悲美鼻筆氷表秒病品負部服福物平返勉放味命面問役薬由油有遊予羊洋葉陽様落流旅両緑礼列練路和',
+4:'愛案以衣位茨印英栄媛塩岡億加果貨課芽賀改械害街各覚潟完官管関観願岐希季旗器機議求泣給挙漁共協鏡競極熊訓軍郡群径景芸欠結建健験固功好香候康佐差菜最埼材崎昨札刷察参産散残氏司試児治滋辞鹿失借種周祝順初松笑唱焼照城縄臣信井成省清静席積折節説浅戦選然争倉巣束側続卒孫帯隊達単置仲沖兆低底的典伝徒努灯働特徳栃奈梨熱念敗梅博阪飯飛必票標不夫付府阜富副兵別辺変便包法望牧末満未民無約勇要養浴利陸良料量輪類令冷例連老労録',
+5:'圧囲移因永営衛易益液演応往桜可仮価河過快解格確額刊幹慣眼紀基寄規喜技義逆久旧救居許境均禁句型経潔件険検限現減故個護効厚耕航鉱構興講告混査再災妻採際在財罪殺雑酸賛士支史志枝師資飼示似識質舎謝授修述術準序招証象賞条状常情織職制性政勢精製税責績接設絶祖素総造像増則測属率損貸態団断築貯張停提程適統堂銅導得毒独任燃能破犯判版比肥非費備評貧布婦武復複仏粉編弁保墓報豊防貿暴脈務夢迷綿輸余容略留領歴',
+6:'胃異遺域宇映延沿恩我灰拡革閣割株干巻看簡危机揮貴疑吸供胸郷勤筋系敬警劇激穴券絹権憲源厳己呼誤后孝皇紅降鋼刻穀骨困砂座済裁策冊蚕至私姿視詞誌磁射捨尺若樹収宗就衆従縦縮熟純処署諸除承将傷障蒸針仁垂推寸盛聖誠舌宣専泉洗染銭善奏窓創装層操蔵臓存尊退宅担探誕段暖値宙忠著庁頂腸潮賃痛敵展討党糖届難乳認納脳派拝背肺俳班晩否批秘俵腹奮並陛閉片補暮宝訪亡忘棒枚幕密盟模訳郵優預幼欲翌乱卵覧裏律臨朗論'};
+var KGR={};(function(){for(var g in KG)Array.from(KG[g]).forEach(function(c){KGR[c]=+g;});})();
+function isKanji(c){return /[㐀-鿿豈-﫿々]/.test(c);}
+function kgMax(w){var m=0;Array.from(w).forEach(function(c){if(!isKanji(c)||c==='々')return;var g=KGR[c]||99;if(g>m)m=g;});return m;}
+/* {漢字|かな} … その学年までに習った漢字だけなら漢字、ちがえば かな で表示（1年は すべて かな） */
+function J(s,g){if(g===undefined)g=(typeof S!=='undefined'&&S&&S.grade)||1;
+  return String(s).replace(/\{([^|{}]+)\|([^{}]+)\}/g,function(m,w,r){return (g>1&&kgMax(w)<=g)?w:r;});}
 
 /* ========== 1年 算数 ========== */
 function g1kazu(){
@@ -391,23 +425,24 @@ var K1=('一|一ねんせい|いち,右|右て|みぎ,雨|雨がふる|あめ,�
 '町|町をあるく|まち,天|天気|てん,田|田んぼ|た,土|土あそび|つち,二|二ひき|に,日|日がのぼる|ひ,入|おふろに入る|はい,年|お年玉|とし,白|白いくも|しろ,八|八じ|はち,'+
 '百|百てん|ひゃく,文|文をよむ|ぶん,木|木のぼり|き,本|本をよむ|ほん,名|名まえ|な,目|目をとじる|め,立|立つ|た,力|力もち|ちから,林|林のなか|はやし,六|六じ|ろく')
   .split(',').map(function(s){var p=s.split('|');return {k:p[0],w:p[1],r:p[2]};});
-var SIMK1=['人入八大火','大犬天太','木本休林森','日白目百田','土王玉上生','千十','右石左','子字学','夕名','力九','見貝目','早草車','口中田','水小木','青早','竹林'];
+var SIMK1=['人入八大火','大犬天','木本休林森','日白目百田','土王玉上生','千十','右石左','子字学','夕名','力九','見貝目','早草車','口中田','水小木','青早','竹林'];
 function under(w,k){return w.replace(k,'<u>'+k+'</u>');}
 function kanjiQ(list,it,sims,grade){
-  var tag=grade===1?'k1:':'k4:';
+  var tag='k'+grade+':';
   var exp=grade===1?'<ruby>'+it.w+'<rt>'+it.w.replace(it.k,it.r)+'</rt></ruby>':it.w+'（'+it.wr+'）';
   var extra={key:tag+it.k,item:'「'+it.k+'」',exp:exp};
   if(Math.random()<.55){
     var same=shuffle(list.filter(function(x){return x.k!==it.k&&Array.from(x.r).length===Array.from(it.r).length;})).map(function(x){return x.r;});
     var rest=shuffle(list).map(function(x){return x.r;});
-    return mc(sub(grade===1?'せんの かんじの よみかたは？':'線の漢字の読みは？')+'<div class="q-word">'+under(it.w,it.k)+'</div>',it.r,same.concat(rest),extra);
+    return mc(sub(grade===1?'せんの かんじの よみかたは？':'{線|せん}の {漢字|かんじ}の {読|よ}み{方|かた}は？')+'<div class="q-word">'+under(it.w,it.k)+'</div>',it.r,same.concat(rest),extra);
   }
   var homo=list.filter(function(x){return x.k!==it.k&&x.r===it.r;}).map(function(x){return x.k;});
   var sim=[];sims.forEach(function(g){if(g.indexOf(it.k)>=0)sim=sim.concat(Array.from(g));});
   var ds=shuffle(homo).concat(shuffle(sim)).concat(shuffle(list).map(function(x){return x.k;}));
-  return mc(sub(grade===1?'□に はいる かんじは どれ？':'□に入る漢字はどれ？')+'<div class="q-word">'+it.w.replace(it.k,'<span class="blank">'+it.r+'</span>')+'</div>',it.k,ds,extra);
+  return mc(sub(grade===1?'□に はいる かんじは どれ？':'□に {入|はい}る {漢字|かんじ}は どれ？')+'<div class="q-word">'+it.w.replace(it.k,'<span class="blank">'+it.r+'</span>')+'</div>',it.k,ds,extra);
 }
-function g1kanji(){var av=K1.filter(function(x){return !isHidden('k1:'+x.k);});if(!av.length)return null;return kanjiQ(K1,pick(av),SIMK1,1);}
+function kanjiGen(g,list,sims){return function(){var av=list.filter(function(x){return !isHidden('k'+g+':'+x.k);});if(!av.length)return null;return kanjiQ(list,pick(av),sims||[],g);};}
+var g1kanji=kanjiGen(1,K1,SIMK1);
 var CATS=[['くだもの','りんご,みかん,ぶどう,いちご,もも,バナナ,メロン,すいか'],['やさい','にんじん,だいこん,きゅうり,なす,トマト,キャベツ,たまねぎ,じゃがいも'],['どうぶつ','いぬ,ねこ,うさぎ,ぞう,ライオン,キリン,さる,くま'],['のりもの','くるま,でんしゃ,ひこうき,ふね,バス,じてんしゃ,しんかんせん,タクシー'],['むし','ちょう,とんぼ,せみ,かぶとむし,ばった,あり,てんとうむし,かまきり'],['いろ','あか,あお,きいろ,みどり,しろ,くろ,ちゃいろ,むらさき'],['からだ','め,みみ,くち,て,あし,あたま,おなか,せなか'],['がっこうの もの','えんぴつ,けしゴム,ノート,ランドセル,こくばん,つくえ,いす,じょうぎ']].map(function(c){return {n:c[0],w:c[1].split(',')};});
 var HANTAI='おおきい:ちいさい,ながい:みじかい,たかい:ひくい,おもい:かるい,あつい:さむい,はやい:おそい,ひろい:せまい,あかるい:くらい,ふとい:ほそい,つよい:よわい,あたらしい:ふるい,うえ:した,みぎ:ひだり,まえ:うしろ,あさ:よる,おきる:ねる,あける:しめる,ふえる:へる,かつ:まける,のぼる:おりる'.split(',').map(function(s){return s.split(':');});
 function g1kotoba(){
@@ -440,7 +475,7 @@ function g4dec(){
 }
 function FR(n,d){return '<span class="fr"><span>'+n+'</span><span>'+d+'</span></span>';}
 function MX(w,n,d){if(n<=0)return String(w);return (w>0?'<span class="mx">'+w+'</span>':'')+FR(n,d);}
-var KABUN='<ruby>仮<rt>か</rt></ruby>分数',TAIBUN='<ruby>帯<rt>たい</rt></ruby>分数';
+var KABUN='{仮|か}分数',TAIBUN='帯分数';
 function g4frac(){
   var t=ri(0,4),d,a,b,w,n,N,ds;
   if(t===0){d=ri(3,12);a=ri(1,d-1);b=ri(1,d-1);var s=a+b;
@@ -520,29 +555,52 @@ var K4=('愛|愛犬|あい|あいけん,案|案内|あん|あんない,以|以�
 '良|良い|よ|よい,料|料理|りょう|りょうり,量|分量|りょう|ぶんりょう,輪|車輪|りん|しゃりん,類|種類|るい|しゅるい,令|命令|れい|めいれい,冷|冷たい|つめ|つめたい,例|例えば|たと|たとえば,連|連続|れん|れんぞく,老|老人|ろう|ろうじん,'+
 '労|苦労|ろう|くろう,録|記録|ろく|きろく')
   .split(',').map(function(s){var p=s.split('|');return {k:p[0],w:p[1],r:p[2],wr:p[3]};});
-function g4kanji(){var av=K4.filter(function(x){return !isHidden('k4:'+x.k);});if(!av.length)return null;return kanjiQ(K4,pick(av),[],4);}
-var KOTO=['{さる}も木から落ちる|犬,鳥,ねこ|その道の名人でも、失敗することがある','石の上にも{三年}|三日,十年,一年|つらくても、がまんして続ければ、いつか成功する',
-'急がば{回れ}|走れ,止まれ,進め|急ぐときほど、遠回りでも安全な方法をとるほうがよい','花より{だんご}|もち,おにぎり,せんべい|見た目の美しさより、実際に役立つものを選ぶ',
-'犬も歩けば{ぼう}に当たる|石,木,人|何かをしようとすると、思いがけないことに出会う','ねこに{小ばん}|かつおぶし,お金,ほうせき|ねうちがわからない人に、よい物をあげてもむだ',
-'二階から{目薬}|水,薬,石|思うようにいかず、もどかしい','ちりも積もれば{山}となる|海,川,島|小さなものでも、たくさん集まれば大きなものになる',
-'七転び{八起き}|九起き,七起き,十起き|何度失敗しても、くじけずに立ち上がる','早起きは{三文}の徳|百円,一両,千両|早起きをすると、何かよいことがある',
-'{百聞}は一見にしかず|千聞,十聞,一聞|何度も話を聞くより、一度自分の目で見るほうがよくわかる','雨ふって{地}固まる|山,空,道|もめごとのあとは、かえって前よりよい状態になる',
-'馬の耳に{念仏}|音楽,お説教,歌|人の意見を聞き流して、少しも気にしない','{灯台}もと暗し|電灯,ろうそく,太陽|身近なことは、かえって気づきにくい',
-'転ばぬ先の{つえ}|くつ,かさ,手|失敗しないように、前もって用心する','良薬は口に{苦し}|あまし,からし,すっぱし|ためになる注意は、聞くのがつらい',
-'足が{ぼう}になる|石,木,鉄|長く歩いたり立ったりして、足がとてもつかれる','{顔}が広い|手,耳,口|知り合いがたくさんいる',
-'{耳}がいたい|鼻,頭,首|自分の弱いところを言われて、聞くのがつらい','{口}がかたい|頭,手,顔|ひみつを人に話さない',
-'{手}を焼く|足,口,目|あつかいにこまる','{目}がない|鼻,口,耳|とても好きである','{鼻}が高い|顔,首,目|とくいになる。じまんに思う',
-'{首}を長くする|手,足,顔|今か今かと、楽しみに待つ','{腹}を立てる|手,首,顔|おこる','{かた}を落とす|首,手,顔|がっかりする',
-'{息}をのむ|水,声,つば|おどろいて、はっと息を止める','{羽}をのばす|根,葉,角|自由になって、のびのびする','ねこの{手}もかりたい|足,しっぽ,耳|とてもいそがしい',
-'すずめの{なみだ}|しっぽ,羽,声|ほんの少し','{馬}が合う|牛,犬,鳥|気が合う','{頭}をかかえる|手,足,顔|どうしたらよいかわからず、こまる',
-'{口}をそろえる|目,耳,鼻|みんなが同じことを言う'].map(function(s){var p=s.split('|');var m=p[0].match(/\{(.+?)\}/);
-  return {full:p[0].replace(/[{}]/g,''),blank:p[0].replace(/\{.+?\}/,'<span class="blank">？</span>'),a:m[1],ds:p[1].split(','),mean:p[2]};});
-function g4koto(){
-  var it=pick(KOTO);
-  if(Math.random()<.5)return mc(sub('？に入る言葉は？')+'<div class="q-main" style="font-size:34px">'+it.blank+'</div><div class="q-hint">意味：'+it.mean+'</div>',it.a,shuffle(it.ds),{exp:it.full});
-  var ds=shuffle(KOTO.filter(function(x){return x!==it;})).map(function(x){return x.mean;});
-  return mc(sub('意味はどれ？')+'<div class="q-main" style="font-size:34px">'+it.full+'</div>',it.mean,ds,{small:true});
+var g4kanji=kanjiGen(4,K4);
+var KOTO=[
+ ['k','[さる]も木から落ちる',['犬','鳥','ねこ'],'その 道の 名人でも、{失敗|しっぱい}する ことが ある'],
+ ['k','石の上にも[三年]',['三日','十年','一年'],'つらくても、がまんして {続|つづ}ければ、いつか {成功|せいこう}する'],
+ ['k','急がば[回れ]',['走れ','止まれ','進め'],'急ぐ ときほど、遠回りでも 安全な {方法|ほうほう}を とる ほうが よい'],
+ ['k','花より[だんご]',['もち','おにぎり','せんべい'],'見た目の 美しさより、じっさいに 役立つ ものを えらぶ'],
+ ['k','犬も歩けば[ぼう]に当たる',['石','木','人'],'何かを しようと すると、思いがけない ことに 出会う'],
+ ['k','ねこに[小ばん]',['かつおぶし','お金','ほうせき'],'ねうちが わからない 人に、よい ものを あげても むだ'],
+ ['k','二階から[目薬]',['水','薬','石'],'思うように いかず、もどかしい'],
+ ['k','ちりも{積|つ}もれば[山]となる',['海','川','島'],'小さな ものでも、たくさん 集まれば 大きな ものに なる'],
+ ['k','七転び[八起き]',['九起き','七起き','十起き'],'何度 {失敗|しっぱい}しても、くじけずに 立ち上がる'],
+ ['k','早起きは[三文]の{徳|とく}',['百円','一両','千両'],'早起きを すると、何か よい ことが ある'],
+ ['k','[百聞]は一見にしかず',['千聞','十聞','一聞'],'何度も 話を 聞くより、一度 自分の 目で 見る ほうが よく わかる'],
+ ['k','雨ふって[地]{固|かた}まる',['山','空','道'],'もめごとの あとは、かえって 前より よい じょうたいに なる'],
+ ['k','馬の耳に[{念仏|ねんぶつ}]',['音楽','おせっきょう','歌'],'人の 意見を 聞き流して、少しも 気に しない'],
+ ['k','[{灯台|とうだい}]もと暗し',['{電灯|でんとう}','ろうそく','太陽'],'身近な ことは、かえって 気づきにくい'],
+ ['k','転ばぬ先の[つえ]',['くつ','かさ','手'],'{失敗|しっぱい}しないように、前もって 用心する'],
+ ['k','{良薬|りょうやく}は口に[苦し]',['あまし','からし','すっぱし'],'ためになる 注意は、聞くのが つらい'],
+ ['i','足が[ぼう]になる',['石','木','鉄'],'長く 歩いたり 立ったりして、足が とても つかれる'],
+ ['i','[顔]が広い',['手','耳','口'],'知り合いが たくさん いる'],
+ ['i','[耳]がいたい',['鼻','頭','首'],'自分の 弱い ところを 言われて、聞くのが つらい'],
+ ['i','[口]がかたい',['頭','手','顔'],'ひみつを 人に 話さない'],
+ ['i','[手]を{焼|や}く',['足','口','目'],'あつかいに こまる'],
+ ['i','[目]がない',['鼻','口','耳'],'とても {好|す}きで ある'],
+ ['i','[鼻]が高い',['顔','首','目'],'とくいに なる。じまんに 思う'],
+ ['i','[首]を長くする',['手','足','顔'],'今か今かと、楽しみに 待つ'],
+ ['i','[はら]を立てる',['手','首','顔'],'おこる'],
+ ['i','[かた]を落とす',['首','手','顔'],'がっかりする'],
+ ['i','[息]をのむ',['水','声','つば'],'おどろいて、はっと 息を 止める'],
+ ['i','[羽]をのばす',['根','葉','角'],'自由に なって、のびのび する'],
+ ['i','ねこの[手]もかりたい',['足','しっぽ','耳'],'とても いそがしい'],
+ ['i','すずめの[なみだ]',['しっぽ','羽','声'],'ほんの 少し'],
+ ['i','[馬]が合う',['牛','犬','鳥'],'気が 合う'],
+ ['i','[頭]をかかえる',['手','足','顔'],'どう したら よいか わからず、こまる'],
+ ['i','[口]をそろえる',['目','耳','鼻'],'みんなが 同じ ことを 言う'],
+ ['i','手に[あせ]にぎる',['水','力','つば'],'どう なるかと、はらはらしながら 見る']
+].map(function(x){var m=x[1].match(/\[(.+?)\]/);
+  return {t:x[0],full:x[1].replace(/[\[\]]/g,''),blank:x[1].replace(/\[.+?\]/,'<span class="blank">？</span>'),a:m[1],ds:x[2],mean:x[3]};});
+function kotoQ(list){
+  var it=pick(list);
+  if(Math.random()<.5)return mc(sub('？に {入|はい}る ことばは？')+'<div class="q-main">'+it.blank+'</div><div class="q-hint">いみ：'+it.mean+'</div>',it.a,shuffle(it.ds),{exp:it.full});
+  var ds=shuffle(list.filter(function(x){return x!==it;})).map(function(x){return x.mean;});
+  return mc(sub('いみは どれ？')+'<div class="q-main">'+it.full+'</div>',it.mean,ds,{small:true});
 }
+function g4koto(){return kotoQ(KOTO);}
+function g3koto(){return kotoQ(KOTO.filter(function(x){return x.t==='k';}));}
 var CONJ_G={J:['だから','それで','すると'],G:['しかし','けれども','でも','ところが'],T:['そして','それから','また','さらに'],S:['それとも','または'],R:['たとえば'],N:['なぜなら'],E:['つまり'],K:['ところで','さて']};
 var CONJ='雨がふってきた。（　）、かさをさした。|だから|J,一生けんめい練習した。（　）、試合に負けてしまった。|しかし|G,朝ごはんを食べた。（　）、歯をみがいた。|それから|T,'+
 'ジュースにしますか。（　）、お茶にしますか。|それとも|S,わたしは果物が好きです。（　）、りんごやみかんです。|たとえば|R,遠足は中止です。（　）、台風が近づいているからです。|なぜなら|N,'+
@@ -558,16 +616,361 @@ function g4conj(){
   return mc(sub('（　）に合う つなぎ言葉は？')+'<div class="q-main">'+it.s.replace('（　）','<span class="blank">　？　</span>')+'</div>',it.a,ds,{exp:it.s.replace('（　）',it.a)});
 }
 
+/* ========== 共通（2〜6年） ========== */
+function fx(n,d){var s=(n/Math.pow(10,d)).toFixed(d);if(d>0)s=s.replace(/0+$/,'').replace(/\.$/,'');return s;}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a;}
+function FRr(n,d){var g=gcd(n,d);n/=g;d/=g;return d===1?String(n):FR(n,d);}
+function qm(s){return '<div class="q-main">'+s+'</div>';}
+/* ちがう あたいの 分数だけを まちがいの 選たくしに する */
+function frDs(V,pairs){return pairs.filter(function(p){return p[0]>0&&p[1]>0&&Math.abs(p[0]/p[1]-V)>1e-9;}).map(function(p){return FRr(p[0],p[1]);});}
+/* 漢字リスト：'X:' で 出題する字を 指定（なければ その学年の 最初の字） */
+function KP(g,src){return src.split(',').map(function(e){var tk=null,m=e.match(/^(.):(.*)$/);if(m){tk=m[1];e=m[2];}
+  var w='',wr='',rd={};e.replace(/([^\[\]])(\[([^\]]+)\])?/g,function(all,c,b,r){w+=c;wr+=r||c;if(r&&rd[c]===undefined)rd[c]=r;return '';});
+  if(!tk)Array.from(w).some(function(c){if(KGR[c]===g){tk=c;return true;}return false;});
+  return {k:tk,w:w,r:rd[tk],wr:wr};});}
+
+/* ========== 2年 算数 ========== */
+function g2hissan(){var t=ri(0,2),a,b;
+  if(t===0){a=ri(12,89);b=ri(12,89);return num(big(a+' ＋ '+b+' ＝ ？'),a+b);}
+  if(t===1){a=ri(30,98);b=ri(11,a-5);return num(big(a+' − '+b+' ＝ ？'),a-b);}
+  a=ri(101,180);b=ri(12,99);return num(big(a+' − '+b+' ＝ ？'),a-b);}
+function g2kuku(){var a=ri(1,9),b=ri(1,9);if(Math.random()<.3)return num(big('？ × '+b+' ＝ '+a*b),a);return num(big(a+' × '+b+' ＝ ？'),a*b);}
+function g2num(){var t=ri(0,4),a,b,c,y;
+  if(t===0){a=ri(1,9);b=ri(0,9);c=ri(0,9);return num(qm('100を '+a+'こ、10を '+b+'こ、<br>1を '+c+'こ あわせた 数は？'),a*100+b*10+c);}
+  if(t===1){a=ri(2,99)*10;return num(qm(a+' は 10を 何こ あつめた 数？'),a/10);}
+  if(t===2){y=pick([1,10,100]);a=ri(100,999-y);var up=Math.random()<.5;return num(qm(a+' より '+y+' '+(up?'大きい':'小さい')+' 数は？'),up?a+y:a-y);}
+  if(t===3){a=ri(100,999);do{b=ri(Math.max(100,a-60),Math.min(999,a+60));}while(b===a);var bg=Math.random()<.5;
+    return mc(sub(bg?'大きい ほうは どっち？':'小さい ほうは どっち？'),String(bg?Math.max(a,b):Math.min(a,b)),[String(bg?Math.min(a,b):Math.max(a,b))]);}
+  y=pick([1,5,10,50,100]);return num(qm('1000より '+y+' 小さい 数は？'),1000-y);}
+function g2len(){var t=ri(0,5),a,b;
+  if(t===0){a=ri(1,5);b=ri(1,99);return num(qm(a+'m '+b+'cm は 何cm？'),a*100+b);}
+  if(t===1){a=ri(1,20);b=ri(1,9);return num(qm(a+'cm '+b+'mm は 何mm？'),a*10+b);}
+  if(t===2){a=ri(1,9);b=ri(1,9);return num(qm(a+'L '+b+'dL は 何dL？'),a*10+b);}
+  if(t===3){var it=pick([['1m','cm',100],['1cm','mm',10],['1L','dL',10],['1L','mL',1000],['1dL','mL',100]]);return num(qm(it[0]+' は 何'+it[1]+'？'),it[2]);}
+  if(t===4){a=ri(21,99);if(a%10===0)a++;var m=Math.floor(a/10),r=a%10,L=function(x,y){return x+'cm '+y+'mm';};
+    return mc(qm(a+'mm は 何cm 何mm？'),L(m,r),[L(m+1,r),L(r,m),L(m,r===9?1:r+1),a+'cm'],{small:true});}
+  a=ri(1,9);b=ri(1,9);var c=ri(1,9),d=ri(1,9);return num(qm(a+'cm'+b+'mm と '+c+'cm'+d+'mm を<br>あわせた 長さは 何mm？'),(a+c)*10+b+d);}
+function g2time(){var t=ri(0,3),h,m;
+  var lab=function(h,m){return h+'時'+(m?m+'分':'');};
+  if(t===0){var it=pick([['1時間は 何分？',60],['1日は 何時間？',24],['午前は 何時間？',12],['午後は 何時間？',12],['1時間30分は 何分？',90],['1時間10分は 何分？',70],['2時間は 何分？',120],['80分は 1時間 何分？',20]]);return num(qm(it[0]),it[1]);}
+  if(t===1){h=ri(1,10);m=ri(0,5)*10;var d=pick([10,20,30,40]),T=h*60+m+d,H=Math.floor(T/60),M=T%60;
+    return mc(qm(lab(h,m)+' から '+d+'分 たった 時こくは？'),lab(H,M),[lab(H+1,M),lab(H,(M+10)%60),lab(h,(m+d)%60),lab(H,(M+50)%60)],{small:true});}
+  if(t===2){h=ri(1,9);var k=ri(1,3);return num(qm(h+'時から '+(h+k)+'時まで 何時間？'),k);}
+  h=ri(1,12);m=ri(0,11)*5+ri(0,4);var hh=function(x){return ((x+23)%12)+1;};
+  return mc(sub('時計を 読もう')+clockSVG(h,m),lab(h,m),[lab(hh(h+1),m),lab(h,(m+5)%60),lab(h,(m+55)%60),lab(hh(h-1),m)],{small:true});}
+function g2frac(){var d,n;
+  if(Math.random()<.6){d=pick([2,3,4]);n=d*ri(2,6);return num(qm(n+'この '+FR(1,d)+' は 何こ？'),n/d);}
+  d=pick([2,3,4,8]);return mc(qm('もとの 大きさを '+d+'つに<br>同じように 分けた 1つ分は？'),FR(1,d),[2,3,4,8].filter(function(x){return x!==d;}).map(function(x){return FR(1,x);}).concat([FR(d,1)]));}
+
+/* ========== 2年 国語 ========== */
+var K2=KP(2,'引[ひ]く,白[しろ]い羽[はね],雨[あま]雲[ぐも],どうぶつ園[えん],遠[えん]足[そく],何[なに]色[いろ],科[か]学[がく],夏[なつ]休[やす]み,家[いえ],歌[うた],'+
+'画[が]用[よう]紙[し],一[いっ]回[かい],会[あ]う,海[うみ],絵[え]本[ほん],外[そと],三[さん]角[かく],楽[たの]しい,生[せい]活[かつ],人[にん]間[げん],'+
+'丸[まる]い,岩[いわ],顔[かお],汽[き]車[しゃ],日[にっ]記[き],帰[かえ]る,弓[ゆみ],牛[うし],金[きん]魚[ぎょ],上[じょう]京[きょう],'+
+'強[つよ]い,教[きょう]室[しつ],近[ちか]い,兄[あに],人[にん]形[ぎょう],計[けい]算[さん],元[げん]気[き],言[い]う,草[そう]原[げん],戸[と],'+
+'古[ふる]い,午[ご]前[ぜん],後[うし]ろ,日[に]本[ほん]語[ご],工[こう]作[さく],公[こう]園[えん],広[ひろ]い,交[こう]通[つう],光[ひかり],考[かんが]える,'+
+'行[い]く,高[たか]い,黄[き]色[いろ],合[あ]わせる,谷[たに],国[こく]語[ご],黒[くろ]い,今[いま],八[はっ]才[さい],細[ほそ]い,'+
+'作[つく]る,足[た]し算[ざん],止[と]まる,市[し]町[ちょう]村[そん],矢[や],姉[あね],思[おも]う,手[て]紙[がみ],お寺[てら],自[じ]分[ぶん],'+
+'時[じ]間[かん],室[しつ]内[ない],社[しゃ]会[かい],弱[よわ]い,首[くび],秋[あき],先[せん]週[しゅう],春[はる],書[か]く,少[すこ]し,'+
+'入[にゅう]場[じょう],色[いろ],食[た]べる,心[こころ],新[あたら]しい,親[おや],図[ず]工[こう],数[かず],西[にし],大[おお]声[ごえ],'+
+'星[ほし],晴[は]れ,切[き]る,雪[ゆき],船[ふね],白[はく]線[せん],前[まえ],一[いち]組[くみ],走[はし]る,多[おお]い,'+
+'太[ふと]い,体[たい]力[りょく],台[だい],地[ち]図[ず],池[いけ],知[し]る,お茶[ちゃ],昼[ひる],長[なが]い,小[こ]鳥[とり],'+
+'朝[あさ],直[なお]す,通[とお]る,弟[おとうと],店[みせ],百[ひゃく]点[てん],電[でん]車[しゃ],刀[かたな],冬[ふゆ],本[ほん]当[とう],'+
+'東[ひがし],答[こた]え,頭[あたま],同[おな]じ,道[みち],読[よ]む,校[こう]内[ない],南[みなみ],肉[にく],馬[うま],'+
+'売[う]る,買[か]う,小[こ]麦[むぎ],半[はん]分[ぶん],一[いち]番[ばん],父[ちち],風[かぜ],分[わ]ける,聞[き]く,お米[こめ],'+
+'歩[ある]く,母[はは],夕[ゆう]方[がた],北[きた],毎[まい]日[にち],妹[いもうと],一[いち]万[まん],明[あか]るい,鳴[な]く,毛[け],'+
+'校[こう]門[もん],夜[よる],野[の]原[はら],友[とも]だち,用[よう]心[じん],日[にち]曜[よう]日[び],来[く]る,里[さと],理[り]科[か],話[はな]す');
+var g2kanji=kanjiGen(2,K2);
+var OTO=['ワンワン','ニャー','コケコッコー','ガチャン','ドカン','ザーザー','ゴロゴロ','ピーポー','モーモー','チュンチュン'];
+function g2kata(){var t=ri(0,2);
+  if(t===0){var k=pick(KATA_W).w;return mc(sub('カタカナで 書く ことばは どれ？'),toHira(k),shuffle(HIRA_W).slice(0,5).map(function(x){return x.w;}),{exp:k});}
+  if(t===1){var it=pick(KATA_W),cs=Array.from(it.w),alts=[];
+    cs.forEach(function(c,i){Array.from(SIM_K[c]||'').forEach(function(r){var a=cs.slice();a[i]=r;alts.push(a.join(''));});});
+    return mc(sub('「'+toHira(it.w)+'」を カタカナで 書くと？'),it.w,shuffle(alts).concat(shuffle(KATA_W).map(function(x){return x.w;})));}
+  return mc(sub('ものの 音や 鳴き声を あらわす ことばは どれ？'),pick(OTO),shuffle(KATA_W).map(function(x){return x.w;}));}
+var g2kotoba=g1kotoba;
+
+/* ========== 3年 算数 ========== */
+var KEI='{径|けい}';
+function g3hissan(){var t=ri(0,3),a,b;
+  if(t===0){a=ri(120,899);b=ri(120,899);return num(big(a+' ＋ '+b+' ＝ ？'),a+b);}
+  if(t===1){a=ri(300,999);b=ri(101,a-50);return num(big(a+' − '+b+' ＝ ？'),a-b);}
+  if(t===2){a=ri(1000,4999);b=ri(1000,4999);return num(big(a+' ＋ '+b+' ＝ ？'),a+b);}
+  a=ri(1000,9999);b=ri(100,a-100);return num(big(a+' − '+b+' ＝ ？'),a-b);}
+function g3mul(){var t=ri(0,3),a,b;
+  if(t===0){a=ri(12,99);b=ri(2,9);}else if(t===1){a=ri(101,999);b=ri(2,9);}else if(t===2){a=ri(12,99);b=ri(11,99);}else{a=ri(101,999);b=ri(11,99);}
+  return num(big(a+' × '+b+' ＝ ？'),a*b);}
+function g3div(){var d=ri(2,9),q=ri(1,9),r=Math.random()<.3?0:ri(1,d-1),a=d*q+r;
+  return num(big(a+' ÷ '+d+' ＝ ？')+'<div class="q-hint">わりきれない ときは「あまり」ボタンを 使おう</div>',r?q+'あまり'+r:q,{keys:'rem',ansHtml:r?q+' あまり '+r:String(q)});}
+function g3dec(){var t=ri(0,4),a,b,d,x,y;
+  if(t===0){a=ri(1,99);b=ri(1,99);return num(big(fx(a,1)+' ＋ '+fx(b,1)+' ＝ ？'),fx(a+b,1),{keys:'dot'});}
+  if(t===1){a=ri(11,99);b=ri(1,a-1);return num(big(fx(a,1)+' − '+fx(b,1)+' ＝ ？'),fx(a-b,1),{keys:'dot'});}
+  if(t===2){a=ri(2,29);return num(qm('0.1を '+a+'こ あつめた 数は？'),fx(a,1),{keys:'dot'});}
+  if(t===3){d=ri(3,10);x=ri(1,d-2);y=ri(1,d-x);var s=x+y;
+    return mc(big(FR(x,d)+' ＋ '+FR(y,d)+' ＝ ？'),s===d?'1':FR(s,d),[FR(s,d+d),FR(x*y===s?s+1:x*y,d),FR(s+1,d),FR(s,d+1),s===d?FR(d-1,d):'1']);}
+  d=ri(3,10);x=ri(2,d);y=ri(1,x-1);var df=x-y;
+  return mc(big((x===d?'1':FR(x,d))+' − '+FR(y,d)+' ＝ ？'),FR(df,d),[FR(df+1,d),FR(x+y,d),FR(df,d+1),df>1?FR(df-1,d):FR(1,d*2)]);}
+function g3wt(){var t=ri(0,3),a,b;
+  if(t===0){a=ri(1,9);b=ri(1,999);return num(qm(a+'kg '+b+'g は 何g？'),a*1000+b);}
+  if(t===1){a=ri(1,9);b=ri(1,999);return num(qm(a+'km '+b+'m は 何m？'),a*1000+b);}
+  if(t===2){var it=pick([['1kg','g',1000],['1km','m',1000],['1t','kg',1000],['1m','mm',1000]]);return num(qm(it[0]+' は 何'+it[1]+'？'),it[2]);}
+  a=ri(2,9);var u=pick([['g','kg'],['m','km'],['kg','t']]);return num(qm((a*1000)+u[0]+' は 何'+u[1]+'？'),a);}
+function g3time(){var t=ri(0,3),a,b;
+  if(t===0){var it=pick([['1分は 何秒？',60],['2分は 何秒？',120],['1分30秒は 何秒？',90],['1分20秒は 何秒？',80],['100秒は 1分 何秒？',40],['3分は 何秒？',180]]);return num(qm(it[0]),it[1]);}
+  if(t===1){a=ri(1,4);b=ri(1,59);return num(qm(a+'分'+b+'秒は 何秒？'),a*60+b);}
+  if(t===2){var s=ri(61,239),m=Math.floor(s/60),r=s%60,L=function(m,r){return m+'分'+(r?r+'秒':'');};
+    return mc(qm(s+'秒は 何分何秒？'),L(m,r),[L(m+1,r),L(m,(r+10)%60),L(m>1?m-1:m+2,r),Math.floor(s/100)+'分'+(s%100)+'秒'],{small:true});}
+  var h=ri(7,10),m1=ri(6,11)*5,d=ri(3,10)*5,T=h*60+m1+d,H=Math.floor(T/60),M=T%60;
+  return num(qm(h+'時'+m1+'分から '+H+'時'+(M?M+'分':'')+'まで 何分？'),d);}
+function g3circle(){var t=ri(0,3),r=ri(2,15),HK='半'+KEI,CK='直'+KEI;
+  if(t===0)return num(qm(HK+'が '+r+'cmの 円の<br>'+CK+'は 何cm？'),r*2);
+  if(t===1)return num(qm(CK+'が '+(r*2)+'cmの 円の<br>'+HK+'は 何cm？'),r);
+  if(t===2){var d=ri(2,8)*2,n=ri(2,5);return num(qm(CK+' '+d+'cmの ボールが '+n+'こ、<br>箱に ぴったり 1列に 入って います。<br>箱の 長さは 何cm？'),d*n);}
+  var it=pick([['球を 切った 切り口は<br>どんな 形？','円',['三角形','四角形','長方形']],['円の 中心から まわりまで<br>ひいた 直線は？',HK,[CK,'中心','円{周|しゅう}']],
+    ['円の 中心を 通って、まわりから<br>まわりまで ひいた 直線は？',CK,[HK,'中心','円{周|しゅう}']],['円の 直'+KEI+'は 半'+KEI+'の 何こ分？','2こ分',['3こ分','4こ分','半分']]]);
+  return mc(qm(it[0]),it[1],it[2]);}
+function g3big(){var t=ri(0,3),n=ri(1,9999)*1000+(Math.random()<.5?ri(0,999):0);
+  var sc=function(x){return Number.isInteger(x)&&x>0&&x<1e8?x:null;};
+  var cand=[sc(n*10),sc(n/10),sc(n*100),sc(n/100),sc(n+10000),sc(n-10000),sc(n+100000)].filter(function(x){return x;});
+  if(t===0)return mc(sub('この 数の 読み方は？')+'<div class="q-word" style="font-size:36px;letter-spacing:1px">'+n+'</div>',jpnum(n),cand.map(jpnum),{small:true});
+  if(t===1)return mc(sub('数字で 書くと？')+'<div class="q-word">'+jpnum(n)+'</div>',String(n),cand.map(String),{small:true});
+  if(t===2){var k=pick([10,100]),m=ri(1,9999)*pick([1,10]);if(Math.random()<.4){m=m*10;return num(qm(m+' を 10で わった 数は？'),m/10);}return num(qm(m+' を '+k+'倍した 数は？'),m*k);}
+  var a=ri(1,99),b=ri(1,9);return num(qm('1万を '+a+'こ、1000を '+b+'こ<br>あわせた 数は？'),a*10000+b*1000);}
+
+/* ========== 3年 国語 ========== */
+var K3=KP(3,'悪[わる]い,安[あん]心[しん],暗[くら]い,医[い]者[しゃ],委[い]員[いん],意[い]見[けん],育[そだ]てる,会[かい]員[いん],入[にゅう]院[いん],飲[の]む,'+
+'運[うん]動[どう],水[すい]泳[えい],駅[えき],中[ちゅう]央[おう],横[よこ],屋[や]根[ね],気[き]温[おん],化[か]石[せき],荷[に]物[もつ],界:世[せ]界[かい],'+
+'開[ひら]く,二[に]階[かい],寒[さむ]い,感[かん]想[そう],漢[かん]字[じ],図[と]書[しょ]館[かん],川[かわ]岸[ぎし],起[お]きる,学[がっ]期[き],お客[きゃく]さん,'+
+'究:研[けん]究[きゅう],急[いそ]ぐ,学[がっ]級[きゅう],お宮[みや],地[ち]球[きゅう],去[きょ]年[ねん],橋[はし],作[さ]業[ぎょう],曲[ま]がる,局:薬[やっ]局[きょく],'+
+'銀[ぎん]色[いろ],区[く]切[ぎ]る,苦[にが]い,道[どう]具[ぐ],君[きみ],係[かかり],軽[かる]い,血[ち],決[き]める,研[と]ぐ,'+
+'県[けん],金[きん]庫[こ],湖[みずうみ],向[む]こう,幸[しあわ]せ,港[みなと],番[ばん]号[ごう],大[だい]根[こん],お祭[まつ]り,皿[さら],'+
+'仕[し]事[ごと],死[し]ぬ,使[つか]う,始[はじ]まる,指[ゆび],歯[は],詩[し],次[つぎ],火[か]事[じ],持[も]つ,'+
+'入[にゅう]学[がく]式[しき],実[み],写[しゃ]真[しん],学[がく]者[しゃ],主[しゅ]人[じん]公[こう],守[まも]る,取[と]る,お酒[さけ],受[う]ける,本[ほん]州[しゅう],'+
+'拾[ひろ]う,終[お]わる,学[がく]習[しゅう],集[あつ]める,住[す]む,重[おも]い,宿[しゅく]題[だい],台[だい]所[どころ],暑[あつ]い,助[たす]ける,'+
+'昭[しょう]和[わ],消[け]す,商[しょう]店[てん],文[ぶん]章[しょう],勝[か]つ,乗[の]る,植[う]える,申[もう]す,身[しん]長[ちょう],神[かみ]さま,'+
+'真[ま]っ白[しろ],深[ふか]い,進[すす]む,世[よ]の中[なか],整[せい]理[り],昔[むかし],全[ぜん]部[ぶ],相[あい]手[て],送[おく]る,想:予[よ]想[そう],'+
+'息[いき],速[はや]い,家[か]族[ぞく],他[ほか],打[う]つ,対[たい]立[りつ],待[ま]つ,代[か]わる,第[だい]一[いち],題:話[わ]題[だい],'+
+'石[せき]炭[たん],短[みじか]い,談:相[そう]談[だん],着[き]る,注[ちゅう]意[い],電[でん]柱[ちゅう],丁[てい]ねい,手[て]帳[ちょう],調[しら]べる,追[お]う,'+
+'定[てい]食[しょく],庭[にわ],口[くち]笛[ぶえ],鉄[てつ]道[どう],転[ころ]ぶ,都[と]会[かい],今[こん]度[ど],投[な]げる,豆[まめ],島[しま],'+
+'お湯[ゆ],登[のぼ]る,一[いっ]等[とう],動[うご]く,童[どう]話[わ],農[のう]家[か],波[なみ],心[しん]配[ぱい],二[に]倍[ばい],箱[はこ],'+
+'畑[はたけ],出[しゅっ]発[ぱつ],反[はん]対[たい],坂[さか]道[みち],黒[こく]板[ばん],皮[かわ],悲[かな]しい,美[うつく]しい,鼻[はな],筆[ふで],'+
+'氷[こおり],表[ひょう],秒[びょう],病[びょう]気[き],作[さく]品[ひん],負[ま]ける,部[ぶ]分[ぶん],服[ふく],福[ふく],生[いき]物[もの],'+
+'平[たい]ら,返[かえ]す,勉[べん]強[きょう],放[ほう]送[そう],味[あじ],命[いのち],地[じ]面[めん],問[もん]題[だい],役[やく],薬[くすり],'+
+'自[じ]由[ゆう],油[あぶら],有[ゆう]名[めい],遊[あそ]ぶ,予[よ]定[てい],羊[ひつじ],洋[よう]服[ふく],葉[は],太[たい]陽[よう],王[おう]様[さま],'+
+'落[お]ちる,流[なが]れる,旅[たび],両[りょう]手[て],緑[みどり],お礼[れい],一[いち]列[れつ],練[れん]習[しゅう],道[どう]路[ろ],和[わ]食[しょく]');
+var g3kanji=kanjiGen(3,K3);
+var ROMA=('さかな:sakana,くるま:kuruma,いぬ:inu,ねこ:neko,やま:yama,うみ:umi,そら:sora,はな:hana,あめ:ame,かさ:kasa,たまご:tamago,めがね:megane,ほん:hon,みかん:mikan,とまと:tomato,'+
+'ばなな:banana,さくら:sakura,からす:karasu,うさぎ:usagi,たぬき:tanuki,きのこ:kinoko,かめ:kame,まど:mado,かがみ:kagami,なまえ:namae,ことば:kotoba,おにぎり:onigiri,かえる:kaeru,'+
+'ゆき:yuki,よる:yoru,わに:wani,てがみ:tegami,もり:mori,けむり:kemuri,ねずみ:nezumi,あたま:atama,からだ:karada,みどり:midori,さる:saru,くも:kumo,まめ:mame,なみ:nami')
+  .split(',').map(function(s){return s.split(':');});
+function g3romaji(){var it=pick(ROMA);
+  if(Math.random()<.5){var v='aiueo',wr=[];Array.from(it[1]).forEach(function(c,i){if(v.indexOf(c)>=0)wr.push(it[1].slice(0,i)+pick(Array.from(v.replace(c,'')))+it[1].slice(i+1));});
+    return mc(sub('ローマ字で 書くと？')+'<div class="q-word">'+it[0]+'</div>',it[1],shuffle(wr).concat(shuffle(ROMA).map(function(x){return x[1];})));}
+  var same=ROMA.filter(function(x){return x!==it&&x[0].length===it[0].length;}).map(function(x){return x[0];});
+  return mc(sub('ローマ字を 読むと？')+'<div class="q-word">'+it[1]+'</div>',it[0],shuffle(same).concat(shuffle(ROMA).map(function(x){return x[0];})));}
+var JW=ROMA.map(function(x){return x[0];}).concat(HIRA_W.map(function(x){return x.w;})).filter(function(w,i,a){return a.indexOf(w)===i&&Array.from(w).every(function(c){return BASIC.indexOf(c)>=0;});});
+function g3jisho(){var first=Math.random()<.6,ws;
+  if(Math.random()<.5){var c=pick(JW).charAt(0),same=JW.filter(function(w){return w.charAt(0)===c;});ws=same.length>=4?shuffle(same).slice(0,4):shuffle(JW).slice(0,4);}else ws=shuffle(JW).slice(0,4);
+  var s=ws.slice().sort(),ans=first?s[0]:s[3];
+  return mc(sub('国語じてんで いちばん '+(first?'前':'後ろ')+'に 出て くる ことばは？'),ans,ws.filter(function(w){return w!==ans;}));}
+
+/* ========== 4年 算数（追加） ========== */
+function g4area(){var t=ri(0,4),a=ri(2,15),b=ri(2,15);
+  if(t===0)return num(qm('たて '+a+'cm、よこ '+b+'cmの<br>長方形の 面積は 何cm²？'),a*b);
+  if(t===1)return num(qm('1辺が '+a+'cmの 正方形の<br>面積は 何cm²？'),a*a);
+  if(t===2)return num(qm('面積が '+(a*b)+'cm²で、たてが '+a+'cmの<br>長方形。よこは 何cm？'),b);
+  if(t===3){a=ri(2,20);b=ri(2,30);return num(qm('たて '+a+'m、よこ '+b+'mの<br>花だんの 面積は 何m²？'),a*b);}
+  var it=pick([['1m²','cm²',10000],['1a','m²',100],['1ha','m²',10000],['1km²','m²',1000000],['1ha','a',100]]);return num(qm(it[0]+' は 何'+it[1]+'？'),it[2]);}
+function g4gaisu(){var t=ri(0,3),n=ri(1000,99999),SY='四{捨|しゃ}五入',GS='{概|がい}数';
+  if(t===0)return num(qm(n+' を '+SY+'して、<br>百の位までの '+GS+'に すると？'),Math.round(n/100)*100);
+  if(t===1)return num(qm(n+' を '+SY+'して、<br>千の位までの '+GS+'に すると？'),Math.round(n/1000)*1000);
+  if(t===2){var p=Math.pow(10,String(n).length-2);return num(qm(n+' を '+SY+'して、<br>上から 2けたの '+GS+'に すると？'),Math.round(n/p)*p);}
+  var base=ri(11,99)*10,ans=ri(base-5,base+4);
+  return mc(qm(SY+'して、十の位までの '+GS+'に<br>すると '+base+' に なる 数は どれ？'),String(ans),[String(base-6),String(base+5),String(base+ri(6,9)),String(base-ri(7,9))]);}
+
+/* ========== 5年 算数 ========== */
+function nt10(){var x;do{x=ri(2,49);}while(x%10===0);return x;}
+function g5dec(){var t=ri(0,3),A,B,Q;
+  if(t===0){A=nt10();B=nt10();return num(big(fx(A,1)+' × '+fx(B,1)+' ＝ ？'),fx(A*B,2),{keys:'dot'});}
+  if(t===1){A=ri(2,9);B=nt10();return num(big(A+' × '+fx(B,1)+' ＝ ？'),fx(A*B,1),{keys:'dot'});}
+  if(t===2){B=nt10();Q=nt10();return num(big(fx(B*Q,2)+' ÷ '+fx(B,1)+' ＝ ？'),fx(Q,1),{keys:'dot'});}
+  B=nt10();Q=ri(2,30);return num(big(fx(B*Q,1)+' ÷ '+fx(B,1)+' ＝ ？'),String(Q),{keys:'dot'});}
+function g5frac(){var d1,d2;do{d1=ri(2,9);d2=ri(2,9);}while(d1===d2);var n1=ri(1,d1-1),n2=ri(1,d2-1),add=Math.random()<.5;
+  if(!add&&n1*d2<n2*d1){var t=n1;n1=n2;n2=t;t=d1;d1=d2;d2=t;}
+  if(n1*d2===n2*d1)add=true;
+  var D=d1*d2,N=add?n1*d2+n2*d1:n1*d2-n2*d1,V=N/D;
+  var ds=frDs(V,add?[[n1+n2,d1+d2],[N+1,D],[N-1,D],[n1+n2,D],[N,D+1]]:[[Math.abs(n1-n2)||1,Math.abs(d1-d2)||1],[N+1,D],[N+2,D],[n1*d2+n2*d1,D],[N,D+1]]);
+  return mc(big(FR(n1,d1)+' '+(add?'＋':'−')+' '+FR(n2,d2)+' ＝ ？')+'<div class="q-hint">答えは 約分しよう（1より 大きい ときは 仮分数で OK）</div>',FRr(N,D),ds);}
+function g5yaku(){var t=ri(0,4),a,b,x,y,k;
+  if(t===0){k=ri(2,9);do{x=ri(1,6);y=ri(1,6);}while(x===y||gcd(x,y)!==1);return num(qm((k*x)+' と '+(k*y)+' の 最大公約数は？'),k);}
+  if(t===1){a=ri(2,12);do{b=ri(2,12);}while(b===a);return num(qm(a+' と '+b+' の 最小公倍数は？'),a*b/gcd(a,b));}
+  if(t===2){var n,d;k=pick([2,3,4,6]);do{d=ri(3,9);n=ri(1,d-1);}while(gcd(n,d)!==1);
+    var ds=[FR(n+1,d),FR(n,d+1),FR(d,n),FR(n*k-1,d*k)];if(k===4||k===6)ds.unshift(FR(n*2,d*2));
+    return mc(sub('約分すると？')+big(FR(n*k,d*k)),FR(n,d),ds);}
+  if(t===3){a=pick([6,8,10,12,15,16,18,20,24,28,30,36]);var c=0;for(var i=1;i<=a;i++)if(a%i===0)c++;return num(qm(a+' の 約数は 全部で いくつ？'),c);}
+  b=ri(3,9);a=pick([30,40,50,60]);return num(qm('1から '+a+'までの 数で、<br>'+b+' の 倍数は いくつ？'),Math.floor(a/b));}
+function g5wari(){var t=ri(0,4);
+  if(t===0){var A=pick([20,40,60,80,100,120,200]),p=pick([5,10,20,25,30,40,50,60,75]);if(A*p%100)p=50;return num(qm(A+'人の '+p+'% は 何人？'),A*p/100);}
+  if(t===1){var Y=pick([20,40,80,200,400]),p2=pick([10,20,25,50,75]);return num(qm((Y*p2/100)+' は '+Y+' の 何%？'),p2);}
+  if(t===2){var v=ri(1,99);return num(qm('{割|わり}合 '+fx(v,2)+' を 百分率で<br>表すと 何%？'),v);}
+  if(t===3){var v2=ri(1,9)*10;return num(qm(v2+'% を 小数で 表すと？'),fx(v2,2),{keys:'dot'});}
+  var pr=pick([200,300,400,500,800,1000]),w=ri(1,5);return num(qm(pr+'円の '+w+'{割|わり}は 何円？'),pr*w/10);}
+function g5avg(){var t=ri(0,3),i;
+  if(t===0){var n=ri(3,5),m,a,s,last;do{m=ri(4,15);a=[];s=0;for(i=0;i<n-1;i++){var x=ri(Math.max(1,m-4),m+4);a.push(x);s+=x;}last=m*n-s;}while(last<1||last>30);
+    a.push(last);return num(qm(shuffle(a).join('、')+' の<br>平均は？'),m);}
+  if(t===1){var L=ri(2,9),p=ri(2,9)*20;return num(qm(L+'mで '+(L*p)+'円の リボン。<br>1mあたり 何円？'),p);}
+  if(t===2){var c=ri(2,8),per=ri(2,9)*10;return num(qm('1m²あたり '+per+'kgの いもが とれる 畑。<br>'+c+'m²では 何kg とれる？'),per*c);}
+  var k=ri(3,4),av,y;do{av=ri(14,18)*5;y=ri(10,20)*5;}while((av*k+y)%(k+1)!==0);
+  return num(qm(k+'回の テストの 平均が '+av+'点。<br>'+(k+1)+'回目が '+y+'点だと、<br>'+(k+1)+'回の 平均は 何点？'),(av*k+y)/(k+1));}
+function g5shape(){var t=ri(0,5),a=ri(2,12),h=ri(2,12);
+  if(t===0){if(a*h%2)a++;return num(qm('底辺 '+a+'cm、高さ '+h+'cmの<br>三角形の 面積は 何cm²？'),a*h/2);}
+  if(t===1)return num(qm('底辺 '+a+'cm、高さ '+h+'cmの<br>平行四辺形の 面積は 何cm²？'),a*h);
+  if(t===2){var u=ri(2,8),l=ri(u+1,14);if((u+l)*h%2)h++;return num(qm('上底 '+u+'cm、下底 '+l+'cm、高さ '+h+'cmの<br>台形の 面積は 何cm²？'),(u+l)*h/2);}
+  if(t===3){var b=ri(2,10),c=ri(2,10);return num(qm('たて '+a+'cm、よこ '+b+'cm、高さ '+c+'cmの<br>直方体の 体積は 何cm³？'),a*b*c);}
+  if(t===4){var x=ri(3,14)*5,y=ri(3,14)*5;return num(qm('三角形の 2つの 角が '+x+'°と '+y+'°。<br>のこりの 角は 何度？'),180-x-y);}
+  var p=ri(12,20)*5,q=ri(14,24)*5,r=ri(12,20)*5;return num(qm('四角形の 3つの 角が '+p+'°、'+q+'°、'+r+'°。<br>のこりの 角は 何度？'),360-p-q-r);}
+function g5speed(){var t=ri(0,4),v=ri(3,16)*5,h=ri(2,5);
+  if(t===0)return num(qm('時速 '+v+'kmで '+h+'時間 走ると、<br>何km 進む？'),v*h);
+  if(t===1)return num(qm((v*h)+'kmを '+h+'時間で 走る 車の 速さは<br>時速 何km？'),v);
+  if(t===2)return num(qm('時速 '+v+'kmで '+(v*h)+'km 進むのに<br>何時間 かかる？'),h);
+  if(t===3){var m=pick([50,100,200,250,500,1000]);return num(qm('分速 '+m+'m は 時速 何km？'),m*60/1000);}
+  var s=ri(2,20);return num(qm('秒速 '+s+'m は 分速 何m？'),s*60);}
+
+/* ========== 5年 国語 ========== */
+var K5=KP(5,'気[き]圧[あつ],周[しゅう]囲[い],移[うつ]る,原[げん]因[いん],永[えい]遠[えん],運[うん]営[えい],衛[えい]星[せい],易[やさ]しい,利[り]益[えき],液[えき]体[たい],'+
+'演[えん]技[ぎ],応[おう]答[とう],往[おう]来[らい],桜[さくら],可[か]能[のう],仮[かり],物[ぶっ]価[か],河[か]川[せん],過[す]ぎる,快[かい]晴[せい],'+
+'解[と]く,合[ごう]格[かく],確[たし]かめる,金[きん]額[がく],朝[ちょう]刊[かん],新[しん]幹[かん]線[せん],慣[な]れる,眼[がん]科[か],世[せい]紀[き],基[き]本[ほん],'+
+'寄[よ]る,規[き]則[そく],喜[よろこ]ぶ,特[とく]技[ぎ],正[せい]義[ぎ],逆[ぎゃく],久[ひさ]しぶり,旧[きゅう]式[しき],救[すく]う,居[い]間[ま],'+
+'許[ゆる]す,国[こっ]境[きょう],平[へい]均[きん],禁[きん]止[し],文[もん]句[く],大[おお]型[がた],経[けい]験[けん],清[せい]潔[けつ],事[じ]件[けん],険[けわ]しい,'+
+'検[けん]査[さ],限[かぎ]る,現[げん]在[ざい],減[へ]る,事[じ]故[こ],個[こ]人[じん],護:保[ほ]護[ご],効[こう]果[か],厚[あつ]い,耕[たがや]す,'+
+'航[こう]海[かい],鉱[こう]石[せき],構[こう]成[せい],興[きょう]味[み],講[こう]堂[どう],告:報[ほう]告[こく],混[ま]ぜる,調[ちょう]査[さ],再[ふたた]び,火[か]災[さい],'+
+'妻[つま],採[さい]集[しゅう],国[こく]際[さい],在[ざい]校[こう]生[せい],財[さい]布[ふ],罪[つみ],殺[さっ]虫[ちゅう],雑[ざっ]草[そう],酸[さん]素[そ],賛[さん]成[せい],'+
+'力[りき]士[し],支[ささ]える,日[に]本[ほん]史[し],意[い]志[し],枝[えだ],教[きょう]師[し],資[し]料[りょう],飼[か]う,指[し]示[じ],似[に]る,'+
+'知[ち]識[しき],質[しつ]問[もん],校[こう]舎[しゃ],感[かん]謝[しゃ],授[じゅ]業[ぎょう],修[しゅう]理[り],述[の]べる,手[しゅ]術[じゅつ],準[じゅん]備[び],順[じゅん]序[じょ],'+
+'招[まね]く,証[しょう]明[めい],象[ぞう],賞[しょう]品[ひん],条[じょう]件[けん],年[ねん]賀[が]状[じょう],日[にち]常[じょう],友[ゆう]情[じょう],織[お]る,職[しょく]員[いん],'+
+'制[せい]服[ふく],性[せい]格[かく],政[せい]治[じ],大[おお]勢[ぜい],精[せい]神[しん],製[せい]品[ひん],税[ぜい]金[きん],責[せき]任[にん],成[せい]績[せき],直[ちょく]接[せつ],'+
+'設[せっ]計[けい],絶[ぜっ]対[たい],祖[そ]父[ふ],素[す]直[なお],総[そう]理[り]大[だい]臣[じん],造[つく]る,想[そう]像[ぞう],増[ふ]える,反[はん]則[そく],測[はか]る,'+
+'金[きん]属[ぞく],率:確[かく]率[りつ],損[そん],貸[か]す,態[たい]度[ど],団[だん]体[たい],断[ことわ]る,建[けん]築[ちく],貯[ちょ]金[きん],引[ひ]っ張[ぱ]る,'+
+'停[てい]電[でん],提[てい]出[しゅつ],日[にっ]程[てい],適[てき]当[とう],統[とう]一[いつ],食[しょく]堂[どう],銅[どう],指[し]導[どう],得[とく]意[い],毒[どく],'+
+'独[ひと]り,任[まか]せる,燃[も]える,能[のう]力[りょく],破[やぶ]る,犯[はん]人[にん],判[はん]断[だん],出[しゅっ]版[ぱん],比[くら]べる,肥[ひ]料[りょう],'+
+'非[ひ]常[じょう]口[ぐち],費[ひ]用[よう],備[そな]える,評[ひょう]判[ばん],貧[まず]しい,毛[もう]布[ふ],夫[ふう]婦[ふ],武[ぶ]器[き],復[ふく]習[しゅう],複[ふく]数[すう],'+
+'仏[ほとけ]さま,小[こ]麦[むぎ]粉[こ],編[あ]む,弁[べん]当[とう],保[ほ]健[けん],お墓[はか],予[よ]報[ほう],豊[ゆた]か,防[ふせ]ぐ,貿[ぼう]易[えき],'+
+'暴[あば]れる,山[さん]脈[みゃく],事[じ]務[む],夢[ゆめ],迷[まよ]う,綿[わた],輸[ゆ]出[しゅつ],余[あま]る,内[ない]容[よう],省[しょう]略[りゃく],'+
+'留[る]守[す],領[りょう]土[ど],歴[れき]史[し]');
+var g5kanji=kanjiGen(5,K5);
+var KEIGO=[['行く','いらっしゃる','うかがう','参る'],['来る','いらっしゃる','参る'],['言う','おっしゃる','申す'],['見る','ご{覧|らん}になる','{拝|はい}見する'],['食べる','めし上がる','いただく'],
+  ['いる','いらっしゃる','おる'],['する','なさる','いたす'],['聞く','お聞きになる','うかがう'],['会う','お会いになる','お目に かかる'],['知る','ご{存|ぞん}じだ','{存|ぞん}じる']];
+var TEINEI=[['これは 本だ。','これは 本です。'],['学校に 行く。','学校に 行きます。'],['ごはんを 食べる。','ごはんを 食べます。'],['雨が ふる。','雨が ふります。'],['名前を 書く。','名前を 書きます。'],['あれは 駅だ。','あれは 駅です。'],['公園で 遊ぶ。','公園で 遊びます。']];
+function g5keigo(){var t=ri(0,2);
+  if(t<2){var it=pick(KEIGO),son=t===0,ans=son?it[1]:it[2],ds=[son?it[2]:it[1]];
+    KEIGO.forEach(function(o){if(o===it)return;var c=son?o[1]:o[2];if(it.indexOf(c)<0)ds.push(c);});
+    return mc(sub('「'+it[0]+'」の '+(son?'{尊敬|そんけい}語':'{謙譲|けんじょう}語')+'は どれ？'),ans,[ds[0]].concat(shuffle(ds.slice(1))));}
+  var p=pick(TEINEI);return mc(sub('ていねい語を 使った 文は どれ？'),p[1],shuffle(TEINEI.filter(function(x){return x!==p;})).map(function(x){return x[0];}),{small:true});}
+var GOSHU=[['やど','旅館','ホテル'],['はじめ','開始','スタート'],['きまり','規則','ルール'],['くだもの','果実','フルーツ'],['ひるごはん','昼食','ランチ'],
+  ['はやさ','速度','スピード'],['きっぷ','乗車{券|けん}','チケット'],['ためし','試験','テスト'],['あつまり','会合','ミーティング'],['かたち','形式','スタイル']];
+var GN=['和語','漢語','外来語'];
+function g5goshu(){var k=ri(0,2);
+  if(Math.random()<.5){var rows=shuffle(GOSHU).slice(0,4);
+    return mc(sub('次の うち、'+GN[k]+'は どれ？'),rows[0][k],rows.slice(1).map(function(r){return r[(k+ri(1,2))%3];}));}
+  var it=pick(GOSHU),from=(k+ri(1,2))%3;
+  return mc(sub('「'+it[from]+'」と 同じ いみの '+GN[k]+'は？'),it[k],[it[3-from-k]].concat(shuffle(GOSHU.filter(function(x){return x!==it;})).map(function(x){return x[k];})));}
+
+/* ========== 6年 算数 ========== */
+function g6frac(){var a,b,c,d;do{b=ri(2,9);a=ri(1,b+3);c=ri(1,9);d=ri(2,9);}while(gcd(a,b)!==1||gcd(c,d)!==1||a===b);
+  var mul=Math.random()<.5,N=mul?a*c:a*d,D=mul?b*d:b*c,V=N/D;
+  var ds=frDs(V,mul?[[a*d,b*c],[a+c,b+d],[a*c,b+d],[b*d,a*c],[N+1,D]]:[[a*c,b*d],[b*c,a*d],[a+d,b+c],[N+1,D],[N,D+1]]);
+  return mc(big(FR(a,b)+' '+(mul?'×':'÷')+' '+FR(c,d)+' ＝ ？')+'<div class="q-hint">答えは 約分しよう（仮分数で OK）</div>',FRr(N,D),ds);}
+function g6ratio(){var t=ri(0,3),a=ri(1,9),b,k=ri(2,8);do{b=ri(1,9);}while(b===a||gcd(a,b)!==1);
+  if(t===0){var hb=Math.random()<.5;return num(sub('？に 入る 数は？')+big(a+' : '+b+' ＝ '+(hb?(a*k)+' : ？':'？ : '+(b*k))),hb?b*k:a*k);}
+  if(t===1)return mc(sub('{簡単|かんたん}な 比に すると？')+big((a*k)+' : '+(b*k)),a+' : '+b,[b+' : '+a,(a+1)+' : '+b,a+' : '+(b+1),(a*k)+' : '+b]);
+  if(t===2)return mc(sub('比の 値は？')+big(a+' : '+b),FRr(a,b),frDs(a/b,[[b,a],[a,a+b],[b,a+b],[a+1,b]]));
+  var M=Math.random()<.5;return num(qm(((a+b)*k)+'本の えんぴつを '+a+' : '+b+' に 分けると、<br>'+(M?'多い':'少ない')+' ほうは 何本？'),(M?Math.max(a,b):Math.min(a,b))*k);}
+function g6circle(){var t=ri(0,3),r=ri(1,10),h=ri(2,10),H='<div class="q-hint">円周率は 3.14</div>';
+  if(t===0)return num(qm('半径 '+r+'cmの 円の 面積は 何cm²？')+H,fx(314*r*r,2),{keys:'dot'});
+  if(t===1)return num(qm('直径 '+(r*2)+'cmの 円の 円周は 何cm？')+H,fx(314*r*2,2),{keys:'dot'});
+  if(t===2){var S=ri(3,30);return num(qm('底面積が '+S+'cm²、高さ '+h+'cmの<br>角柱の 体積は 何cm³？'),S*h);}
+  r=ri(1,5);return num(qm('底面の 半径が '+r+'cm、高さ '+h+'cmの<br>円柱の 体積は 何cm³？')+H,fx(314*r*r*h,2),{keys:'dot'});}
+function g6moji(){var t=ri(0,4),x=ri(2,15),a=ri(2,12),X='<i>x</i>',e;
+  if(t===0)e=X+' ＋ '+a+' ＝ '+(x+a);
+  else if(t===1){x=ri(a+1,a+20);e=X+' − '+a+' ＝ '+(x-a);}
+  else if(t===2)e=X+' × '+a+' ＝ '+(x*a);
+  else if(t===3)e=X+' ÷ '+a+' ＝ '+x;
+  else{var b=ri(1,20);e=a+' × '+X+' ＋ '+b+' ＝ '+(a*x+b);}
+  return num(sub(X+' に あてはまる 数は？')+big(e),t===3?x*a:x);}
+function g6case(){var t=ri(0,5),n,i,f=1;
+  if(t===0){n=ri(3,5);for(i=2;i<=n;i++)f*=i;return num(qm(n+'人が 1列に ならぶ<br>ならび方は 何通り？'),f);}
+  if(t===1){n=ri(3,6);return num(qm(n+'人の 中から 2人の 当番を えらぶ<br>組み合わせは 何通り？'),n*(n-1)/2);}
+  if(t===2){n=ri(4,6);return num(qm(n+'チームが、どの チームとも 1回ずつ<br>試合を すると、全部で 何試合？'),n*(n-1)/2);}
+  if(t===3){n=ri(2,4);return num(qm('コインを '+n+'回 投げる とき、<br>表と 裏の 出方は 何通り？'),Math.pow(2,n));}
+  if(t===4){n=ri(3,5);return num(qm('1から '+n+'までの カードから 2まいを ならべて、<br>2けたの 数を つくると 何通り？'),n*(n-1));}
+  n=ri(3,5);return num(qm(n+'人から 委員長と 副委員長を<br>1人ずつ えらぶと 何通り？'),n*(n-1));}
+
+/* ========== 6年 国語 ========== */
+var K6=KP(6,'胃[い],異[こと]なる,遺[い]産[さん],地[ち]域[いき],宇[う]宙[ちゅう],映[えい]画[が],延[の]びる,沿[そ]う,恩[おん]人[じん],我[わ]が家[や],'+
+'灰[はい]色[いろ],拡[かく]大[だい],革[かく]命[めい],内[ない]閣[かく],割[わ]る,株[かぶ],干[ほ]す,巻[ま]く,看[かん]板[ばん],簡[かん]単[たん],'+
+'危[あぶ]ない,机[つくえ],指[し]揮[き],貴[き]重[ちょう],疑[うたが]う,吸[す]う,子[こ]供[ども],胸[むね],故[こ]郷[きょう],勤[つと]める,'+
+'筋[きん]肉[にく],太[たい]陽[よう]系[けい],敬[けい]語[ご],警[けい]察[さつ],劇[げき],感[かん]激[げき],穴[あな],入[にゅう]場[じょう]券[けん],絹[きぬ],権[けん]利[り],'+
+'憲[けん]法[ぽう],水[すい]源[げん],厳[きび]しい,自[じ]己[こ],呼[よ]ぶ,誤[ご]解[かい],后:皇[こう]后[ごう],親[おや]孝[こう]行[こう],天[てん]皇[のう],紅[こう]茶[ちゃ],'+
+'降[ふ]る,鉄[てっ]鋼[こう],時[じ]刻[こく],穀[こく]物[もつ],骨[ほね],困[こま]る,砂[すな],座[すわ]る,経[けい]済[ざい],裁[さい]判[ばん],'+
+'対[たい]策[さく],一[いっ]冊[さつ],蚕[かいこ],至[いた]る,私[わたし],姿[すがた],視[し]力[りょく],歌[か]詞[し],雑[ざっ]誌[し],磁[じ]石[しゃく],'+
+'注[ちゅう]射[しゃ],捨[す]てる,尺[しゃく],若[わか]い,樹[じゅ]木[もく],収[しゅう]入[にゅう],宗[しゅう]教[きょう],就[しゅう]職[しょく],大[たい]衆[しゅう],従[したが]う,'+
+'縦[たて],縮[ちぢ]む,熟[う]れる,単[たん]純[じゅん],処[しょ]理[り],消[しょう]防[ぼう]署[しょ],諸[しょ]島[とう],除[のぞ]く,承[しょう]知[ち],将[しょう]来[らい],'+
+'傷[きず],故[こ]障[しょう],蒸[む]す,針[はり],仁[じん],垂[た]れる,推[すい]理[り],寸[すん]法[ぽう],盛[も]る,聖[せい]火[か],'+
+'誠[せい]実[じつ],舌[した],宣[せん]言[げん],専[せん]門[もん],温[おん]泉[せん],洗[あら]う,染[そ]める,銭[せん]湯[とう],親[しん]善[ぜん],演[えん]奏[そう],'+
+'窓[まど],創[そう]作[さく],服[ふく]装[そう],地[ち]層[そう],体[たい]操[そう],冷[れい]蔵[ぞう]庫[こ],心[しん]臓[ぞう],保[ほ]存[ぞん],尊[そん]敬[けい],退[たい]場[じょう],'+
+'自[じ]宅[たく],担[たん]任[にん],探[さが]す,誕[たん]生[じょう]日[び],階[かい]段[だん],暖[あたた]かい,値[ね]段[だん],宙[ちゅう]返[がえ]り,忠[ちゅう]実[じつ],著[ちょ]者[しゃ],'+
+'県[けん]庁[ちょう],頂[ちょう]上[じょう],腸:胃[い]腸[ちょう],潮[しお],運[うん]賃[ちん],痛[いた]い,敵[てき],展[てん]覧[らん]会[かい],討[とう]論[ろん],政[せい]党[とう],'+
+'糖[とう]分[ぶん],届[とど]く,難[むずか]しい,牛[ぎゅう]乳[にゅう],認[みと]める,納[おさ]める,脳[のう],立[りっ]派[ぱ],拝[おが]む,背[せ]中[なか],'+
+'肺[はい],俳[はい]句[く],班[はん],晩[ばん]ご飯[はん],否[ひ]定[てい],批[ひ]判[はん],秘[ひ]密[みつ],米[こめ]俵[だわら],腹[はら],興[こう]奮[ふん],'+
+'並[なら]ぶ,陛[へい]下[か],閉[し]める,片[かた]方[ほう],補[ほ]足[そく],暮[く]らす,宝[たから],訪[たず]ねる,亡[な]くなる,忘[わす]れる,'+
+'鉄[てつ]棒[ぼう],一[いち]枚[まい],幕[まく],親[しん]密[みつ],同[どう]盟[めい],模[も]型[けい],通[つう]訳[やく],郵[ゆう]便[びん],優[やさ]しい,預[あず]ける,'+
+'幼[よう]児[じ],欲[ほ]しい,翌[よく]日[じつ],乱[みだ]れる,卵[たまご],回[かい]覧[らん]板[ばん],裏[うら],法[ほう]律[りつ],臨[りん]時[じ],朗[ろう]読[どく],結[けつ]論[ろん]');
+var g6kanji=kanjiGen(6,K6);
+var YOJI=[['一石二鳥','一つの ことで 二つの 得を する'],['十人十色','人に よって 考えや 好みが ちがう'],['以心伝心','言葉に しなくても 気持ちが 通じる'],['有言実行','言った ことを 実行する'],
+  ['大器晩成','大人物は おくれて 成功する'],['日進月歩','どんどん 進歩する'],['一期一会','一生に 一度の 出会い'],['異口同音','多くの 人が 同じ ことを 言う'],['半信半疑','半分 信じて、半分 うたがう'],
+  ['電光石火','とても すばやい'],['弱肉強食','弱い ものが 強い ものに やられる'],['千差万別','さまざまな ちがいが ある'],['適材適所','その 人に 合った 役目に つける'],
+  ['公明正大','かくしごとが なく 正しい'],['右往左往','あわてて うろうろする'],['油断大敵','気を ゆるめると 失敗する'],['自業自得','自分の した ことの むくいを 受ける'],['起承転結','文章や 話の 組み立て']];
+function g6yoji(){var it=pick(YOJI);
+  if(Math.random()<.5){var cs=Array.from(it[0]),p=ri(0,3),pool=[];
+    YOJI.forEach(function(y){if(y!==it)Array.from(y[0]).forEach(function(c){if(cs.indexOf(c)<0&&pool.indexOf(c)<0)pool.push(c);});});
+    return mc(sub('□に 入る 漢字は？')+'<div class="q-word">'+cs.map(function(c,i){return i===p?'<span class="box"></span>':c;}).join('')+'</div><div class="q-hint">いみ：'+it[1]+'</div>',cs[p],shuffle(pool),{exp:it[0]});}
+  return mc(sub('いみは どれ？')+'<div class="q-word">'+it[0]+'</div>',it[1],shuffle(YOJI.filter(function(y){return y!==it;})).map(function(y){return y[1];}),{small:true});}
+var JTYPE=['にた いみの 漢字の 組み合わせ','反対の いみの 漢字の 組み合わせ','上の 漢字が 下の 漢字を くわしく する','下の 漢字が「〜を」「〜に」に あたる','上の 漢字が 下の 漢字を 打ち消す'];
+var JUKU=[['森林','岩石','道路','温暖','救助','増加','身体','永久'],['上下','左右','強弱','勝敗','売買','前後','明暗','高低'],['青空','白線','新年','海水','国旗','深海','強風','親友'],
+  ['登山','読書','開会','消火','乗車','帰国','作文','着席'],['不安','無理','非常','未来','不足','無名','不明','未定']];
+function g6juku(){var k=ri(0,4),w=pick(JUKU[k]);
+  if(Math.random()<.6)return mc(sub('「'+w+'」の 組み立ては？'),JTYPE[k],JTYPE.filter(function(x,i){return i!==k;}),{small:true});
+  return mc(sub(JTYPE[k]+'の 熟語は どれ？'),w,shuffle([0,1,2,3,4].filter(function(i){return i!==k;})).map(function(i){return pick(JUKU[i]);}));}
+
 /* ========== 単元 ========== */
+var HK='{筆|ひっ}算';
 var UNITS={
  1:{math:[{id:'g1kazu',name:'かずの おおきさ',icon:'🔢',gen:g1kazu},{id:'g1add',name:'たしざん（10まで）',icon:'➕',gen:g1add},{id:'g1sub',name:'ひきざん（10まで）',icon:'➖',gen:g1sub},
    {id:'g1addc',name:'くりあがりの たしざん',icon:'⤴️',gen:g1addc},{id:'g1subc',name:'くりさがりの ひきざん',icon:'⤵️',gen:g1subc},{id:'g1clock',name:'とけい',icon:'🕒',gen:g1clock}],
    jp:[{id:'g1hira',name:'ひらがな',icon:'あ',gen:g1hira},{id:'g1kata',name:'カタカナ',icon:'ア',gen:g1kata},{id:'g1kanji',name:'1ねんの かんじ',icon:'字',gen:g1kanji,items:K1,tag:'k1:'},{id:'g1kotoba',name:'ことばあつめ',icon:'🧺',gen:g1kotoba}]},
- 4:{math:[{id:'g4div',name:'わり算',icon:'➗',gen:g4div},{id:'g4dec',name:'小数',icon:'🔹',gen:g4dec},{id:'g4frac',name:'分数',icon:'🍰',gen:g4frac},{id:'g4big',name:'大きな数（億・兆）',icon:'💴',gen:g4big},{id:'g4ang',name:'角度',icon:'📐',gen:g4ang}],
-   jp:[{id:'g4kanji',name:'4年の漢字',icon:'漢',gen:g4kanji,items:K4,tag:'k4:'},{id:'g4koto',name:'ことわざ・慣用句',icon:'📜',gen:g4koto},{id:'g4conj',name:'つなぎ言葉',icon:'🔗',gen:g4conj}]}
+ 2:{math:[{id:'g2hissan',name:'たし算・ひき算の '+HK,icon:'✏️',gen:g2hissan},{id:'g2kuku',name:'九九',icon:'✖️',gen:g2kuku},{id:'g2num',name:'1000までの 数',icon:'🔢',gen:g2num},
+   {id:'g2len',name:'長さ・かさ',icon:'📏',gen:g2len},{id:'g2time',name:'時こくと 時間',icon:'🕒',gen:g2time},{id:'g2frac',name:'分数',icon:'🍰',gen:g2frac}],
+   jp:[{id:'g2kanji',name:'2年の {漢字|かんじ}',icon:'字',gen:g2kanji,items:K2,tag:'k2:'},{id:'g2kata',name:'カタカナで 書く ことば',icon:'ア',gen:g2kata},{id:'g2kotoba',name:'はんたい・なかまの ことば',icon:'🧺',gen:g2kotoba}]},
+ 3:{math:[{id:'g3hissan',name:'3・4けたの '+HK,icon:'✏️',gen:g3hissan},{id:'g3mul',name:'かけ算の '+HK,icon:'✖️',gen:g3mul},{id:'g3div',name:'あまりの ある わり算',icon:'➗',gen:g3div},
+   {id:'g3dec',name:'小数と 分数',icon:'🔹',gen:g3dec},{id:'g3wt',name:'長さと 重さ',icon:'⚖️',gen:g3wt},{id:'g3time',name:'時こくと 時間',icon:'⏱️',gen:g3time},
+   {id:'g3circle',name:'円と 球',icon:'⚪',gen:g3circle},{id:'g3big',name:'大きな 数（万）',icon:'💴',gen:g3big}],
+   jp:[{id:'g3kanji',name:'3年の {漢字|かんじ}',icon:'漢',gen:g3kanji,items:K3,tag:'k3:'},{id:'g3romaji',name:'ローマ字',icon:'🔤',gen:g3romaji},{id:'g3jisho',name:'国語じてんの ならび',icon:'📚',gen:g3jisho},{id:'g3koto',name:'ことわざ',icon:'📜',gen:g3koto}]},
+ 4:{math:[{id:'g4div',name:'わり算',icon:'➗',gen:g4div},{id:'g4dec',name:'小数',icon:'🔹',gen:g4dec},{id:'g4frac',name:'分数',icon:'🍰',gen:g4frac},{id:'g4big',name:'大きな数（億・兆）',icon:'💴',gen:g4big},
+   {id:'g4ang',name:'角度',icon:'📐',gen:g4ang},{id:'g4area',name:'面積',icon:'🟩',gen:g4area},{id:'g4gaisu',name:'{概|がい}数',icon:'🎯',gen:g4gaisu}],
+   jp:[{id:'g4kanji',name:'4年の {漢字|かんじ}',icon:'漢',gen:g4kanji,items:K4,tag:'k4:'},{id:'g4koto',name:'ことわざ・{慣用句|かんようく}',icon:'📜',gen:g4koto},{id:'g4conj',name:'つなぎ言葉',icon:'🔗',gen:g4conj}]},
+ 5:{math:[{id:'g5dec',name:'小数の かけ算・わり算',icon:'✖️',gen:g5dec},{id:'g5frac',name:'分数の たし算・ひき算',icon:'🍰',gen:g5frac},{id:'g5yaku',name:'約数・倍数・約分',icon:'🔢',gen:g5yaku},
+   {id:'g5wari',name:'{割|わり}合と 百分率',icon:'📊',gen:g5wari},{id:'g5avg',name:'平均と 単位量あたり',icon:'⚖️',gen:g5avg},{id:'g5shape',name:'面積・体積・角',icon:'📐',gen:g5shape},{id:'g5speed',name:'速さ',icon:'🚗',gen:g5speed}],
+   jp:[{id:'g5kanji',name:'5年の {漢字|かんじ}',icon:'漢',gen:g5kanji,items:K5,tag:'k5:'},{id:'g5keigo',name:'{敬|けい}語',icon:'🙇',gen:g5keigo},{id:'g5goshu',name:'和語・漢語・外来語',icon:'🌏',gen:g5goshu}]},
+ 6:{math:[{id:'g6frac',name:'分数の かけ算・わり算',icon:'🍰',gen:g6frac},{id:'g6ratio',name:'比',icon:'⚖️',gen:g6ratio},{id:'g6circle',name:'円の 面積・体積',icon:'⭕',gen:g6circle},
+   {id:'g6moji',name:'文字と 式',icon:'🔤',gen:g6moji},{id:'g6case',name:'場合の 数',icon:'🎲',gen:g6case}],
+   jp:[{id:'g6kanji',name:'6年の {漢字|かんじ}',icon:'漢',gen:g6kanji,items:K6,tag:'k6:'},{id:'g6yoji',name:'四字熟語',icon:'四',gen:g6yoji},{id:'g6juku',name:'熟語の 組み立て',icon:'🧩',gen:g6juku}]}
 };
-function unitById(g,id){var all=UNITS[g].math.concat(UNITS[g].jp);for(var i=0;i<all.length;i++)if(all[i].id===id)return all[i];return null;}
-function subjOf(g,id){return UNITS[g].math.some(function(u){return u.id===id;})?'math':'jp';}
+var SUBJ={math:{e:'🔢',t:'{算数|さんすう}'},jp:{e:'📖',t:'{国語|こくご}'},sci:{e:'🔬',t:'{理科|りか}'},soc:{e:'🗾',t:'{社会|しゃかい}'}};
+var SUBJ_ORDER=['math','jp','sci','soc'];
+var GEMO={1:'🐣',2:'🐰',3:'🐼',4:'🦊',5:'🦁',6:'🦅'};
+function subjs(g){return SUBJ_ORDER.filter(function(s){return UNITS[g]&&UNITS[g][s];});}
+function allUnits(g){var a=[];subjs(g).forEach(function(s){a=a.concat(UNITS[g][s]);});return a;}
+function unitById(g,id){var all=allUnits(g);for(var i=0;i<all.length;i++)if(all[i].id===id)return all[i];return null;}
+function subjOf(g,id){var r=subjs(g)[0];subjs(g).forEach(function(s){if(UNITS[g][s].some(function(u){return u.id===id;}))r=s;});return r;}
 
 /* ========== 音 ========== */
 var AC=null;
@@ -583,74 +986,81 @@ function hanamaru(){
 
 /* ========== 画面 ========== */
 var app, view=function(){home();}, Q=null;
-function render(h){app.innerHTML=h;window.scrollTo(0,0);}
+function render(h){app.innerHTML=J(h);window.scrollTo(0,0);}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function subjSummary(g,subj){var n=0,ok=0;UNITS[g][subj].forEach(function(u){var s=S.stats[g+':'+u.id];if(s){n+=s.n;ok+=s.ok;}});return {n:n,rate:n?Math.round(ok/n*100):null};}
 function hd(left,center,right){return '<header class="hd">'+left+'<div class="hd-c">'+center+'</div>'+right+'</header>';}
 var LOGO='<div class="logo"><span class="logo-mark">🌈</span><span class="logo-t">まなびひろば</span></div>';
+var GRADES=[1,2,3,4,5,6];
 function home(){
   view=home;
-  if(!S.grade){
+  if(!S.grade||!UNITS[S.grade]){S.grade=0;
     render('<div class="pg">'+hd(LOGO,'','')+'<div class="pick"><div class="pick-q">なんねんせい？</div><div class="pick-g">'+
-     '<button class="pk" data-a="grade" data-v="1"><span class="pk-e">🐣</span><span class="pk-t">1ねんせい</span></button>'+
-     '<button class="pk" data-a="grade" data-v="4"><span class="pk-e">🦊</span><span class="pk-t">4ねんせい</span></button></div></div></div>');return;}
+     GRADES.map(function(g){return '<button class="pk" data-a="grade" data-v="'+g+'"><span class="pk-e">'+GEMO[g]+'</span><span class="pk-t">'+g+'ねんせい</span></button>';}).join('')+'</div></div></div>');return;}
   var g=S.grade,w=(S.weak[g]||[]).length,td=S.days[g+':'+today()]||0;
-  var card=function(subj,emo,title){var us=UNITS[g][subj],sm=subjSummary(g,subj),off=us.filter(function(u){return isHidden(uKey(g,u.id));}).length;
-    return '<button class="sc sc-'+subj+'" data-a="subj" data-v="'+subj+'"><span class="sc-deco">'+emo+'</span><span class="sc-art">'+emo+'</span>'+
-      '<span class="sc-t">'+title+'</span><span class="sc-s">'+us.length+'つの たんげん'+(off?'（おやすみ '+off+'）':'')+'</span>'+
-      '<span class="meter"><span style="width:'+(sm.rate||0)+'%"></span></span><span class="sc-m">'+(sm.rate===null?'まだ はじめていないよ':'せいかいりつ '+sm.rate+'%・'+sm.n+'もん')+'</span>'+
-      '<span class="sc-go">はじめる ▶</span></button>';};
-  var greet=td===0?'きょうも いっしょに がんばろう！':td<20?'いいちょうし！ その まま つづけよう':'すごい！ きょうは たくさん がんばったね';
-  render('<div class="pg pg-home">'+hd(LOGO,'','<button class="icbtn" data-a="settings" aria-label="せってい">⚙️</button>')+
-   '<div class="seg"><button class="seg-b'+(g===1?' on':'')+'" data-a="grade" data-v="1">🐣 1ねんせい</button><button class="seg-b'+(g===4?' on':'')+'" data-a="grade" data-v="4">🦊 4ねんせい</button></div>'+
+  var card=function(subj){var us=UNITS[g][subj],sm=subjSummary(g,subj),off=us.filter(function(u){return isHidden(uKey(g,u.id));}).length,m=SUBJ[subj];
+    return '<button class="sc sc-'+subj+'" data-a="subj" data-v="'+subj+'"><span class="sc-deco">'+m.e+'</span><span class="sc-art">'+m.e+'</span>'+
+      '<span class="sc-t">'+m.t+'</span><span class="sc-s">'+us.length+'つの {単元|たんげん}'+(off?'（お{休|やす}み '+off+'）':'')+'</span>'+
+      '<span class="meter"><span style="width:'+(sm.rate||0)+'%"></span></span><span class="sc-m">'+(sm.rate===null?'まだ {始|はじ}めていないよ':'{正解率|せいかいりつ} '+sm.rate+'%・'+sm.n+'{問|もん}')+'</span>'+
+      '<span class="sc-go">{始|はじ}める ▶</span></button>';};
+  var greet=td===0?'{今日|きょう}も いっしょに がんばろう！':td<20?'いい{調子|ちょうし}！ その まま {続|つづ}けよう':'すごい！ {今日|きょう}は たくさん がんばったね';
+  var ss=subjs(g);
+  render('<div class="pg pg-home">'+hd(LOGO,'','<button class="icbtn" data-a="settings" aria-label="{設定|せってい}">⚙️</button>')+
+   '<div class="seg">'+GRADES.map(function(i){return '<button class="seg-b'+(g===i?' on':'')+'" data-a="grade" data-v="'+i+'"><span class="seg-e">'+GEMO[i]+'</span>'+i+'{年|ねん}</button>';}).join('')+'</div>'+
    '<div class="greet">'+greet+'</div>'+
-   '<div class="h-grid">'+card('math','🔢','さんすう')+card('jp','📖','こくご')+'</div>'+
-   '<div class="h-row"><div class="mini"><span class="mini-ic">📅</span><span class="mini-b"><span class="mini-l">きょう といた もんだい</span><span class="mini-v">'+td+'<small> もん</small></span></span></div>'+
-   (w?'<button class="mini weak" data-a="start" data-v="weak"><span class="mini-ic">💪</span><span class="mini-b"><span class="mini-l">にがて もんだい</span><span class="mini-v">'+w+'<small> もん</small></span></span><span class="mini-go">ちょうせん ▶</span></button>'
-     :'<div class="mini none"><span class="mini-ic">✨</span><span class="mini-b"><span class="mini-l">にがて もんだい</span><span class="mini-v sm">いまは ないよ</span></span></div>')+
+   '<div class="h-grid n'+ss.length+'">'+ss.map(card).join('')+'</div>'+
+   '<div class="h-row"><div class="mini"><span class="mini-ic">📅</span><span class="mini-b"><span class="mini-l">{今日|きょう} {解|と}いた {問題|もんだい}</span><span class="mini-v">'+td+'<small> {問|もん}</small></span></span></div>'+
+   (w?'<button class="mini weak" data-a="start" data-v="weak"><span class="mini-ic">💪</span><span class="mini-b"><span class="mini-l">{苦手|にがて} {問題|もんだい}</span><span class="mini-v">'+w+'<small> {問|もん}</small></span></span><span class="mini-go">ちょうせん ▶</span></button>'
+     :'<div class="mini none"><span class="mini-ic">✨</span><span class="mini-b"><span class="mini-l">{苦手|にがて} {問題|もんだい}</span><span class="mini-v sm">いまは ないよ</span></span></div>')+
    '</div></div>');
 }
-function splitRows(n){var a0=[];if(window.innerHeight>window.innerWidth||n===3){for(var k=0;k<n;k++)a0.push(1);return a0;}var cols=2,r=Math.ceil(n/cols),a=[],base=Math.floor(n/r),ex=n%r;for(var i=0;i<r;i++)a.push(base+(i<ex?1:0));return a;}
+function splitRows(n){var W=window.innerWidth,port=window.innerHeight>W,cols=port?(n>=7&&W>=700?2:1):(n===3?1:n>=7&&W>=900?3:2);
+  if(cols===1){var a0=[];for(var k=0;k<n;k++)a0.push(1);return a0;}var r=Math.ceil(n/cols),a=[],base=Math.floor(n/r),ex=n%r;for(var i=0;i<r;i++)a.push(base+(i<ex?1:0));return a;}
 function ring(p){return '<span class="ring'+(p===null?' new':'')+'" style="--p:'+(p||0)+'"><b>'+(p===null?'NEW':p+'%')+'</b></span>';}
 function showSubj(subj){
+  var g=S.grade;if(!UNITS[g][subj]){home();return;}
   view=function(){showSubj(subj);};
-  var g=S.grade,us=UNITS[g][subj],t=subj==='math'?['🔢','さんすう']:['📖','こくご'];
-  var h='<div class="pg is-'+subj+'">'+hd('<button class="back" data-a="home">◀ もどる</button>','<span class="hd-ic">'+t[0]+'</span>'+t[1]+'<small>'+g+'ねんせい</small>','<span class="hd-sp"></span>')+
-   '<button class="mixbar" data-a="start" data-v="mix:'+subj+'"><span class="mix-ic">🎲</span><span class="mix-t">ミックス<small>ならった たんげんから ランダムに 10もん</small></span><span class="mix-go">スタート ▶</span></button><div class="u-rows">';
+  var us=UNITS[g][subj],m=SUBJ[subj];
+  var h='<div class="pg is-'+subj+'">'+hd('<button class="back" data-a="home">◀ もどる</button>','<span class="hd-ic">'+m.e+'</span>'+m.t+'<small>'+g+'{年生|ねんせい}</small>','<span class="hd-sp"></span>')+
+   '<button class="mixbar" data-a="start" data-v="mix:'+subj+'"><span class="mix-ic">🎲</span><span class="mix-t">ミックス<small>{習|なら}った {単元|たんげん}から ランダムに 10{問|もん}</small></span><span class="mix-go">スタート ▶</span></button><div class="u-rows'+(us.length>=7?' dense':'')+'">';
+  var dense=us.length>=7;
   var cards=us.map(function(u){
     var key=uKey(g,u.id),st=S.stats[g+':'+u.id];
-    if(isHidden(key))return '<div class="uc off"><div class="uc-main"><span class="uc-ic">'+u.icon+'</span><span class="uc-txt"><span class="uc-name">'+u.name+'</span><span class="uc-badge">😴 おやすみ中・あと'+daysLeft(key)+'にち</span></span></div><div class="uc-foot"><span></span><button class="pill" data-a="unhide" data-v="'+key+'">もどす</button></div></div>';
+    if(isHidden(key))return '<div class="uc off"><div class="uc-main"><span class="uc-ic">'+u.icon+'</span><span class="uc-txt"><span class="uc-name">'+u.name+'</span><span class="uc-badge">😴 お{休|やす}み{中|ちゅう}・あと'+daysLeft(key)+'{日|にち}</span></span></div><div class="uc-foot"><span></span><button class="pill" data-a="unhide" data-v="'+key+'">もどす</button></div></div>';
     var hc=u.items?u.items.filter(function(x){return isHidden(u.tag+x.k);}).length:0;
     var rate=st?Math.round(st.ok/st.n*100):null;
     return '<div class="uc"><button class="uc-main" data-a="start" data-v="unit:'+u.id+'"><span class="uc-ic">'+u.icon+'</span><span class="uc-txt"><span class="uc-name">'+u.name+'</span>'+
-      '<span class="uc-meta">'+(st?st.n+'もん といた':'まだ やっていないよ')+(hc?'・おやすみの字 '+hc:'')+'</span></span>'+ring(rate)+'</button>'+
-      '<div class="uc-foot">'+(u.items?'<button class="pill" data-a="kpick" data-v="'+u.id+'">📝 字を えらぶ</button>':'<span></span>')+'<button class="pill ghost" data-a="hideU" data-v="'+u.id+'">🙈 まだ ならってない</button></div></div>';
+      '<span class="uc-meta">'+(st?st.n+'{問|もん} {解|と}いた':'まだ やっていないよ')+(hc?'・お{休|やす}みの {字|じ} '+hc:'')+'</span></span>'+(dense?'':ring(rate))+'</button>'+
+      '<div class="uc-foot">'+(dense?ring(rate):'')+(u.items?'<button class="pill" data-a="kpick" data-v="'+u.id+'">📝 {字|じ}を {選|えら}ぶ</button>':'<span></span>')+'<button class="pill ghost" data-a="hideU" data-v="'+u.id+'">🙈 まだ {習|なら}ってない</button></div></div>';
   });
   var i=0;splitRows(cards.length).forEach(function(c){h+='<div class="u-row c'+c+'">'+cards.slice(i,i+c).join('')+'</div>';i+=c;});
-  render(h+'</div><div class="foot-note">「まだ ならってない」を おすと、その たんげんは 1しゅうかん おやすみに なります</div></div>');
+  render(h+'</div><div class="foot-note">「まだ {習|なら}ってない」を おすと、その {単元|たんげん}は 1{週間|しゅうかん} お{休|やす}みに なります</div></div>');
 }
 function kpick(id){
+  var g=S.grade,u=unitById(g,id);if(!u){home();return;}
   view=function(){kpick(id);};
-  var g=S.grade,u=unitById(g,id);
-  var h='<div class="top"><button class="btn sm" data-a="subj" data-v="'+subjOf(g,id)+'">◀ もどる</button><h1>'+u.icon+' 字を えらぶ</h1></div>'+
-   '<div class="set note">まだ ならっていない字を タップすると、1しゅうかん でなくなります（グレー）。もういちど タップすると もどります。</div>'+
-   '<div class="uacts" style="margin-bottom:10px"><button class="btn sm" data-a="kall" data-v="'+id+':on">ぜんぶ だす</button><button class="btn sm gray" data-a="kall" data-v="'+id+':off">ぜんぶ おやすみ</button></div><div class="kgrid">';
+  var h='<div class="top"><button class="btn sm" data-a="subj" data-v="'+subjOf(g,id)+'">◀ もどる</button><h1>'+u.icon+' {字|じ}を {選|えら}ぶ</h1></div>'+
+   '<div class="set note">まだ {習|なら}っていない {字|じ}を タップすると、1{週間|しゅうかん} {出|で}なくなります（グレー）。もう{一度|いちど} タップすると もどります。</div>'+
+   '<div class="uacts" style="margin-bottom:10px"><button class="btn sm" data-a="kall" data-v="'+id+':on">{全部|ぜんぶ} {出|だ}す</button><button class="btn sm gray" data-a="kall" data-v="'+id+':off">{全部|ぜんぶ} お{休|やす}み</button></div><div class="kgrid">';
   u.items.forEach(function(x){h+='<button class="kg'+(isHidden(u.tag+x.k)?' off':'')+'" data-a="ktog" data-v="'+u.tag+x.k+'">'+x.k+'</button>';});
   render(h+'</div>');
 }
+function hideLabel(k){
+  if(k.indexOf('u:')===0){var p=k.split(':'),u=UNITS[+p[1]]?unitById(+p[1],p[2]):null;return p[1]+'{年|ねん}：'+(u?u.name:p[2]);}
+  var m=k.match(/^k(\d):(.*)$/);if(m)return m[1]+'{年|ねん}の {漢字|かんじ}「'+m[2]+'」';
+  return k;
+}
 function settings(){
   view=settings;
-  var h='<div class="top"><button class="btn sm" data-a="home">◀ もどる</button><h1>⚙️ せってい</h1></div>';
-  h+='<div class="set"><h3>おと</h3><button class="btn sm" data-a="sound">'+(S.sound?'🔊 オン（タップで オフ）':'🔇 オフ（タップで オン）')+'</button></div>';
-  h+='<div class="set"><h3>おやすみ中（まだ ならっていない）</h3>';
+  var h='<div class="top"><button class="btn sm" data-a="home">◀ もどる</button><h1>⚙️ {設定|せってい}</h1></div>';
+  h+='<div class="set"><h3>{音|おと}</h3><button class="btn sm" data-a="sound">'+(S.sound?'🔊 オン（タップで オフ）':'🔇 オフ（タップで オン）')+'</button></div>';
+  h+='<div class="set"><h3>お{休|やす}み{中|ちゅう}（まだ {習|なら}っていない）</h3>';
   var ks=Object.keys(S.hidden).filter(isHidden);
   if(!ks.length)h+='<div class="note">ありません</div>';
-  ks.forEach(function(k){var lab;
-    if(k.indexOf('u:')===0){var p=k.split(':'),u=unitById(+p[1],p[2]);lab=p[1]+'ねん：'+(u?u.name:p[2]);}
-    else lab=(k.indexOf('k1:')===0?'1ねん かんじ':'4ねん 漢字')+'「'+k.slice(3)+'」';
-    h+='<div class="hrow"><span>'+lab+'（あと'+daysLeft(k)+'にち）</span><button class="btn sm" data-a="unhide" data-v="'+esc(k)+'">もどす</button></div>';});
-  h+='</div><div class="set"><h3>きろく</h3><div class="note">きろくは この タブレットの ブラウザに ほぞんされます。ブラウザの「履歴とWebサイトデータ」を消すと、きろくも消えます。</div><br>'+
-    '<button class="btn sm gray" data-a="reset" data-v="'+S.grade+'">'+S.grade+'ねんせいの きろくを けす</button></div>';
+  ks.forEach(function(k){
+    h+='<div class="hrow"><span>'+hideLabel(k)+'（あと'+daysLeft(k)+'{日|にち}）</span><button class="btn sm" data-a="unhide" data-v="'+esc(k)+'">もどす</button></div>';});
+  h+='</div><div class="set"><h3>{記録|きろく}</h3><div class="note">{記録|きろく}は この タブレットの ブラウザに {保存|ほぞん}されます。ブラウザの「{履歴|りれき}とWebサイトデータ」を {消|け}すと、{記録|きろく}も {消|き}えます。</div><br>'+
+    '<button class="btn sm gray" data-a="reset" data-v="'+S.grade+'">'+S.grade+'{年生|ねんせい}の {記録|きろく}を {消|け}す</button></div>';
   render(h);
 }
 
@@ -660,8 +1070,8 @@ function startQuiz(v){
   Q={g:g,mode:p[0],i:0,n:10,score:0,seen:{},inp:'',locked:false,v:v};
   if(p[0]==='mix')Q.subj=p[1];
   if(p[0]==='unit'){Q.uid=p[1];Q.subj=subjOf(g,p[1]);}
-  if(p[0]==='weak'){var pool=shuffle((S.weak[g]||[]).filter(function(w){return !isHidden(w.key)&&!isHidden(uKey(g,w.u));}));
-    if(!pool.length){alert('いまは にがて もんだいが ありません');return;}Q.pool=pool;Q.n=Math.min(10,pool.length);}
+  if(p[0]==='weak'){var pool=shuffle((S.weak[g]||[]).filter(function(w){return unitById(g,w.u)&&!isHidden(w.key)&&!isHidden(uKey(g,w.u));}));
+    if(!pool.length){alert(J('いまは {苦手|にがて} {問題|もんだい}が ありません'));return;}Q.pool=pool;Q.n=Math.min(10,pool.length);}
   nextQ();
 }
 function genQ(){
@@ -669,27 +1079,27 @@ function genQ(){
   if(Q.mode==='weak'){var w=Q.pool[Q.i];if(!w)return null;var c={};for(var k in w.q)c[k]=w.q[k];c.u=w.u;c.key=w.key;c.item=w.item;
     if(c.type==='choice')c.choices=shuffle(c.choices);return c;}
   var list=Q.mode==='unit'?[unitById(g,Q.uid)]:UNITS[g][Q.subj].filter(function(u){return !isHidden(uKey(g,u.id));});
-  if(!list.length)return null;
+  if(!list.length||!list[0])return null;
   for(var t=0;t<60;t++){var u=pick(list),q=u.gen();if(!q)continue;if(Q.seen[q.prompt]&&t<50)continue;q.u=u.id;if(!q.key)q.key=uKey(g,u.id);return q;}
   return null;
 }
 function nextQ(){
   if(Q.i>=Q.n){result();return;}
   var q=genQ();
-  if(!q){render('<div class="res"><div class="q-main">でる もんだいが ありません</div><p class="note">ぜんぶ「おやすみ中」に なっています。</p><button class="btn pri" data-a="home">メニューへ</button></div>');return;}
+  if(!q){render('<div class="res"><div class="q-main">{出|で}る {問題|もんだい}が ありません</div><p class="note">ぜんぶ「お{休|やす}み{中|ちゅう}」に なっています。</p><button class="btn pri" data-a="home">メニューへ</button></div>');return;}
   Q.cur=q;Q.seen[q.prompt]=1;Q.inp='';Q.locked=false;drawQ();
 }
 function drawQ(){
   var q=Q.cur,u=unitById(Q.g,q.u),a='';
-  if(q.type==='choice'){a='<div class="choices">'+q.choices.map(function(c,i){return '<button class="btn ch'+(q.small||c.replace(/<[^>]+>/g,'').length>8?' small':'')+'" data-a="choice" data-v="'+i+'">'+c+'</button>';}).join('')+'</div>';}
+  if(q.type==='choice'){var sm=q.small||q.choices.some(function(c){return J(c).replace(/<rt>.*?<\/rt>/g,'').replace(/<[^>]+>/g,'').length>5;});a='<div class="choices">'+q.choices.map(function(c,i){return '<button class="btn ch'+(sm?' small':'')+'" data-a="choice" data-v="'+i+'">'+c+'</button>';}).join('')+'</div>';}
   else{var ex=q.keys==='rem'?'<button class="btn ex" data-a="key" data-v="rem">あまり</button>':q.keys==='dot'?'<button class="btn ex" data-a="key" data-v=".">．</button>':'<span></span>';
     a='<div class="disp" id="disp">'+(Q.inp||'&nbsp;')+'</div><div class="pad">'+
       ['7','8','9','4','5','6','1','2','3'].map(function(k){return '<button class="btn" data-a="key" data-v="'+k+'">'+k+'</button>';}).join('')+
-      ex+'<button class="btn" data-a="key" data-v="0">0</button><button class="btn bs" data-a="key" data-v="bs">⌫</button><button class="btn ok" data-a="key" data-v="ok">こたえる</button></div>';}
+      ex+'<button class="btn" data-a="key" data-v="0">0</button><button class="btn bs" data-a="key" data-v="bs">⌫</button><button class="btn ok" data-a="key" data-v="ok">{答|こた}える</button></div>';}
   var isItem=q.key.indexOf('u:')!==0;
-  render('<div class="qwrap"><div class="qtop"><button class="btn sm" data-a="quit">✕ やめる</button><div class="prog">'+(Q.i+1)+' / '+Q.n+'</div><div class="uname">'+(Q.mode==='weak'?'💪 にがて ':'')+u.icon+' '+u.name+'</div></div>'+
+  render('<div class="qwrap"><div class="qtop"><button class="btn sm" data-a="quit">✕ やめる</button><div class="prog">'+(Q.i+1)+' / '+Q.n+'</div><div class="uname">'+(Q.mode==='weak'?'💪 {苦手|にがて} ':'')+u.icon+' '+u.name+'</div></div>'+
     '<div class="qbody"><div class="qleft"><div class="bar"><div style="width:'+(Q.i/Q.n*100)+'%"></div></div><div class="qcard">'+q.prompt+'</div></div><div class="qright">'+a+'</div></div>'+
-    '<div class="qfoot"><button class="link" data-a="qhide">🙈 '+(isItem?'この字は':'この たんげんは')+' まだ ならってない</button></div></div>');
+    '<div class="qfoot"><button class="link" data-a="qhide">🙈 '+(isItem?'この {字|じ}は':'この {単元|たんげん}は')+' まだ {習|なら}ってない</button></div></div>');
 }
 function checkNum(inp,ans){
   if(ans.indexOf('あまり')>=0||inp.indexOf('あまり')>=0){var A=ans.split('あまり'),I=inp.split('あまり');
@@ -707,16 +1117,16 @@ function judge(ok){
     if(wl.length>40)wl.shift();}
   save();sfx(ok);
   var d=document.createElement('div');d.className='ov';
-  if(ok){d.innerHTML=hanamaru()+'<div class="ovt ok">せいかい！</div>'+(q.exp?'<div class="exp">'+q.exp+'</div>':'');d.setAttribute('data-a','next');
+  if(ok){d.innerHTML=J(hanamaru()+'<div class="ovt ok">{正解|せいかい}！</div>'+(q.exp?'<div class="exp">'+q.exp+'</div>':''));d.setAttribute('data-a','next');
     setTimeout(function(){if(d.parentNode)ACT.next();},q.exp?1700:1000);}
-  else d.innerHTML='<div class="ovt ng">ざんねん…</div><div class="ansbox">こたえ：<b>'+(q.ansHtml||q.answer)+'</b></div>'+(q.exp?'<div class="exp">'+q.exp+'</div>':'')+'<button class="btn pri" style="font-size:26px;margin-top:16px" data-a="next">つぎへ ▶</button>';
+  else d.innerHTML=J('<div class="ovt ng">ざんねん…</div><div class="ansbox">{答|こた}え：<b>'+(q.ansHtml||q.answer)+'</b></div>'+(q.exp?'<div class="exp">'+q.exp+'</div>':'')+'<button class="btn pri" style="font-size:26px;margin-top:16px" data-a="next">{次|つぎ}へ ▶</button>');
   document.body.appendChild(d);
 }
 function result(){
   var r=Q.score/Q.n,st=r===1?3:r>=.7?2:r>=.4?1:0;
-  var msg=r===1?'ぜんもん せいかい！すごい！':r>=.7?'よく できました！':r>=.4?'がんばったね！':'もういちど やってみよう！';
+  var msg=r===1?'{全問|ぜんもん} {正解|せいかい}！すごい！':r>=.7?'よく できました！':r>=.4?'がんばったね！':'もう{一度|いちど} やってみよう！';
   render('<div class="res">'+(r>=.7?hanamaru():'')+'<div class="stars">'+'⭐'.repeat(st)+'☆'.repeat(3-st)+'</div><div class="score">'+Q.score+' / '+Q.n+'</div><div class="q-main">'+msg+'</div><br>'+
-    '<button class="btn pri" data-a="start" data-v="'+Q.v+'">もういちど</button>&nbsp;&nbsp;<button class="btn" data-a="'+(Q.subj?'subj':'home')+'" data-v="'+(Q.subj||'')+'">メニューへ</button></div>');
+    '<button class="btn pri" data-a="start" data-v="'+Q.v+'">もう{一度|いちど}</button>&nbsp;&nbsp;<button class="btn" data-a="'+(Q.subj?'subj':'home')+'" data-v="'+(Q.subj||'')+'">メニューへ</button></div>');
 }
 
 /* ========== 操作 ========== */
@@ -726,13 +1136,13 @@ var ACT={
   subj:function(v){showSubj(v);},
   settings:function(){settings();},
   start:function(v){startQuiz(v);},
-  hideU:function(id){var u=unitById(S.grade,id);if(confirm('「'+u.name+'」を 1しゅうかん でないように しますか？')){hideKey(uKey(S.grade,id));view();}},
+  hideU:function(id){var u=unitById(S.grade,id);if(confirm(J('「'+u.name+'」を 1{週間|しゅうかん} {出|で}ないように しますか？'))){hideKey(uKey(S.grade,id));view();}},
   unhide:function(k){unhideKey(k);view();},
   kpick:function(id){kpick(id);},
   ktog:function(k,el){if(isHidden(k))unhideKey(k);else hideKey(k);el.classList.toggle('off',isHidden(k));},
   kall:function(v){var p=v.split(':'),u=unitById(S.grade,p[0]);u.items.forEach(function(x){if(p[1]==='on')delete S.hidden[u.tag+x.k];else S.hidden[u.tag+x.k]=Date.now()+WEEK;});save();kpick(p[0]);},
   sound:function(){S.sound=!S.sound;save();settings();},
-  reset:function(g){if(!confirm(g+'ねんせいの きろく（せいかいりつ・にがて もんだい）を ぜんぶ けしますか？'))return;
+  reset:function(g){if(!confirm(J(g+'{年生|ねんせい}の {記録|きろく}（{正解率|せいかいりつ}・{苦手|にがて} {問題|もんだい}）を {全部|ぜんぶ} {消|け}しますか？')))return;
     Object.keys(S.stats).forEach(function(k){if(k.indexOf(g+':')===0)delete S.stats[k];});
     Object.keys(S.days).forEach(function(k){if(k.indexOf(g+':')===0)delete S.days[k];});
     delete S.weak[g];save();settings();},
@@ -751,7 +1161,7 @@ var ACT={
   next:function(){var ov=document.querySelectorAll('.ov');for(var i=0;i<ov.length;i++)ov[i].remove();Q.i++;nextQ();},
   qhide:function(){var q=Q.cur,isItem=q.key.indexOf('u:')!==0,u=unitById(Q.g,q.u);
     var name=isItem?q.item:'「'+u.name+'」';
-    if(!confirm(name+' を 1しゅうかん でないように しますか？'))return;
+    if(!confirm(J(name+' を 1{週間|しゅうかん} {出|で}ないように しますか？')))return;
     hideKey(q.key);
     if(Q.mode==='weak'){Q.pool.splice(Q.i,1);Q.n=Math.min(Q.n,Q.pool.length);nextQ();return;}
     if(!isItem&&Q.mode==='unit'){showSubj(Q.subj);return;}
