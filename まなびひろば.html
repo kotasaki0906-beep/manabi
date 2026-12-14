@@ -94,6 +94,61 @@ h2{font-size:24px;margin:6px 0 12px}
 .hrow{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;gap:8px}
 .note{font-size:15px;color:#777;line-height:1.6}
 ruby rt{font-size:.45em}
+/* ===== 画面いっぱいレイアウト（タブレット向け） ===== */
+#app{max-width:none;padding:2vmin 3vmin;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.top h1{font-size:clamp(24px,4.5vmin,44px)}
+.btn.sm{font-size:clamp(15px,2.4vmin,24px);padding:1.2vmin 2vmin}
+.homewrap{flex:1;display:flex;flex-direction:column}
+.homewrap .tabs{margin:1vmin 0 2.5vmin}
+.tab{font-size:clamp(20px,4vmin,40px);padding:2vmin}
+.homewrap .subjects{flex:1;min-height:45vh}
+.subj{font-size:clamp(28px,7vmin,72px);border-radius:4vmin;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.subj .em{font-size:clamp(56px,16vmin,160px)}
+.subj br{display:none}
+.wide{font-size:clamp(20px,3.6vmin,36px);padding:2.4vmin}
+.info{font-size:clamp(17px,2.8vmin,28px)}
+h2{font-size:clamp(24px,4vmin,40px)}
+.units{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:2vmin}
+.ui{width:clamp(54px,9vmin,90px);height:clamp(54px,9vmin,90px);font-size:clamp(36px,6vmin,60px)}
+.un{font-size:clamp(20px,3.4vmin,32px)}
+.un small{font-size:clamp(14px,2.2vmin,20px)}
+.qwrap{flex:1;display:flex;flex-direction:column}
+.qbody{flex:1;display:flex;flex-direction:column;gap:2vmin;min-height:0}
+.qleft,.qright{display:flex;flex-direction:column;min-height:0}
+.qleft{flex:1.1}.qright{flex:1}
+.qcard{flex:1;margin:0}
+.prog{font-size:clamp(20px,3.4vmin,34px)}
+.uname{font-size:clamp(16px,2.6vmin,26px)}
+.q-sub{font-size:clamp(20px,3.8vmin,38px)}
+.q-big{font-size:clamp(36px,min(11vmin,8vw),120px);white-space:nowrap}
+@media (orientation:landscape) and (min-width:800px){.q-big{font-size:clamp(36px,min(11vmin,6.3vw),120px)}}
+.q-main{font-size:clamp(26px,5vmin,54px)}
+.q-word{font-size:clamp(40px,8.5vmin,96px)}
+.q-hint{font-size:clamp(15px,2.4vmin,24px)}
+.q-emo{font-size:clamp(80px,17vmin,180px)}
+.emo-row{font-size:clamp(34px,6.5vmin,70px)}
+.clock{width:clamp(220px,42vmin,460px);height:auto}
+.ang{max-width:640px}
+.choices{flex:1;grid-auto-rows:1fr;margin-top:0;gap:2vmin}
+.ch{font-size:clamp(28px,6vmin,64px);min-height:13vmin;border-radius:3vmin}
+.ch.small{font-size:clamp(20px,4.6vmin,46px)}
+.disp{font-size:clamp(36px,7vmin,72px);max-width:none;width:100%;margin:0 0 1.5vmin;min-height:0}
+.pad{flex:1;max-width:none;width:100%;grid-auto-rows:1fr;gap:1.5vmin}
+.pad .btn{font-size:clamp(28px,6vmin,60px);padding:0;min-height:9vmin}
+.pad .ex{font-size:clamp(20px,4vmin,40px)}
+.qfoot{margin-top:1vmin}
+.link{font-size:clamp(15px,2.4vmin,24px)}
+@media (orientation:landscape) and (min-width:800px){.qbody{flex-direction:row}}
+.ovt{font-size:clamp(46px,10vmin,110px)}
+.ansbox{font-size:clamp(30px,6vmin,64px)}
+.exp{font-size:clamp(22px,4vmin,42px)}
+.ov .btn.pri{font-size:clamp(26px,5vmin,52px)!important;padding:2vmin 5vmin}
+.hm{width:clamp(210px,45vmin,480px);height:clamp(210px,45vmin,480px)}
+.res .score{font-size:clamp(60px,13vmin,140px)}
+.stars{font-size:clamp(46px,9vmin,96px)}
+.res .btn{font-size:clamp(20px,4vmin,40px);padding:2vmin 4vmin}
+.kgrid{grid-template-columns:repeat(auto-fill,minmax(clamp(60px,10vmin,100px),1fr))}
+.kg{font-size:clamp(30px,5.5vmin,56px)}
 </style>
 </head>
 <body>
@@ -404,13 +459,13 @@ function render(h){app.innerHTML=h;window.scrollTo(0,0);}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function home(){
   view=home;
-  if(!S.grade){render('<div class="top"><h1>🌈 まなびひろば</h1></div><h2>なんねんせい？</h2><div class="subjects"><button class="btn subj math" data-a="grade" data-v="1"><span class="em">🐣</span><br>1ねんせい</button><button class="btn subj jp" data-a="grade" data-v="4"><span class="em">🦊</span><br>4ねんせい</button></div>');return;}
+  if(!S.grade){render('<div class="homewrap"><div class="top"><h1>🌈 まなびひろば</h1></div><h2>なんねんせい？</h2><div class="subjects"><button class="btn subj math" data-a="grade" data-v="1"><span class="em">🐣</span><br>1ねんせい</button><button class="btn subj jp" data-a="grade" data-v="4"><span class="em">🦊</span><br>4ねんせい</button></div></div>');return;}
   var g=S.grade,w=(S.weak[g]||[]).length,td=S.days[g+':'+today()]||0;
-  render('<div class="top"><h1>🌈 まなびひろば</h1><button class="btn sm" data-a="settings">⚙️ せってい</button></div>'+
+  render('<div class="homewrap"><div class="top"><h1>🌈 まなびひろば</h1><button class="btn sm" data-a="settings">⚙️ せってい</button></div>'+
    '<div class="tabs"><button class="tab'+(g===1?' on':'')+'" data-a="grade" data-v="1">🐣 1ねんせい</button><button class="tab'+(g===4?' on':'')+'" data-a="grade" data-v="4">🦊 4ねんせい</button></div>'+
    '<div class="subjects"><button class="btn subj math" data-a="subj" data-v="math"><span class="em">🔢</span><br>さんすう</button><button class="btn subj jp" data-a="subj" data-v="jp"><span class="em">📖</span><br>こくご</button></div>'+
    (w?'<button class="btn wide blue" data-a="start" data-v="weak">💪 にがて もんだいに ちょうせん（'+w+'もん）</button>':'')+
-   '<div class="info">きょう といた もんだい：<b>'+td+'</b> もん</div>');
+   '<div class="info">きょう といた もんだい：<b>'+td+'</b> もん</div></div>');
 }
 function showSubj(subj){
   view=function(){showSubj(subj);};
@@ -483,9 +538,9 @@ function drawQ(){
       ['7','8','9','4','5','6','1','2','3'].map(function(k){return '<button class="btn" data-a="key" data-v="'+k+'">'+k+'</button>';}).join('')+
       ex+'<button class="btn" data-a="key" data-v="0">0</button><button class="btn bs" data-a="key" data-v="bs">⌫</button><button class="btn ok" data-a="key" data-v="ok">こたえる</button></div>';}
   var isItem=q.key.indexOf('u:')!==0;
-  render('<div class="qtop"><button class="btn sm" data-a="quit">✕ やめる</button><div class="prog">'+(Q.i+1)+' / '+Q.n+'</div><div class="uname">'+(Q.mode==='weak'?'💪 にがて ':'')+u.icon+' '+u.name+'</div></div>'+
-    '<div class="bar"><div style="width:'+(Q.i/Q.n*100)+'%"></div></div><div class="qcard">'+q.prompt+'</div>'+a+
-    '<div class="qfoot"><button class="link" data-a="qhide">🙈 '+(isItem?'この字は':'この たんげんは')+' まだ ならってない</button></div>');
+  render('<div class="qwrap"><div class="qtop"><button class="btn sm" data-a="quit">✕ やめる</button><div class="prog">'+(Q.i+1)+' / '+Q.n+'</div><div class="uname">'+(Q.mode==='weak'?'💪 にがて ':'')+u.icon+' '+u.name+'</div></div>'+
+    '<div class="qbody"><div class="qleft"><div class="bar"><div style="width:'+(Q.i/Q.n*100)+'%"></div></div><div class="qcard">'+q.prompt+'</div></div><div class="qright">'+a+'</div></div>'+
+    '<div class="qfoot"><button class="link" data-a="qhide">🙈 '+(isItem?'この字は':'この たんげんは')+' まだ ならってない</button></div></div>');
 }
 function checkNum(inp,ans){
   if(ans.indexOf('あまり')>=0||inp.indexOf('あまり')>=0){var A=ans.split('あまり'),I=inp.split('あまり');
