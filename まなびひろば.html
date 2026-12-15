@@ -2540,7 +2540,7 @@ function speakText(t){if(!TTS||!t)return;ttsStop();var ut=new SpeechSynthesisUtt
   var vs=TTS.getVoices().filter(function(v){return /^ja/i.test(v.lang);});if(vs.length)ut.voice=vs[0];TTS.speak(ut);}
 function qSpeech(){var c=document.querySelector('.qcard');if(!c)return '';var n=c.cloneNode(true);
   var rm=function(sel){[].forEach.call(n.querySelectorAll(sel),function(x){x.parentNode.removeChild(x);});};
-  rm('.hintbox');rm('svg');rm('rt');rm('table');
+  rm('.hintbox');rm('svg');rm('rt');rm('table');rm('.emo-row.nb');
   [].forEach.call(n.querySelectorAll('.fr'),function(x){var s=x.children;if(s.length>1)x.textContent=' '+s[1].textContent+'ぶんの'+s[0].textContent+' ';});
   [].forEach.call(n.querySelectorAll('.blank'),function(x){if(/^[\s　]*[？?][\s　]*$/.test(x.textContent))x.textContent=' なに ';});
   [].forEach.call(n.querySelectorAll('br,div'),function(x){x.insertAdjacentText('beforebegin','、');});
