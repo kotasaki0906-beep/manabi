@@ -566,7 +566,34 @@ body{background-color:#fff7e8;background-image:radial-gradient(rgba(214,170,100,
 .res.has-rw .score{font-size:clamp(44px,10vmin,110px);line-height:1.1}
 .res.has-rw .q-main{font-size:clamp(18px,3.6vmin,38px)}
 .res .btn.rwb{background:#fff1e0;color:#b25a12}
-@media (orientation:portrait){.cl-d{aspect-ratio:auto;height:clamp(44px,6.4vh,74px)}}</style>
+@media (orientation:portrait){.cl-d{aspect-ratio:auto;height:clamp(44px,6.4vh,74px)}}
+/* つかいかた */
+.gd-b{border:none;border-radius:999px;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.08);padding:clamp(8px,1.3vmin,12px) clamp(14px,2.2vmin,20px);font-weight:900;font-size:clamp(15px,2.2vmin,19px);color:#2d6cc0;cursor:pointer;white-space:nowrap}
+.gd-b:active{transform:translateY(3px)}
+@media (max-width:760px){.gd-b span{display:none}}
+.pg-gd{gap:clamp(12px,2vmin,20px)}
+.pg-gd .hd-c{font-size:clamp(18px,3vmin,30px)}
+.gd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(260px,30vw,340px),1fr));gap:clamp(12px,2vmin,18px)}
+.gd-c{background:#fff;border-radius:24px;padding:clamp(14px,2.2vmin,20px);box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px;min-width:0}
+.gd-h{display:flex;align-items:center;gap:10px}
+.gd-n{width:28px;height:28px;border-radius:50%;background:#ffb347;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.gd-e{font-size:clamp(26px,4vmin,36px);line-height:1}
+.gd-t{font-weight:900;font-size:clamp(18px,2.8vmin,24px)}
+.gd-x{flex:1}
+.gd-x p{margin:0 0 6px;font-size:clamp(14px,2.1vmin,17px);line-height:1.65;color:#4a4250}
+.gd-f{display:flex;justify-content:flex-end}
+.gd-btn{display:inline-block;border-radius:999px;padding:6px 16px;font-weight:900;font-size:clamp(13px,1.9vmin,16px);background:#f1ece6;color:#6b6270;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.gd-btn.go,.gd-btn.blue{background:#3b82f6;color:#fff}
+.gd-btn.ok{background:#ff9f2e;color:#fff}
+.gd-btn.hint{background:#fff3c4;color:#9a6a00}
+.gd-btn.spk{background:#ede6ff;color:#5b3fc4}
+.gd-btn.wbt{background:#e3f4fb;color:#1d6f93}
+.gd-btn.free{background:#dcf2cf;color:#2e7d32}
+.gd-btn.weak{background:#ff9f43;color:#fff}
+.gd-btn.rec{background:#2fa7d6;color:#fff}
+.gd-btn.rw{background:#ff8a3d;color:#fff}
+.gd-end{text-align:center;padding-bottom:16px}@media (max-width:760px){.gd-b{font-size:22px;padding:6px 12px}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -2134,7 +2161,7 @@ function home(){
       '<span class="sc-go">{始|はじ}める ▶</span></button>';};
   var greet=td===0?nmc()+'{今日|きょう}も いっしょに がんばろう！':td<20?nmc()+'いい{調子|ちょうし}！ その まま {続|つづ}けよう':'すごい！ '+nmc()+'{今日|きょう}は たくさん がんばったね';
   var ss=subjs(g);
-  render('<div class="pg pg-home">'+hd(LOGO,'','<div class="hd-r">'+userChip()+'<button class="icbtn" data-a="settings" aria-label="{設定|せってい}">⚙️</button></div>')+
+  render('<div class="pg pg-home">'+hd(LOGO,'','<div class="hd-r"><button class="gd-b" data-a="guide">📖<span> つかいかた</span></button>'+userChip()+'<button class="icbtn" data-a="settings" aria-label="{設定|せってい}">⚙️</button></div>')+
    '<div class="seg">'+GRADES.map(function(i){return '<button class="seg-b'+(g===i?' on':'')+'" data-a="grade" data-v="'+i+'"><span class="seg-e">'+GEMO[i]+'</span>'+i+'{年|ねん}</button>';}).join('')+'</div>'+
    '<div class="greet">'+greet+'</div>'+
    '<div class="h-grid n'+ss.length+'">'+ss.map(card).join('')+'</div>'+
@@ -2605,6 +2632,30 @@ ACT.bkFile=function(){bkFile();};
 ACT.bkCode=function(){bkCode();};
 ACT.bkPaste=function(){bkPaste();};
 ACT.autoRead=function(){S.autoRead=!S.autoRead;save();settings();};
+
+
+/* ========== つかいかた ========== */
+function gBtn(cls,t){return '<span class="gd-btn '+cls+'">'+t+'</span>';}
+var GUIDE=[
+ ['🏠','はじめかた',['{上|うえ}の「1{年|ねん}〜6{年|ねん}」から、じぶんの {学年|がくねん}を えらぼう。','つぎに {教科|きょうか}（{算数|さんすう}・{国語|こくご} など）→ {単元|たんげん}を えらぶと、{問題|もんだい}が 10{問|もん} {出|で}るよ。'],gBtn('go','{始|はじ}める ▶')],
+ ['🎲','ミックス',['{教科|きょうか}の {画面|がめん}の いちばん {上|うえ}に あるよ。','{習|なら}った {単元|たんげん}から、いろいろな {問題|もんだい}が まざって {出|で}るよ。ふくしゅうに ぴったり！'],gBtn('blue','スタート ▶')],
+ ['✍️','こたえかた',['{数|かず}の {問題|もんだい}は、すうじの ボタンを おして「{答|こた}える」を おそう。まちがえたら「⌫」で けせるよ。','えらぶ {問題|もんだい}は、{答|こた}えだと おもう カードを タップしよう。'],gBtn('ok','{答|こた}える')],
+ ['💡','ヒント',['わからない ときは「ヒント」を おそう。','1かいめ：{考|かんが}えかたが {出|で}るよ。','2かいめ：まちがいの {答|こた}えが 2つ きえるよ。','ヒントを つかって {正解|せいかい}すると、🌟は はんぶんに なるよ。つぎは ヒントなしで ちょうせん！'],gBtn('hint','💡 ヒント')],
+ ['🔊','よむ',['「よむ」を おすと、{問題|もんだい}を {声|こえ}で よんで くれるよ。','おうちの {人|ひと}に「せってい」で「{自動|じどう}で {読|よ}む」を オンに して もらうと、まいかい よんで くれるよ。'],gBtn('spk','🔊 よむ')],
+ ['✏️','かく（ホワイトボード）',['「かく」を おすと、ゆびで {字|じ}や {絵|え}が かけるよ。','{筆算|ひっさん}の {問題|もんだい}では、マスに {数字|すうじ}が ならんで いるよ。そのまま {計算|けいさん}してね。','かけたら「とじて {答|こた}える」を おそう。'],gBtn('wbt','✏️ かく')],
+ ['🎨','じゆうちょう',['ホームの「ホワイトボード」から ひらけるよ。','すきな {絵|え}や {字|じ}の れんしゅうに つかおう。いろは 3しょく。けしゴムも あるよ。'],gBtn('free','🎨 じゆうちょう')],
+ ['🙈','まだ {習|なら}ってない',['{学校|がっこう}で まだ {習|なら}っていない {問題|もんだい}は「まだ {習|なら}ってない」を おそう。1しゅうかん {出|で}なく なるよ。','{単元|たんげん}の「📝 {中身|なかみ}を {選|えら}ぶ」から、こまかい しゅるいごとに「お{休|やす}み」に できるよ。'],gBtn('gray','📝 {中身|なかみ}を {選|えら}ぶ')],
+ ['💪','{苦手|にがて} {問題|もんだい}',['まちがえた {問題|もんだい}は「{苦手|にがて} {問題|もんだい}」に たまるよ。','ホームから ちょうせんして、{正解|せいかい}すると へって いくよ。0に なったら すごい！'],gBtn('weak','💪 ちょうせん ▶')],
+ ['📊','がんばりの {記録|きろく}',['{単元|たんげん}ごとの {正解率|せいかいりつ}が グラフで みられるよ。','🌟は とくいな ところ、💪は これから のびる ところ。💪を れんしゅうして 🌟に しよう！'],gBtn('rec','📊 グラフで {見|み}る')],
+ ['💮','スタンプと バッジ',['1{日|にち}に 10{問|もん} とくと、スタンプが 1つ もらえるよ。まいにち つづけると「れんぞく」が のびるよ。','たくさん とくと、バッジも もらえるよ。ぜんぶ あつめられるかな？'],gBtn('rw','🏆 ごほうび')],
+ ['👥','つかう {人|ひと}・せってい',['{名前|なまえ}の ところを おすと、つかう {人|ひと}を きりかえられるよ。きょうだいで べつべつに {記録|きろく}が のこるよ。','⚙️「せってい」は おうちの {人|ひと}と いっしょに つかおう（{記録|きろく}の バックアップも ここ）。'],gBtn('gray','⚙️ せってい')]];
+function guide(){view=guide;
+  render('<div class="pg pg-gd">'+hd('<button class="back" data-a="home">◀ もどる</button>','<span class="hd-ic">📖</span><span class="hd-tt">まなびひろばの つかいかた</span>','<span class="hd-sp"></span>')+
+    '<div class="r-msg">わからない ときは、いつでも ここを {見|み}てね！</div><div class="gd-grid">'+
+    GUIDE.map(function(c,i){return '<div class="gd-c"><div class="gd-h"><span class="gd-n">'+(i+1)+'</span><span class="gd-e">'+c[0]+'</span><span class="gd-t">'+c[1]+'</span></div>'+
+      '<div class="gd-x">'+c[2].map(function(l){return '<p>'+l+'</p>';}).join('')+'</div><div class="gd-f">'+c[3]+'</div></div>';}).join('')+
+    '</div><div class="gd-end"><button class="btn pri" data-a="home">わかった！ ホームへ ▶</button></div></div>');}
+ACT.guide=function(){guide();};
 </script>
 </body>
 </html>
