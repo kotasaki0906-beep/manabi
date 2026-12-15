@@ -805,7 +805,7 @@ function g4big(){
   if(cho)n=ri(1,9)*1e12+ri(0,9)*1e11;else n=ri(1,999)*1e8+pick([0,ri(1,9)*1000,ri(1,99)*100])*1e4;
   var sc=function(x){return Number.isInteger(x)&&x>0&&x<1e16?x:null;};
   if(t===0){var ds=[sc(n*10),sc(n/10),sc(n*100),sc(n/100),sc(n*1000)].filter(function(x){return x;}).map(jpnum);
-    return mc(sub('この数の読み方は？')+'<div class="q-word" style="font-size:36px;letter-spacing:1px">'+n+'</div>',jpnum(n),ds,{small:true});}
+    return mc(sub('この数の読み方は？')+'<div class="q-word nospk" style="font-size:36px;letter-spacing:1px">'+n+'</div>',jpnum(n),ds,{small:true});}
   if(t===1){ds=[sc(n*10),sc(n/10),sc(n*100),sc(n/100),sc(n*1000)].filter(function(x){return x;}).map(String);
     return mc(sub('数字で書くと？')+'<div class="q-word">'+jpnum(n)+'</div>',String(n),ds,{small:true});}
   if(t===2){var k=cho?10:pick([10,100,1000]);
@@ -1035,7 +1035,7 @@ function g3circle(){var t=TT(0,3),r=ri(2,15),HK='半'+KEI,CK='直'+KEI;
 function g3big(){var t=TT(0,3),n=ri(1,9999)*1000+(Math.random()<.5?ri(0,999):0);
   var sc=function(x){return Number.isInteger(x)&&x>0&&x<1e8?x:null;};
   var cand=[sc(n*10),sc(n/10),sc(n*100),sc(n/100),sc(n+10000),sc(n-10000),sc(n+100000)].filter(function(x){return x;});
-  if(t===0)return mc(sub('この 数の 読み方は？')+'<div class="q-word" style="font-size:36px;letter-spacing:1px">'+n+'</div>',jpnum(n),cand.map(jpnum),{small:true});
+  if(t===0)return mc(sub('この 数の 読み方は？')+'<div class="q-word nospk" style="font-size:36px;letter-spacing:1px">'+n+'</div>',jpnum(n),cand.map(jpnum),{small:true});
   if(t===1)return mc(sub('数字で 書くと？')+'<div class="q-word">'+jpnum(n)+'</div>',String(n),cand.map(String),{small:true});
   if(t===2){var k=pick([10,100]),m=ri(1,9999)*pick([1,10]);if(Math.random()<.4){m=m*10;return num(qm(m+' を 10で わった 数は？'),m/10);}return num(qm(m+' を '+k+'倍した 数は？'),m*k);}
   var a=ri(1,99),b=ri(1,9);return num(qm('1万を '+a+'こ、1000を '+b+'こ<br>あわせた 数は？'),a*10000+b*1000);}
@@ -1303,7 +1303,7 @@ var MAPSYM=[['〒','ゆうびん局'],['卍','寺'],['⛩','神社'],['♨','温
 var HOUI=[['東の 反対の {方位|ほうい}は？','西',['北','南','北東']],['北の 反対の {方位|ほうい}は？','南',['東','西','南東']],['北と 東の 間の {方位|ほうい}は？','北東',['南東','北西','南西']],
  ['南と 西の 間の {方位|ほうい}は？','南西',['北東','南東','北西']],['地図では ふつう、上が どの {方位|ほうい}？','北',['南','東','西']],['北西の 反対の {方位|ほうい}は？','南東',['北東','南西','西']]];
 function ss3map(){var t=TT(0,2);
-  if(t===0){var it=pick(MAPSYM);return mc(sub('この 地図記号は 何を あらわす？')+'<div class="q-word" style="font-size:80px">'+it[0]+'</div>',it[1],shuffle(MAPSYM.filter(function(x){return x!==it;})).map(function(x){return x[1];}));}
+  if(t===0){var it=pick(MAPSYM);return mc(sub('この 地図記号は 何を あらわす？')+'<div class="q-word nospk" style="font-size:80px">'+it[0]+'</div>',it[1],shuffle(MAPSYM.filter(function(x){return x!==it;})).map(function(x){return x[1];}));}
   if(t===1){it=pick(MAPSYM);return mc(qm('「'+it[1]+'」の 地図記号は どれ？'),it[0],shuffle(MAPSYM.filter(function(x){return x!==it;})).map(function(x){return x[0];}));}
   it=pick(HOUI);return mc(qm(it[0]),it[1],shuffle(it[2]));}
 var SS3SHOP=[['スーパーマーケットで、食べ物が どこで<br>とれたかを あらわす ものは？','{産地|さんち}',['ねだん','{賞味期限|しょうみきげん}','重さ']],
@@ -1857,7 +1857,7 @@ var HON={1:['いっぽん','いちほん','いっほん'],2:['にほん','にぼ
 var WAS=['ひとつ','ふたつ','みっつ','よっつ','いつつ','むっつ','ななつ','やっつ','ここのつ','とお'];
 function g1kazoe(){var t=TT(0,2),it,n;
   if(t===0){it=pick(G1KZ);return mc(sub('なにで かぞえる？')+'<div class="q-word">'+it[0]+' '+it[1]+'</div>','〜'+it[2],shuffle(CTR.filter(function(c){return c!==it[2];})).map(function(c){return '〜'+c;}));}
-  if(t===1){n=pick([1,2,3,4,5,6,7,9]);return mc(sub('えんぴつ ✏️ の かず。ただしい よみかたは？')+'<div class="q-word">'+n+'ほん</div>',HON[n][0],[HON[n][1],HON[n][2]]);}
+  if(t===1){n=pick([1,2,3,4,5,6,7,9]);return mc(sub('えんぴつ ✏️ の かず。ただしい よみかたは？')+'<div class="q-word nospk">'+n+'ほん</div>',HON[n][0],[HON[n][1],HON[n][2]]);}
   n=ri(1,10);var e=pick(['🍊','🍙','⭐','🎈','🍩']),h='';for(var i=0;i<n;i++)h+=e;
   return mc(sub('いくつ？ ことばで こたえよう')+'<div class="emo-row">'+h+'</div>',WAS[n-1],[WAS[n-2],WAS[n],WAS[(n+3)%10]]);}
 /* ---- 4年 算数 ---- */
@@ -2540,14 +2540,25 @@ function speakText(t){if(!TTS||!t)return;ttsStop();var ut=new SpeechSynthesisUtt
   var vs=TTS.getVoices().filter(function(v){return /^ja/i.test(v.lang);});if(vs.length)ut.voice=vs[0];TTS.speak(ut);}
 function qSpeech(){var c=document.querySelector('.qcard');if(!c)return '';var n=c.cloneNode(true);
   var rm=function(sel){[].forEach.call(n.querySelectorAll(sel),function(x){x.parentNode.removeChild(x);});};
-  rm('.hintbox');rm('svg');rm('rt');rm('table');rm('.emo-row.nb');
+  rm('.hintbox');rm('svg');rm('rt');rm('table');rm('.emo-row.nb');rm('.nospk');
+  var t0=n.textContent,bw=/[（(][\s　]*[）)]/.test(t0)?'かっこ':/□/.test(t0)?'しかく':'なに';
   [].forEach.call(n.querySelectorAll('.fr'),function(x){var s=x.children;if(s.length>1)x.textContent=' '+s[1].textContent+'ぶんの'+s[0].textContent+' ';});
-  [].forEach.call(n.querySelectorAll('.blank'),function(x){if(/^[\s　]*[？?][\s　]*$/.test(x.textContent))x.textContent=' なに ';});
+  [].forEach.call(n.querySelectorAll('.mx'),function(x){x.textContent=x.textContent+'と ';});
+  [].forEach.call(n.querySelectorAll('.blank'),function(x){if(/^[\s　]*[？?]?[\s　]*$/.test(x.textContent))x.textContent=' '+bw+' ';});
+  [].forEach.call(n.querySelectorAll('.box'),function(x){x.textContent=' '+bw+' ';});
   [].forEach.call(n.querySelectorAll('br,div'),function(x){x.insertAdjacentText('beforebegin','、');});
   var t=n.textContent;
-  t=t.replace(/[\uD83C-\uD83E][\uDC00-\uDFFF]|[☀-➿]|️|‍/g,' ')
+  t=t.replace(/[（(][\s　]*[）)]/g,' かっこ ')
+   .replace(/[？?]\s*[:：]/g,' なに たい ').replace(/[:：]\s*[？?]/g,' たい なに ')
    .replace(/＝\s*[？?]/g,' は いくつ？').replace(/[＋+]/g,' たす ').replace(/−/g,' ひく ').replace(/×/g,' かける ').replace(/÷/g,' わる ').replace(/＝/g,' は ')
-   .replace(/□/g,'しかく').replace(/○/g,'まる').replace(/(、\s*)+/g,'、').replace(/^[、\s]+/,'');
+   .replace(/□/g,'しかく').replace(/○/g,'まる').replace(/△/g,'さんかく')
+   .replace(/四(しゃ|捨)五入/g,'ししゃごにゅう').replace(/電じ石/g,'でんじしゃく').replace(/帯分数/g,'たいぶんすう').replace(/(仮|か)分数/g,'かぶんすう').replace(/真分数/g,'しんぶんすう').replace(/(^|[^月\d])1日/g,'$1いちにち')
+   .replace(/km²/g,'平方キロメートル').replace(/cm²/g,'平方センチメートル').replace(/m²/g,'平方メートル').replace(/cm³/g,'立方センチメートル').replace(/m³/g,'立方メートル')
+   .replace(/(\d|何)\s*ha(?![a-zA-Z])/g,'$1ヘクタール').replace(/(\d|何)\s*a(?![a-zA-Z])/g,'$1アール').replace(/(\d|何)\s*t(?![a-zA-Z])/g,'$1トン')
+   .replace(/(\d|何)\s*dL/g,'$1デシリットル').replace(/(\d|何)\s*mL/g,'$1ミリリットル').replace(/(\d|何)\s*L(?![a-zA-Z])/g,'$1リットル')
+   .replace(/(\d)\s*[:：]\s*(\d)/g,'$1 たい $2').replace(/[:：]/g,'、').replace(/[°℃]/g,'ど').replace(/[%％]/g,'パーセント').replace(/[〜～]/g,'から')
+   .replace(/[\uD83C-\uD83E][\uDC00-\uDFFF]|[←-⇿⌀-⏿■-◿☀-➿⬀-⯿]|️|‍/g,' ')
+   .replace(/(、\s*)+/g,'、').replace(/^[、\s]+/,'');
   return t;}
 function speakQ(){if(Q&&Q.cur&&canSpeak(Q.cur))speakText(qSpeech());}
 
