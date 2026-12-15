@@ -1237,7 +1237,7 @@ var YOJI=[['一石二鳥','一つの ことで 二つの 得を する'],['十�
 function g6yoji(){var it=pick(YOJI);
   if(TP(.5)){var cs=Array.from(it[0]),p=ri(0,3),pool=[];
     YOJI.forEach(function(y){if(y!==it)Array.from(y[0]).forEach(function(c){if(cs.indexOf(c)<0&&pool.indexOf(c)<0)pool.push(c);});});
-    return mc(sub('□に 入る 漢字は？')+'<div class="q-word">'+cs.map(function(c,i){return i===p?'<span class="box"></span>':c;}).join('')+'</div><div class="q-hint">いみ：'+it[1]+'</div>',cs[p],shuffle(pool),{exp:it[0]});}
+    return mc(sub('□に 入る 漢字は？')+'<div class="q-word nospk">'+cs.map(function(c,i){return i===p?'<span class="box"></span>':c;}).join('')+'</div><div class="q-hint">いみ：'+it[1]+'</div>',cs[p],shuffle(pool),{exp:it[0]});}
   return mc(sub('いみは どれ？')+'<div class="q-word">'+it[0]+'</div>',it[1],shuffle(YOJI.filter(function(y){return y!==it;})).map(function(y){return y[1];}),{small:true});}
 var JTYPE=['にた いみの 漢字の 組み合わせ','反対の いみの 漢字の 組み合わせ','上の 漢字が 下の 漢字を くわしく する','下の 漢字が「〜を」「〜に」に あたる','上の 漢字が 下の 漢字を 打ち消す'];
 var JUKU=[['森林','岩石','道路','温暖','救助','増加','身体','永久'],['上下','左右','強弱','勝敗','売買','前後','明暗','高低'],['青空','白線','新年','海水','国旗','深海','強風','親友'],
@@ -1939,7 +1939,7 @@ var BUSHU=[['にんべん','人','休体作住係使位信便働健借'],['さ�
  ['うかんむり','家や 屋根','字安守宿定室家客実宮害完官察'],['てへん','手の 動き','指持投打拾折'],['ひへん','日や 時間','明時晴曜暗昨'],['しんにょう','道や 進む こと','道近遠週通運送速進返遊追達連選辺'],
  ['くにがまえ','かこむ こと','国図園回固'],['れんが（れっか）','火','点照熱然無']];
 function g4bushu(){var t=TT(0,2),b=pick(BUSHU),ot=shuffle(BUSHU.filter(function(x){return x!==b;}));
-  if(t===0){var ch=pick(Array.from(b[2]));return mc(sub('この 漢字の 部首は？')+'<div class="q-word">'+ch+'</div>',b[0],ot.map(function(x){return x[0];}),{exp:'「'+ch+'」の 部首は '+b[0]});}
+  if(t===0){var ch=pick(Array.from(b[2]));return mc(sub('この 漢字の 部首は？')+'<div class="q-word nospk">'+ch+'</div>',b[0],ot.map(function(x){return x[0];}),{exp:'「'+ch+'」の 部首は '+b[0]});}
   if(t===1)return mc(qm('「'+b[0]+'」の 漢字は どれ？'),pick(Array.from(b[2])),ot.map(function(x){return pick(Array.from(x[2]));}));
   return mc(qm('「'+b[0]+'」の 漢字は、何に<br>関係する ものが 多い？'),b[1],ot.map(function(x){return x[1];}),{exp:'れい：'+Array.from(b[2]).slice(0,4).join('・')});}
 var SHUGO=[['小さな／犬が／元気に／走る。',1,3,[[0,1],[2,3]]],['白い／花が／きれいに／さいた。',1,3,[[0,1],[2,3]]],['弟が／公園で／ボールを／投げた。',0,3,[[1,3],[2,3]]],
@@ -2536,8 +2536,25 @@ if(typeof window!=='undefined')window.addEventListener('resize',function(){if(WB
 var TTS=(typeof window!=='undefined'&&window.speechSynthesis&&typeof SpeechSynthesisUtterance!=='undefined')?window.speechSynthesis:null;
 function canSpeak(q){if(!TTS||!q)return false;var u=unitById(Q.g,q.u);return !!u&&!u.items&&u.id!=='g3romaji';}
 function ttsStop(){try{if(TTS)TTS.cancel();}catch(e){}}
-function speakText(t){if(!TTS||!t)return;ttsStop();var ut=new SpeechSynthesisUtterance(t);ut.lang='ja-JP';ut.rate=0.9;
-  var vs=TTS.getVoices().filter(function(v){return /^ja/i.test(v.lang);});if(vs.length)ut.voice=vs[0];TTS.speak(ut);}
+var TTSV=null;
+function ttsVoice(){if(TTSV)return TTSV;var vs=TTS.getVoices().filter(function(v){return /^ja/i.test(v.lang);});if(!vs.length)return null;
+  var sc=function(v){var n=v.name||'',s=0;if(/Premium|プレミアム/i.test(n))s+=60;if(/Enhanced|拡張|高品質|Neural|Natural|Online/i.test(n))s+=50;if(/Google/i.test(n))s+=30;if(/Kyoko|O-ren|Nanami|Haruka|Otoya/i.test(n))s+=10;if(v.localService===false)s+=5;if(/Compact|コンパクト/i.test(n))s-=40;return s;};
+  vs.sort(function(a,b){return sc(b)-sc(a);});TTSV=vs[0];return TTSV;}
+if(TTS&&TTS.addEventListener)TTS.addEventListener('voiceschanged',function(){TTSV=null;});
+function speakText(t){if(!TTS||!t)return;ttsStop();var ut=new SpeechSynthesisUtterance(t);ut.lang='ja-JP';ut.rate=0.95;
+  var v=ttsVoice();if(v)ut.voice=v;TTS.speak(ut);}
+/* 読み上げで まちがえやすい ことばの 読み（fugashi で全問題を点検して作成） */
+var RDFIX=[
+ [/四(しゃ|捨)五入/g,'ししゃごにゅう'],[/がい数/g,'がいすう'],[/(一|十|百|千|万)の位/g,'$1のくらい'],
+ [/帯分数/g,'たいぶんすう'],[/(仮|か)分数/g,'かぶんすう'],[/真分数/g,'しんぶんすう'],[/百分率/g,'ひゃくぶんりつ'],
+ [/何分(?!の)/g,'なんぷん'],[/(^|[^月\d])1日/g,'$1いちにち'],[/曜日/g,'ようび'],
+ [/直けい/g,'ちょっけい'],[/半けい/g,'はんけい'],[/一直線/g,'いっちょくせん'],[/球を/g,'きゅうを'],[/箱/g,'はこ'],
+ [/電じ石/g,'でんじしゃく'],[/赤色/g,'あかいろ'],[/青色/g,'あおいろ'],[/せんたく物/g,'せんたくもの'],[/の実/g,'のみ'],
+ [/表と裏/g,'おもてと うら'],[/米(の|が|を|は)/g,'こめ$1'],
+ [/小ばん/g,'こばん'],[/三文/g,'さんもん'],[/七転び/g,'ななころび'],
+ [/十人十色/g,'じゅうにんといろ'],[/一期一会/g,'いちごいちえ'],[/一石二鳥/g,'いっせきにちょう'],
+ [/熊野筆/g,'くまのふで'],[/十七条/g,'じゅうしちじょう'],[/鉄ぽう/g,'てっぽう'],[/元（モンゴル）/g,'げん（モンゴル）'],[/東大寺/g,'とうだいじ']
+];
 function qSpeech(){var c=document.querySelector('.qcard');if(!c)return '';var n=c.cloneNode(true);
   var rm=function(sel){[].forEach.call(n.querySelectorAll(sel),function(x){x.parentNode.removeChild(x);});};
   rm('.hintbox');rm('svg');rm('rt');rm('table');rm('.emo-row.nb');rm('.nospk');
@@ -2548,17 +2565,18 @@ function qSpeech(){var c=document.querySelector('.qcard');if(!c)return '';var n=
   [].forEach.call(n.querySelectorAll('.box'),function(x){x.textContent=' '+bw+' ';});
   [].forEach.call(n.querySelectorAll('br,div'),function(x){x.insertAdjacentText('beforebegin','、');});
   var t=n.textContent;
+  RDFIX.forEach(function(r){t=t.replace(r[0],r[1]);});
   t=t.replace(/[（(][\s　]*[）)]/g,' かっこ ')
    .replace(/[？?]\s*[:：]/g,' なに たい ').replace(/[:：]\s*[？?]/g,' たい なに ')
    .replace(/＝\s*[？?]/g,' は いくつ？').replace(/[＋+]/g,' たす ').replace(/−/g,' ひく ').replace(/×/g,' かける ').replace(/÷/g,' わる ').replace(/＝/g,' は ')
    .replace(/□/g,'しかく').replace(/○/g,'まる').replace(/△/g,'さんかく')
-   .replace(/四(しゃ|捨)五入/g,'ししゃごにゅう').replace(/電じ石/g,'でんじしゃく').replace(/帯分数/g,'たいぶんすう').replace(/(仮|か)分数/g,'かぶんすう').replace(/真分数/g,'しんぶんすう').replace(/(^|[^月\d])1日/g,'$1いちにち')
    .replace(/km²/g,'平方キロメートル').replace(/cm²/g,'平方センチメートル').replace(/m²/g,'平方メートル').replace(/cm³/g,'立方センチメートル').replace(/m³/g,'立方メートル')
    .replace(/(\d|何)\s*ha(?![a-zA-Z])/g,'$1ヘクタール').replace(/(\d|何)\s*a(?![a-zA-Z])/g,'$1アール').replace(/(\d|何)\s*t(?![a-zA-Z])/g,'$1トン')
    .replace(/(\d|何)\s*dL/g,'$1デシリットル').replace(/(\d|何)\s*mL/g,'$1ミリリットル').replace(/(\d|何)\s*L(?![a-zA-Z])/g,'$1リットル')
    .replace(/(\d)\s*[:：]\s*(\d)/g,'$1 たい $2').replace(/[:：]/g,'、').replace(/[°℃]/g,'ど').replace(/[%％]/g,'パーセント').replace(/[〜～]/g,'から')
    .replace(/[\uD83C-\uD83E][\uDC00-\uDFFF]|[←-⇿⌀-⏿■-◿☀-➿⬀-⯿]|️|‍/g,' ')
-   .replace(/(、\s*)+/g,'、').replace(/^[、\s]+/,'');
+   .replace(/[\s 　]+/g,' ').replace(/ *、[ 、]*/g,'、').replace(/([？。！?!])、/g,'$1').replace(/^[、\s]+/,'').replace(/[、\s]+$/,'')
+   .replace(/([\s\S]) +(?=([\s\S]))/g,function(m,a,b){return (/[0-9A-Za-z.]/.test(a)&&/[0-9A-Za-z]/.test(b))?a+' ':a;});
   return t;}
 function speakQ(){if(Q&&Q.cur&&canSpeak(Q.cur))speakText(qSpeech());}
 
