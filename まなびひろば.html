@@ -683,6 +683,15 @@ body{background-color:#fff7e8;background-image:radial-gradient(rgba(214,170,100,
 @media (orientation:portrait),(max-width:900px){.pg-home .h-row{flex-direction:column}.h-g.g2{padding-left:0;border-left:none}.pg-home .mini .mini-go{display:flex}}
 @media (max-width:700px){.pg-home .h-g .mini{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 6px}.pg-home .h-g .mini-go{display:none!important}.pg-home .h-g .mini-b{align-items:center;max-width:100%}}
 @media (orientation:portrait),(max-width:900px){.pg-home .h-g.g1 .mini .mini-go{display:none}}
+.ty-top{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.ty-opts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.ty-op{border:none;border-radius:999px;padding:8px 16px;font-weight:900;font-size:clamp(14px,2vmin,17px);background:#f1ece6;color:#8a8090;box-shadow:0 3px 0 rgba(0,0,0,.08);cursor:pointer;font-family:inherit}
+.ty-op.on{background:#efe6ff;color:#6b3fd4}
+.ty-op:active{transform:translateY(3px)}
+.ty-off{font-size:13px;color:#e5484d;font-weight:bold}
+.ty-hr{display:flex;align-items:center;gap:8px}
+.ty-mu{border:none;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.06);font-size:20px;cursor:pointer;padding:0}
+.ty-mu:active{transform:translateY(3px)}
 </style>
 </head>
 <body>
@@ -2836,23 +2845,23 @@ var TYW={
 var TY_SEC=60,TY=null;
 var TYRANK=[[0,'🥚','たまご'],[40,'🐣','ひよこ'],[80,'🐇','うさぎ'],[120,'🐆','チーター'],[160,'🦅','ハヤブサ'],[200,'🚀','ロケット']];
 function tyRank(n){var r=TYRANK[0];TYRANK.forEach(function(x){if(n>=x[0])r=x;});return r;}
-function tyData(){if(!S.typing)S.typing={best:{},plays:0,pref:{}};if(!S.typing.pref)S.typing.pref={};if(!S.typing.best)S.typing.best={};return S.typing;}
+function tyData(){if(!S.typing)S.typing={best:{},plays:0,pref:{}};if(S.typing.bgm===undefined)S.typing.bgm=true;if(S.typing.key===undefined)S.typing.key=true;if(!S.typing.pref)S.typing.pref={};if(!S.typing.best)S.typing.best={};return S.typing;}
 var TYKEYS=['qwertyuiop-','asdfghjkl','zxcvbnm,.'];
 var TYFG={q:1,a:1,z:1,w:2,s:2,x:2,e:3,d:3,c:3,r:4,f:4,v:4,t:4,g:4,b:4,y:5,h:5,n:5,u:5,j:5,m:5,i:6,k:6,',':6,o:7,l:7,'.':7,p:8,'-':8};
 var TYFN=['','ひだりの こゆび','ひだりの くすりゆび','ひだりの なかゆび','ひだりの ひとさしゆび','みぎの ひとさしゆび','みぎの なかゆび','みぎの くすりゆび','みぎの こゆび'];
 
 function tyMenu(){view=tyMenu;tyStop();var d=tyData();
   render('<div class="pg pg-ty">'+hd('<button class="back" data-a="home">◀ もどる</button>','<span class="hd-ic">⌨️</span><span class="hd-tt">タイピング</span>',userChip())+
-   '<div class="r-msg">コースを えらんでね。'+TY_SEC+'びょうで いくつ キーを うてるかな？</div>'+
+   '<div class="ty-top"><div class="r-msg">コースを えらんでね。'+TY_SEC+'びょうで いくつ キーを うてるかな？</div>'+tyOpts()+'</div>'+
    '<div class="ty-cs">'+['e','n','h'].map(function(k){var c=TYW[k],b=d.best[k]||0,r=tyRank(b);
      return '<button class="ty-c ty-'+k+'" data-a="tyGo" data-v="'+k+'"><span class="ty-ci">'+c.ic+'</span><span class="ty-cn">'+c.n+'</span><span class="ty-cd">'+c.d+'</span>'+
        '<span class="ty-ex">'+J(c.w[2])+'</span><span class="ty-cb">'+(b?'さいこう <b>'+b+'</b> キー '+r[1]:'まだ あそんで いないよ')+'</span><span class="ty-go">スタート ▶</span></button>';}).join('')+'</div>'+
    '<div class="ty-note">💡 キーボードが ある ときは「えいすう」（にほんごにゅうりょく オフ）に してね。キーボードが ない ときは、がめんの キーを タッチして あそべるよ。<br>ローマ{字|じ}は「si・shi」「tu・tsu」の どちらで うっても OK！</div></div>');}
 
-function tyStart(k){var d=tyData();
+function tyStart(k){tyStop();var d=tyData();
   TY={k:k,list:shuffle(TYW[k].w.slice()),wi:0,us:null,i:0,buf:'',ok:0,miss:0,words:0,combo:0,maxc:0,t0:0,left:TY_SEC,on:true,started:false,tm:null,ime:false,missKeys:{}};
   view=tyMenu;
-  render('<div class="pg pg-typ" id="ty-play">'+hd('<button class="back" data-a="tyQuit">✕ やめる</button>','<span class="hd-ic">'+TYW[k].ic+'</span><span class="hd-tt">'+TYW[k].n+'</span>','<span class="ty-sc" id="ty-sc">0 キー</span>')+
+  render('<div class="pg pg-typ" id="ty-play">'+hd('<button class="back" data-a="tyQuit">✕ やめる</button>','<span class="hd-ic">'+TYW[k].ic+'</span><span class="hd-tt">'+TYW[k].n+'</span>','<span class="ty-hr"><button class="ty-mu" id="ty-mu" data-a="tyBgm" aria-label="BGM">'+(d.bgm?'🎵':'🔇')+'</button><span class="ty-sc" id="ty-sc">0 キー</span></span>')+
    '<div class="ty-bar"><span id="ty-bar"></span><b id="ty-sec">'+TY_SEC+'</b></div>'+
    '<div class="ty-card"><div class="ty-msg" id="ty-msg">どれかの キーを おすと スタート！</div><div class="ty-w" id="ty-w"></div><div class="ty-k" id="ty-k"></div><div class="ty-r" id="ty-r"></div><div class="ty-f" id="ty-f"></div></div>'+
    '<div class="ty-kb" id="ty-kb">'+TYKEYS.map(function(row,ri){return '<div class="ty-row r'+ri+'">'+row.split('').map(function(c){
@@ -2876,10 +2885,34 @@ function tyDraw(){if(!TY)return;var g=document.getElementById('ty-w');if(!g)retu
   var f=TYFG[nextKey];document.getElementById('ty-f').innerHTML=f?'つぎは <b class="f'+f+'">'+(nextKey===','?'、（,）':nextKey==='.'?'。（.）':nextKey==='-'?'ー（-）':nextKey.toUpperCase())+'</b>　'+TYFN[f]:'';
   [].forEach.call(document.querySelectorAll('.ty-key'),function(b){b.classList.toggle('nx',b.getAttribute('data-k')===nextKey);});
   document.getElementById('ty-sc').textContent=TY.ok+' キー';}
-function tyBeep(ok){if(!S.sound||!AC)return;try{if(ok===2){tone(1319,0,.12,'sine',.12);tone(1760,.07,.16,'sine',.12);}else if(ok)tone(880,0,.04,'sine',.05);else tone(200,0,.12,'square',.06);}catch(e){}}
+/* 音：キーの おと・BGM（ファイルを使わず その場で つくる） */
+var TYNZ=null;
+function tyNoise(){if(TYNZ||!AC)return TYNZ;var n=Math.floor(AC.sampleRate*.05),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;TYNZ=b;return b;}
+function tyHit(t,freq,q,vol,dur){var s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=tyNoise();f.type='bandpass';f.frequency.value=freq;f.Q.value=q;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0005,t+dur);s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t);s.stop(t+dur+.01);}
+function tyNote(t,midi,dur,type,vol){var o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(midi-69)/12);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.02);}
+function tyKeyOn(){var d=tyData();return S.sound&&AC&&d.key;}
+function tyBeep(ok){if(!tyKeyOn())return;try{var t=AC.currentTime;
+  if(ok===2){tyHit(t,3200,1.2,.22,.03);tone(1319,.02,.12,'sine',.1);tone(1760,.09,.18,'sine',.1);}
+  else if(ok){tyHit(t,3200+Math.random()*600,1.2,.22,.03);tyHit(t,900,1,.08,.025);}
+  else tone(200,0,.12,'square',.06);}catch(e){}}
+var TYMEL=[72,0,76,79,76,0,72,74, 72,0,69,72,76,0,74,72, 69,0,72,77,76,74,72,0, 74,0,71,74,79,77,74,71,
+  76,0,79,84,83,0,79,76, 81,0,79,76,72,0,76,79, 77,76,74,72,74,0,77,81, 79,0,74,71,74,76,77,79];
+var TYBAS=[48,45,41,43,48,45,41,43];
+function tyBgmStart(){if(!S.sound||!AC||!tyData().bgm||!TY||TY.bgm)return;TY.bgm={next:AC.currentTime+.06,step:0};
+  TY.bgm.tm=setInterval(tyBgmTick,25);}
+function tyBgmTick(){var b=TY&&TY.bgm;if(!b||!AC)return;var bpm=TY.left<=10?156:132,sd=60/bpm/2;
+  while(b.next<AC.currentTime+.12){var s=b.step%64,bar=Math.floor(s/8),t=b.next;
+    try{var m=TYMEL[s];if(m)tyNote(t,m,sd*.9,'triangle',.07);
+      var r=TYBAS[bar]+(s%2?12:0);tyNote(t,r,sd*.8,'square',.025);
+      if(s%2)tyHit(t,8000,.8,.03,.03);if(s%8===0)tyHit(t,150,1,.12,.08);}catch(e){}
+    b.step++;b.next+=sd;}}
+function tyBgmStop(){if(TY&&TY.bgm){clearInterval(TY.bgm.tm);TY.bgm=null;}}
+function tyFanfare(){if(!S.sound||!AC)return;try{var t=AC.currentTime+.05;[[72,0],[76,.12],[79,.24],[84,.36]].forEach(function(x){tyNote(t+x[1],x[0],x[1]===.36?.6:.14,'triangle',.12);});}catch(e){}}
 function tyFlash(cls){var c=document.querySelector('.ty-card');if(!c)return;c.classList.remove('miss','good');void c.offsetWidth;c.classList.add(cls);}
 function tyInput(k){if(!TY||!TY.on)return;
-  if(!TY.started){TY.started=true;TY.t0=Date.now();var m=document.getElementById('ty-msg');if(m)m.textContent='';TY.tm=setInterval(tyTick,100);}
+  if(!TY.started){TY.started=true;TY.t0=Date.now();var m=document.getElementById('ty-msg');if(m)m.textContent='';TY.tm=setInterval(tyTick,100);tyBgmStart();}
   if(!TY.done)TY.done=[];
   var c=tyCands(TY.us,TY.i),nb=TY.buf+k;
   if(c.some(function(x){return x.indexOf(nb)===0;})){TY.buf=nb;TY.ok++;TY.combo++;if(TY.combo>TY.maxc)TY.maxc=TY.combo;
@@ -2897,13 +2930,13 @@ function tyTick(){if(!TY||!document.getElementById('ty-play')){tyStop();return;}
   var b=document.getElementById('ty-bar'),s=document.getElementById('ty-sec');if(b)b.style.width=(left/TY_SEC*100)+'%';if(s)s.textContent=Math.ceil(left);
   if(b)b.classList.toggle('low',left<=10);
   if(left<=0)tyEnd();}
-function tyStop(){if(TY){TY.on=false;if(TY.tm)clearInterval(TY.tm);TY.tm=null;}}
+function tyStop(){if(TY){TY.on=false;if(TY.tm)clearInterval(TY.tm);TY.tm=null;tyBgmStop();}}
 function tyEnd(){tyStop();var d=tyData(),k=TY.k,old=d.best[k]||0,n=TY.ok,nb=n>old;
   if(nb)d.best[k]=n;d.plays=(d.plays||0)+1;save();
   var acc=TY.ok+TY.miss?Math.round(TY.ok/(TY.ok+TY.miss)*100):0,r=tyRank(n),nx=null;
   TYRANK.forEach(function(x){if(!nx&&x[0]>n)nx=x;});
   var mk=Object.keys(TY.missKeys).filter(function(x){return x;}).sort(function(a,b){return TY.missKeys[b]-TY.missKeys[a];}).slice(0,3);
-  if(nb)sfx(true);
+  tyFanfare();if(nb)setTimeout(function(){sfx(true);},900);
   render('<div class="pg pg-ty">'+hd('<button class="back" data-a="tyMenu">◀ コース</button>','<span class="hd-ic">⌨️</span><span class="hd-tt">けっか</span>',userChip())+
    '<div class="ty-res"><div class="ty-big"><span class="ty-rk">'+r[1]+'</span><span class="ty-num">'+n+'<small> キー</small></span><span class="ty-rn">'+r[2]+' レベル</span>'+
    (nb?'<span class="ty-new">🎉 じこベスト こうしん！</span>':old?'<span class="ty-old">さいこう '+old+' キー</span>':'')+'</div>'+
@@ -2918,6 +2951,9 @@ ACT.tyMenu=function(){tyMenu();};
 ACT.tyGo=function(v){tyStart(v);};
 ACT.tyTap=function(v){tyInput(v);};
 ACT.tyQuit=function(){tyStop();tyMenu();};
+function tyOpts(){var d=tyData();return '<div class="ty-opts"><button class="ty-op'+(d.bgm?' on':'')+'" data-a="tyOpt" data-v="bgm">'+(d.bgm?'🎵':'🔇')+' BGM '+(d.bgm?'オン':'オフ')+'</button><button class="ty-op'+(d.key?' on':'')+'" data-a="tyOpt" data-v="key">'+(d.key?'⌨️':'🔇')+' キーの おと '+(d.key?'オン':'オフ')+'</button>'+(S.sound?'':'<span class="ty-off">（せっていで おとが オフに なっているよ）</span>')+'</div>';}
+ACT.tyOpt=function(v){var d=tyData();d[v]=!d[v];save();tyMenu();};
+ACT.tyBgm=function(){var d=tyData();d.bgm=!d.bgm;save();var b=document.getElementById('ty-mu');if(b)b.textContent=d.bgm?'🎵':'🔇';if(d.bgm){if(TY&&TY.started&&TY.on)tyBgmStart();}else tyBgmStop();};
 if(typeof document!=='undefined')document.addEventListener('keydown',function(e){
   if(!TY||!TY.on||!document.getElementById('ty-play'))return;
   if(e.ctrlKey||e.metaKey||e.altKey)return;
