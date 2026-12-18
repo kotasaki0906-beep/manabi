@@ -7,6 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#ffb84d">
 <title>まなびひろば</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="まなびひろば">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
@@ -593,6 +597,72 @@ body{background-color:#fff7e8;background-image:radial-gradient(rgba(214,170,100,
 .gd-btn.rec{background:#2fa7d6;color:#fff}
 .gd-btn.rw{background:#ff8a3d;color:#fff}
 .gd-end{text-align:center;padding-bottom:16px}@media (max-width:760px){.gd-b{font-size:22px;padding:6px 12px}}
+
+/* ===== タイピング ===== */
+.ty-b{color:#7a4fd6}
+.pg-ty .hd-c,.pg-typ .hd-c{font-size:clamp(18px,3vmin,30px)}
+.ty-cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vmin,22px);flex:1;min-height:0}
+.ty-c{border:none;border-radius:26px;background:#fff;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.2vmin,12px);padding:clamp(14px,2.6vmin,26px);cursor:pointer;color:var(--ink);font-family:inherit;min-width:0}
+.ty-c:active{transform:translateY(4px)}
+.ty-ci{font-size:clamp(44px,9vmin,84px);line-height:1}
+.ty-cn{font-size:clamp(22px,4vmin,36px);font-weight:900}
+.ty-cd{font-size:clamp(14px,2.2vmin,18px);color:var(--sub);font-weight:bold}
+.ty-ex{font-size:clamp(15px,2.4vmin,20px);background:#f6f1ea;border-radius:12px;padding:6px 12px;max-width:100%;text-align:center}
+.ty-cb{font-size:clamp(14px,2.1vmin,17px);color:#6b6270}
+.ty-cb b{font-size:1.3em;color:#7a4fd6}
+.ty-go{margin-top:4px;border-radius:999px;color:#fff;font-weight:900;font-size:clamp(16px,2.6vmin,22px);padding:8px 22px}
+.ty-e .ty-go{background:#4caf50;box-shadow:0 3px 0 #3a8a3d}.ty-n .ty-go{background:#3b82f6;box-shadow:0 3px 0 #2563c9}.ty-h .ty-go{background:#8b5cf6;box-shadow:0 3px 0 #6b3fd4}
+.ty-e{background:linear-gradient(160deg,#fff 55%,#eef9e6)}.ty-n{background:linear-gradient(160deg,#fff 55%,#e6f0ff)}.ty-h{background:linear-gradient(160deg,#fff 55%,#efe8ff)}
+.ty-note{background:#fff;border-radius:18px;padding:12px 18px;font-size:clamp(13px,2vmin,16px);line-height:1.7;color:#5a5260;box-shadow:0 4px 0 rgba(0,0,0,.05)}
+@media (orientation:portrait),(max-width:700px){.ty-cs{grid-template-columns:1fr}.ty-c{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;text-align:left;padding:14px 18px;column-gap:14px}.ty-ci{font-size:clamp(40px,7vmin,60px)}.ty-ex{display:none}.ty-go{margin:0 0 0 auto}}
+/* プレイ */
+.pg-typ{gap:clamp(8px,1.6vmin,16px)}
+.ty-sc{background:#fff;border-radius:999px;padding:8px 18px;font-weight:900;font-size:clamp(16px,2.6vmin,22px);box-shadow:0 4px 0 rgba(0,0,0,.06);white-space:nowrap;color:#7a4fd6}
+.ty-bar{position:relative;height:clamp(14px,2.2vmin,20px);background:#ece4d8;border-radius:999px;overflow:visible}
+.ty-bar span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#4caf50,#8bd36a);border-radius:999px;transition:width .1s linear}
+.ty-bar span.low{background:linear-gradient(90deg,#ff6b6b,#ffa94d)}
+.ty-bar b{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:clamp(11px,1.7vmin,14px);color:#5a5260}
+.ty-card{flex:1;min-height:0;background:#fff;border-radius:28px;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1.2vmin,12px);padding:clamp(10px,2vmin,24px);text-align:center}
+.ty-card.miss{animation:tyMiss .25s}.ty-card.good{animation:tyGood .3s}
+@keyframes tyMiss{0%,100%{transform:none;background:#fff}30%{transform:translateX(-6px);background:#fff0f0}60%{transform:translateX(6px)}}
+@keyframes tyGood{0%{background:#f0fff2}100%{background:#fff}}
+.ty-msg{font-weight:900;font-size:clamp(16px,2.6vmin,22px);color:#ff8a3d;min-height:1.2em}
+.ty-ime{color:#e5484d}
+.ty-w{font-size:clamp(28px,6.5vmin,64px);font-weight:900;line-height:1.3}
+.ty-k{font-size:clamp(18px,3.2vmin,30px);color:#8a8090;letter-spacing:.06em}
+.ty-k .dn{color:#c9c2cc}.ty-k .cu{color:#7a4fd6;text-decoration:underline 3px;text-underline-offset:6px}
+.ty-r{font-family:"Consolas","Menlo",monospace;font-size:clamp(22px,4.6vmin,44px);font-weight:bold;letter-spacing:.08em;color:#b9b2bd;word-break:break-all}
+.ty-r .dn{color:#7a4fd6}.ty-r .nx{color:#fff;background:#ff8a3d;border-radius:8px;padding:0 .12em}
+.ty-f{font-size:clamp(13px,2.2vmin,18px);color:#6b6270;min-height:1.4em}
+.ty-f b{padding:1px 10px;border-radius:8px}
+.ty-kb{display:flex;flex-direction:column;align-items:center;gap:clamp(4px,.9vmin,8px);padding-bottom:4px}
+.ty-row{display:flex;gap:clamp(3px,.9vmin,8px)}.ty-row.r1{margin-left:2.4%}.ty-row.r2{margin-left:6%}
+.ty-key{width:min(64px,calc((100vw - 6vmin - 60px)/11.8));height:clamp(36px,6.4vmin,58px);border:none;border-radius:12px;font-weight:900;font-size:clamp(14px,2.6vmin,22px);color:#4a4250;box-shadow:0 3px 0 rgba(0,0,0,.12);cursor:pointer;font-family:inherit;padding:0;position:relative}
+.ty-key:active{transform:translateY(3px);box-shadow:none}
+.ty-key.home::after{content:"";position:absolute;left:35%;right:35%;bottom:6px;height:3px;border-radius:2px;background:#8a8090}
+.ty-key.nx{outline:4px solid #ff8a3d;outline-offset:1px;transform:scale(1.08);z-index:1}
+.f1{background:#ffd6dc}.f2{background:#ffe6c7}.f3{background:#fff4b8}.f4{background:#d7f5d2}.f5{background:#cdeefc}.f6{background:#dde4ff}.f7{background:#ead9ff}.f8{background:#ffd9f1}
+@media (max-height:620px) and (orientation:landscape){.ty-key{height:clamp(30px,6vmin,44px)}.ty-w{font-size:clamp(24px,5.6vmin,48px)}}
+/* けっか */
+.ty-res{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vmin,20px)}
+.ty-big{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border-radius:28px;box-shadow:var(--sh);padding:clamp(14px,2.6vmin,26px) clamp(30px,6vmin,60px)}
+.ty-rk{font-size:clamp(50px,10vmin,96px);line-height:1}
+.ty-num{font-size:clamp(40px,8vmin,80px);font-weight:900;color:#7a4fd6;line-height:1.1}.ty-num small{font-size:.4em;color:#8a8090}
+.ty-rn{font-weight:900;font-size:clamp(16px,2.6vmin,22px)}
+.ty-new{background:#ffecc7;color:#b76e00;border-radius:999px;padding:4px 14px;font-weight:900}
+.ty-old{color:#8a8090;font-weight:bold}
+.ty-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vmin,14px);width:min(100%,760px)}
+.ty-st div{background:#fff;border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;box-shadow:0 4px 0 rgba(0,0,0,.06)}
+.ty-st span{font-size:clamp(12px,1.9vmin,15px);color:#8a8090;font-weight:bold}.ty-st b{font-size:clamp(22px,4vmin,34px)}
+.ty-tip{text-align:center;font-size:clamp(15px,2.3vmin,19px);line-height:1.8}
+.ty-tip b{padding:0 6px;border-radius:6px}
+.ty-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.ty-btns .btn{font-size:clamp(17px,2.8vmin,24px)}
+@media (max-width:600px){.ty-st{grid-template-columns:1fr 1fr}}
+
+@media (max-width:560px){.ty-key{font-size:14px;border-radius:8px}.ty-sc{padding:6px 10px}.pg-typ .hd-tt{display:none}}
+@media (max-width:900px){.pg-home .logo-t{display:none}.pg-home .hd-r{gap:8px}}
+@media (max-width:800px){.pg-home .who-x{display:none}}
 </style>
 </head>
 <body>
@@ -2161,7 +2231,7 @@ function home(){
       '<span class="sc-go">{始|はじ}める ▶</span></button>';};
   var greet=td===0?nmc()+'{今日|きょう}も いっしょに がんばろう！':td<20?nmc()+'いい{調子|ちょうし}！ その まま {続|つづ}けよう':'すごい！ '+nmc()+'{今日|きょう}は たくさん がんばったね';
   var ss=subjs(g);
-  render('<div class="pg pg-home">'+hd(LOGO,'','<div class="hd-r"><button class="gd-b" data-a="guide">📖<span> つかいかた</span></button>'+userChip()+'<button class="icbtn" data-a="settings" aria-label="{設定|せってい}">⚙️</button></div>')+
+  render('<div class="pg pg-home">'+hd(LOGO,'','<div class="hd-r"><button class="gd-b ty-b" data-a="typing">⌨️<span> タイピング</span></button><button class="gd-b" data-a="guide">📖<span> つかいかた</span></button>'+userChip()+'<button class="icbtn" data-a="settings" aria-label="{設定|せってい}">⚙️</button></div>')+
    '<div class="seg">'+GRADES.map(function(i){return '<button class="seg-b'+(g===i?' on':'')+'" data-a="grade" data-v="'+i+'"><span class="seg-e">'+GEMO[i]+'</span>'+i+'{年|ねん}</button>';}).join('')+'</div>'+
    '<div class="greet">'+greet+'</div>'+
    '<div class="h-grid n'+ss.length+'">'+ss.map(card).join('')+'</div>'+
@@ -2711,6 +2781,134 @@ function guide(){view=guide;
       '<div class="gd-x">'+c[2].map(function(l){return '<p>'+l+'</p>';}).join('')+'</div><div class="gd-f">'+c[3]+'</div></div>';}).join('')+
     '</div><div class="gd-end"><button class="btn pri" data-a="home">わかった！ ホームへ ▶</button></div></div>');}
 ACT.guide=function(){guide();};
+
+
+/* ========== タイピング ========== */
+var RT={'あ':'a','い':'i','う':'u wu','え':'e','お':'o','か':'ka ca','き':'ki','く':'ku cu qu','け':'ke','こ':'ko co',
+ 'さ':'sa','し':'si shi ci','す':'su','せ':'se ce','そ':'so','た':'ta','ち':'ti chi','つ':'tu tsu','て':'te','と':'to',
+ 'な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no','は':'ha','ひ':'hi','ふ':'hu fu','へ':'he','ほ':'ho',
+ 'ま':'ma','み':'mi','む':'mu','め':'me','も':'mo','や':'ya','ゆ':'yu','よ':'yo','ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro',
+ 'わ':'wa','を':'wo','が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go','ざ':'za','じ':'zi ji','ず':'zu','ぜ':'ze','ぞ':'zo',
+ 'だ':'da','ぢ':'di','づ':'du','で':'de','ど':'do','ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo','ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po',
+ 'ぁ':'la xa','ぃ':'li xi','ぅ':'lu xu','ぇ':'le xe','ぉ':'lo xo','ゃ':'lya xya','ゅ':'lyu xyu','ょ':'lyo xyo','ゎ':'lwa xwa',
+ 'ー':'-','、':',','。':'.','ゔ':'vu',
+ 'ふぁ':'fa','ふぃ':'fi','ふぇ':'fe','ふぉ':'fo','てぃ':'thi','でぃ':'dhi','うぃ':'wi','うぇ':'we','しぇ':'sye she','じぇ':'zye je jye','ちぇ':'tye che cye','ゔぁ':'va'};
+(function(){var Y={'ゃ':'a','ゅ':'u','ょ':'o'},C={'き':['ky'],'ぎ':['gy'],'し':['sy','sh'],'じ':['zy','j','jy'],'ち':['ty','ch','cy'],'ぢ':['dy'],'に':['ny'],'ひ':['hy'],'び':['by'],'ぴ':['py'],'み':['my'],'り':['ry']};
+  Object.keys(C).forEach(function(c){Object.keys(Y).forEach(function(y){RT[c+y]=C[c].map(function(p){return p+Y[y];}).join(' ');});});})();
+var SMALL='ゃゅょぁぃぅぇぉゎ';
+function tyHira(s){return s.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);});}
+function tyUnits(kana){var s=tyHira(kana),u=[];for(var i=0;i<s.length;i++){var c=s[i];if(c===' '||c==='　')continue;
+  if(i+1<s.length&&SMALL.indexOf(s[i+1])>=0&&RT[c+s[i+1]]){u.push(c+s[i+1]);i++;}else u.push(c);}return u;}
+function tyBase(u){if(u.length===2){var a=RT[u].split(' '),f=(RT[u[0]]||'').split(' '),g=(RT[u[1]]||'').split(' ');
+    f.forEach(function(x){g.forEach(function(y){if(x&&y)a.push(x+y);});});return a;}
+  return RT[u]?RT[u].split(' '):[u];}
+function tyCands(us,i){var u=us[i];
+  if(u==='ん'){var a=['nn',"n'",'xn'],nx=i+1<us.length?tyCands(us,i+1):null;
+    if(nx&&!nx.some(function(x){return /^[aiueoyn']/.test(x);}))a.unshift('n');return a;}
+  if(u==='っ'){var b=['ltu','xtu','ltsu','xtsu'];if(i+1<us.length&&us[i+1]!=='っ'){var seen={};
+      tyCands(us,i+1).forEach(function(x){var c=x[0];if(/[bcdfghjklmpqrstvwxyz]/.test(c)&&!seen[c]){seen[c]=1;b.unshift(c);}});}return b;}
+  return tyBase(u);}
+/* ことば（{漢字|よみ} は 学年に あわせて 表示。打つのは よみ） */
+var TYW={
+ e:{n:'やさしい',ic:'🐣',d:'みじかい ことば',w:['いぬ','ねこ','うみ','{山|やま}','そら','{花|はな}','{雨|あめ}','くも','つき','ほし','かさ','いす','もも','かき','すいか','みかん','りんご','ゴリラ','パンダ','とけい','めがね','うさぎ','たまご','かめ','くま','さる','きりん','ライオン','ぞう','コアラ','いるか','くじら','あひる','かえる','たぬき','きつね','ふね','くるま','{本|ほん}','はさみ','のり','おにぎり','バナナ','トマト','いちご','すずめ','からす','たいこ','ふえ','{雪|ゆき}']},
+ n:{n:'ふつう',ic:'🐥',d:'ちいさい「っ・ゃ」も',w:['{学校|がっこう}','きょうしつ','{先生|せんせい}','{友|とも}だち','{電車|でんしゃ}','じてんしゃ','ひこうき','しんかんせん','きゅうしょく','うんどうかい','{遠足|えんそく}','としょかん','たいいく','{音楽|おんがく}','{算数|さんすう}','{国語|こくご}','{理科|りか}','しゃかい','ちきゅう','うちゅう','きょうりゅう','ちょうちょ','かぶとむし','くわがた','ひまわり','あさがお','ゆきだるま','クリスマス','おしょうがつ','ケーキ','チョコレート','ハンバーグ','ラーメン','カレーライス','サッカー','ドッジボール','ピアノ','ランドセル','ノート','プール','おまつり','はなび','きっぷ','ラッパ','しゅくだい','じゃんけん','てがみ','おかあさん','おとうさん','おばあちゃん']},
+ h:{n:'むずかしい',ic:'🦅',d:'みじかい 文',w:['{今日|きょう}は いい {天気|てんき}です。','{朝|あさ}ごはんを たべました。','{友|とも}だちと こうえんで あそぶ。','しゅくだいを はやく おわらせよう。','としょかんで {本|ほん}を かりた。','{夏|なつ}やすみに うみへ いきたい。','ねこが ひなたで ねている。','あしたは {遠足|えんそく}だ。','{雨|あめ}が ふってきたので かさを さした。','きゅうしょくの カレーが おいしい。','{電車|でんしゃ}に のって おでかけしよう。','ゆっくり おふろに はいろう。','たんじょうびに ケーキを たべた。','{毎日|まいにち} れんしゅうすれば じょうずになる。','{星|ほし}が きらきら ひかっている。','うんどうかいで いっとうしょうを とった。','ピアノの はっぴょうかいが ある。','{山|やま}の うえから けしきを みた。','{春|はる}になると さくらが さく。','はやね はやおき あさごはん。','みんなで なかよく あそぼう。','おかあさん、ありがとう。','ふゆは こたつで みかんを たべる。','いぬと いっしょに さんぽに いく。']}};
+var TY_SEC=60,TY=null;
+var TYRANK=[[0,'🥚','たまご'],[40,'🐣','ひよこ'],[80,'🐇','うさぎ'],[120,'🐆','チーター'],[160,'🦅','ハヤブサ'],[200,'🚀','ロケット']];
+function tyRank(n){var r=TYRANK[0];TYRANK.forEach(function(x){if(n>=x[0])r=x;});return r;}
+function tyData(){if(!S.typing)S.typing={best:{},plays:0,pref:{}};if(!S.typing.pref)S.typing.pref={};if(!S.typing.best)S.typing.best={};return S.typing;}
+var TYKEYS=['qwertyuiop-','asdfghjkl','zxcvbnm,.'];
+var TYFG={q:1,a:1,z:1,w:2,s:2,x:2,e:3,d:3,c:3,r:4,f:4,v:4,t:4,g:4,b:4,y:5,h:5,n:5,u:5,j:5,m:5,i:6,k:6,',':6,o:7,l:7,'.':7,p:8,'-':8};
+var TYFN=['','ひだりの こゆび','ひだりの くすりゆび','ひだりの なかゆび','ひだりの ひとさしゆび','みぎの ひとさしゆび','みぎの なかゆび','みぎの くすりゆび','みぎの こゆび'];
+
+function tyMenu(){view=tyMenu;tyStop();var d=tyData();
+  render('<div class="pg pg-ty">'+hd('<button class="back" data-a="home">◀ もどる</button>','<span class="hd-ic">⌨️</span><span class="hd-tt">タイピング</span>',userChip())+
+   '<div class="r-msg">コースを えらんでね。'+TY_SEC+'びょうで いくつ キーを うてるかな？</div>'+
+   '<div class="ty-cs">'+['e','n','h'].map(function(k){var c=TYW[k],b=d.best[k]||0,r=tyRank(b);
+     return '<button class="ty-c ty-'+k+'" data-a="tyGo" data-v="'+k+'"><span class="ty-ci">'+c.ic+'</span><span class="ty-cn">'+c.n+'</span><span class="ty-cd">'+c.d+'</span>'+
+       '<span class="ty-ex">'+J(c.w[2])+'</span><span class="ty-cb">'+(b?'さいこう <b>'+b+'</b> キー '+r[1]:'まだ あそんで いないよ')+'</span><span class="ty-go">スタート ▶</span></button>';}).join('')+'</div>'+
+   '<div class="ty-note">💡 キーボードが ある ときは「えいすう」（にほんごにゅうりょく オフ）に してね。キーボードが ない ときは、がめんの キーを タッチして あそべるよ。<br>ローマ{字|じ}は「si・shi」「tu・tsu」の どちらで うっても OK！</div></div>');}
+
+function tyStart(k){var d=tyData();
+  TY={k:k,list:shuffle(TYW[k].w.slice()),wi:0,us:null,i:0,buf:'',ok:0,miss:0,words:0,combo:0,maxc:0,t0:0,left:TY_SEC,on:true,started:false,tm:null,ime:false,missKeys:{}};
+  view=tyMenu;
+  render('<div class="pg pg-typ" id="ty-play">'+hd('<button class="back" data-a="tyQuit">✕ やめる</button>','<span class="hd-ic">'+TYW[k].ic+'</span><span class="hd-tt">'+TYW[k].n+'</span>','<span class="ty-sc" id="ty-sc">0 キー</span>')+
+   '<div class="ty-bar"><span id="ty-bar"></span><b id="ty-sec">'+TY_SEC+'</b></div>'+
+   '<div class="ty-card"><div class="ty-msg" id="ty-msg">どれかの キーを おすと スタート！</div><div class="ty-w" id="ty-w"></div><div class="ty-k" id="ty-k"></div><div class="ty-r" id="ty-r"></div><div class="ty-f" id="ty-f"></div></div>'+
+   '<div class="ty-kb" id="ty-kb">'+TYKEYS.map(function(row,ri){return '<div class="ty-row r'+ri+'">'+row.split('').map(function(c){
+     return '<button class="ty-key f'+TYFG[c]+(c==='f'||c==='j'?' home':'')+'" data-a="tyTap" data-v="'+c+'" data-k="'+c+'">'+c.toUpperCase()+'</button>';}).join('')+'</div>';}).join('')+'</div></div>');
+  tyNext();}
+function tyNext(){var w=TY.list[TY.wi%TY.list.length];TY.wi++;TY.cur=w;TY.us=tyUnits(w.replace(/\{([^|}]*)\|([^}]*)\}/g,'$2'));TY.i=0;TY.buf='';TY.done=[];tyDraw();}
+function tyPick(i){var c=tyCands(TY.us,i),u=TY.us[i],p=tyData().pref;
+  if(i===TY.i&&TY.buf){for(var j=0;j<c.length;j++)if(c[j].indexOf(TY.buf)===0)return c[j];}
+  if(u==='っ'&&c[0].length===1){var nx=tyPick(i+1);return nx[0];}
+  if(p[u]){for(var m=0;m<c.length;m++)if(c[m]===p[u])return c[m];}
+  return c[0];}
+function tyDraw(){if(!TY)return;var g=document.getElementById('ty-w');if(!g)return;
+  g.innerHTML=J(TY.cur);
+  var kh='',rh='',nextKey='';
+  for(var i=0;i<TY.us.length;i++){var u=TY.us[i],r=tyPick(i),cls=i<TY.i?'dn':i===TY.i?'cu':'';
+    kh+='<span class="'+cls+'">'+u+'</span>';
+    if(i<TY.i)rh+='<span class="dn">'+TY.done[i]+'</span>';
+    else if(i===TY.i){rh+='<span class="dn">'+TY.buf+'</span><span class="nx">'+r.charAt(TY.buf.length)+'</span><span>'+r.slice(TY.buf.length+1)+'</span>';nextKey=r.charAt(TY.buf.length);}
+    else rh+='<span>'+r+'</span>';}
+  document.getElementById('ty-k').innerHTML=kh;document.getElementById('ty-r').innerHTML=rh;
+  var f=TYFG[nextKey];document.getElementById('ty-f').innerHTML=f?'つぎは <b class="f'+f+'">'+(nextKey===','?'、（,）':nextKey==='.'?'。（.）':nextKey==='-'?'ー（-）':nextKey.toUpperCase())+'</b>　'+TYFN[f]:'';
+  [].forEach.call(document.querySelectorAll('.ty-key'),function(b){b.classList.toggle('nx',b.getAttribute('data-k')===nextKey);});
+  document.getElementById('ty-sc').textContent=TY.ok+' キー';}
+function tyBeep(ok){if(!S.sound||!AC)return;try{if(ok===2){tone(1319,0,.12,'sine',.12);tone(1760,.07,.16,'sine',.12);}else if(ok)tone(880,0,.04,'sine',.05);else tone(200,0,.12,'square',.06);}catch(e){}}
+function tyFlash(cls){var c=document.querySelector('.ty-card');if(!c)return;c.classList.remove('miss','good');void c.offsetWidth;c.classList.add(cls);}
+function tyInput(k){if(!TY||!TY.on)return;
+  if(!TY.started){TY.started=true;TY.t0=Date.now();var m=document.getElementById('ty-msg');if(m)m.textContent='';TY.tm=setInterval(tyTick,100);}
+  if(!TY.done)TY.done=[];
+  var c=tyCands(TY.us,TY.i),nb=TY.buf+k;
+  if(c.some(function(x){return x.indexOf(nb)===0;})){TY.buf=nb;TY.ok++;TY.combo++;if(TY.combo>TY.maxc)TY.maxc=TY.combo;
+    var full=c.indexOf(nb)>=0,longer=c.some(function(x){return x!==nb&&x.indexOf(nb)===0;});
+    if(full&&!longer)tyCommit(nb);else tyBeep(1);
+    if(TY.on)tyDraw();return;}
+  if(TY.buf&&c.indexOf(TY.buf)>=0){tyCommit(TY.buf,true);if(TY.on)tyInput(k);return;}
+  TY.miss++;TY.combo=0;var nk=tyPick(TY.i).charAt(TY.buf.length);TY.missKeys[nk]=(TY.missKeys[nk]||0)+1;tyBeep(0);tyFlash('miss');}
+function tyCommit(r,quiet){var u=TY.us[TY.i];TY.done=TY.done||[];TY.done[TY.i]=r;
+  if(u!=='っ'&&u!=='ん'&&tyBase(u).indexOf(r)>=0)tyData().pref[u]=r;
+  TY.i++;TY.buf='';
+  if(TY.i>=TY.us.length){TY.words++;TY.done=[];tyBeep(2);tyFlash('good');tyNext();}else if(!quiet)tyBeep(1);}
+function tyTick(){if(!TY||!document.getElementById('ty-play')){tyStop();return;}
+  var left=Math.max(0,TY_SEC-(Date.now()-TY.t0)/1000);TY.left=left;
+  var b=document.getElementById('ty-bar'),s=document.getElementById('ty-sec');if(b)b.style.width=(left/TY_SEC*100)+'%';if(s)s.textContent=Math.ceil(left);
+  if(b)b.classList.toggle('low',left<=10);
+  if(left<=0)tyEnd();}
+function tyStop(){if(TY){TY.on=false;if(TY.tm)clearInterval(TY.tm);TY.tm=null;}}
+function tyEnd(){tyStop();var d=tyData(),k=TY.k,old=d.best[k]||0,n=TY.ok,nb=n>old;
+  if(nb)d.best[k]=n;d.plays=(d.plays||0)+1;save();
+  var acc=TY.ok+TY.miss?Math.round(TY.ok/(TY.ok+TY.miss)*100):0,r=tyRank(n),nx=null;
+  TYRANK.forEach(function(x){if(!nx&&x[0]>n)nx=x;});
+  var mk=Object.keys(TY.missKeys).filter(function(x){return x;}).sort(function(a,b){return TY.missKeys[b]-TY.missKeys[a];}).slice(0,3);
+  if(nb)sfx(true);
+  render('<div class="pg pg-ty">'+hd('<button class="back" data-a="tyMenu">◀ コース</button>','<span class="hd-ic">⌨️</span><span class="hd-tt">けっか</span>',userChip())+
+   '<div class="ty-res"><div class="ty-big"><span class="ty-rk">'+r[1]+'</span><span class="ty-num">'+n+'<small> キー</small></span><span class="ty-rn">'+r[2]+' レベル</span>'+
+   (nb?'<span class="ty-new">🎉 じこベスト こうしん！</span>':old?'<span class="ty-old">さいこう '+old+' キー</span>':'')+'</div>'+
+   '<div class="ty-st"><div><span>うてた ことば</span><b>'+TY.words+'</b></div><div><span>せいかく さ</span><b>'+acc+'%</b></div><div><span>れんぞく せいかい</span><b>'+TY.maxc+'</b></div><div><span>ミス</span><b>'+TY.miss+'</b></div></div>'+
+   '<div class="ty-tip">'+(nx?'あと <b>'+(nx[0]-n)+'</b> キーで '+nx[1]+' '+nx[2]+' レベル！':'すごい！ さいこうの レベルだよ！')+
+   (mk.length?'<br>まちがえやすい キー：'+mk.map(function(x){return '<b class="f'+(TYFG[x]||0)+'">'+x.toUpperCase()+'</b>';}).join(' '):'')+'</div>'+
+   '<div class="ty-btns"><button class="btn pri" data-a="tyGo" data-v="'+k+'">もう いちど ▶</button><button class="btn" data-a="tyMenu">コースを えらぶ</button><button class="btn" data-a="home">ホームへ</button></div></div></div>');}
+ACT.typing=function(){tyMenu();};
+ACT.tyMenu=function(){tyMenu();};
+ACT.tyGo=function(v){tyStart(v);};
+ACT.tyTap=function(v){tyInput(v);};
+ACT.tyQuit=function(){tyStop();tyMenu();};
+if(typeof document!=='undefined')document.addEventListener('keydown',function(e){
+  if(!TY||!TY.on||!document.getElementById('ty-play'))return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.isComposing||e.key==='Process'||e.keyCode===229){var m=document.getElementById('ty-msg');if(m)m.innerHTML='<span class="ty-ime">にほんごにゅうりょくが オンに なっているよ。「えいすう」に きりかえてね</span>';e.preventDefault();return;}
+  if(e.key==='Escape'){tyStop();tyMenu();return;}
+  var k=e.key;if(!k||k.length!==1)return;k=k.toLowerCase();
+  if(!/[a-z\-,.']/.test(k))return;e.preventDefault();initAudio();tyInput(k);});
+GUIDE.push(['⌨️','タイピング',['{上|うえ}の「⌨️ タイピング」から あそべるよ。'+TY_SEC+'びょうで いくつ キーを うてるか ちょうせん！','キーボードの ないときは、がめんの キーを タッチしてね。つぎに おす キーが ひかるよ。'],gBtn('blue','⌨️ タイピング')]);
+
+
+/* ========== オフライン対応（Service Worker） ========== */
+if(typeof navigator!=='undefined'&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 </script>
 </body>
 </html>
