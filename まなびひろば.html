@@ -661,8 +661,28 @@ body{background-color:#fff7e8;background-image:radial-gradient(rgba(214,170,100,
 @media (max-width:600px){.ty-st{grid-template-columns:1fr 1fr}}
 
 @media (max-width:560px){.ty-key{font-size:14px;border-radius:8px}.ty-sc{padding:6px 10px}.pg-typ .hd-tt{display:none}}
-@media (max-width:900px){.pg-home .logo-t{display:none}.pg-home .hd-r{gap:8px}}
-@media (max-width:800px){.pg-home .who-x{display:none}}
+
+
+
+/* ===== 横幅を ひろげる・ホーム下段（がんばり｜あそび） ===== */
+.pg{max-width:1440px}
+.pg-home .h-row{display:flex;gap:clamp(12px,2vmin,22px);align-items:stretch}
+.h-g{display:grid;gap:clamp(10px,1.6vmin,18px);min-width:0}
+.h-g.g1{flex:3 1 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.h-g.g2{flex:2 1 0;grid-template-columns:repeat(2,minmax(0,1fr));padding-left:clamp(12px,2vmin,22px);border-left:3px dashed rgba(200,150,80,.3)}
+.pg-home .mini{min-width:0}
+.pg-home .mini .mini-go{padding:8px 12px;font-size:0;flex:none}.pg-home .mini .mini-go::after{content:"▶";font-size:16px}
+.pg-home .mini-l,.pg-home .mini-v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini.ty{cursor:pointer;background:linear-gradient(135deg,#fff 40%,#f1eaff)}
+.mini.ty .mini-ic{background:#e6dbff}
+.mini.ty .mini-go{background:#8b5cf6;box-shadow:0 3px 0 #6b3fd4}
+.mini.ty:active{transform:translateY(3px)}
+.pg-home .mini .mini-go{display:none}.pg-home .mini{gap:10px;padding-left:clamp(12px,1.6vmin,18px);padding-right:clamp(12px,1.6vmin,18px)}.pg-home .mini-ic{width:clamp(40px,5vmin,50px);height:clamp(40px,5vmin,50px);font-size:clamp(21px,2.6vmin,26px);flex:none}
+.logo-t{white-space:nowrap}
+@media (max-width:900px){.pg-home .who-x{display:none}}
+@media (orientation:portrait),(max-width:900px){.pg-home .h-row{flex-direction:column}.h-g.g2{padding-left:0;border-left:none}.pg-home .mini .mini-go{display:flex}}
+@media (max-width:700px){.pg-home .h-g .mini{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 6px}.pg-home .h-g .mini-go{display:none!important}.pg-home .h-g .mini-b{align-items:center;max-width:100%}}
+@media (orientation:portrait),(max-width:900px){.pg-home .h-g.g1 .mini .mini-go{display:none}}
 </style>
 </head>
 <body>
@@ -2231,15 +2251,15 @@ function home(){
       '<span class="sc-go">{始|はじ}める ▶</span></button>';};
   var greet=td===0?nmc()+'{今日|きょう}も いっしょに がんばろう！':td<20?nmc()+'いい{調子|ちょうし}！ その まま {続|つづ}けよう':'すごい！ '+nmc()+'{今日|きょう}は たくさん がんばったね';
   var ss=subjs(g);
-  render('<div class="pg pg-home">'+hd(LOGO,'','<div class="hd-r"><button class="gd-b ty-b" data-a="typing">⌨️<span> タイピング</span></button><button class="gd-b" data-a="guide">📖<span> つかいかた</span></button>'+userChip()+'<button class="icbtn" data-a="settings" aria-label="{設定|せってい}">⚙️</button></div>')+
+  render('<div class="pg pg-home">'+hd(LOGO,'','<div class="hd-r"><button class="gd-b" data-a="guide">📖<span> つかいかた</span></button>'+userChip()+'<button class="icbtn" data-a="settings" aria-label="{設定|せってい}">⚙️</button></div>')+
    '<div class="seg">'+GRADES.map(function(i){return '<button class="seg-b'+(g===i?' on':'')+'" data-a="grade" data-v="'+i+'"><span class="seg-e">'+GEMO[i]+'</span>'+i+'{年|ねん}</button>';}).join('')+'</div>'+
    '<div class="greet">'+greet+'</div>'+
    '<div class="h-grid n'+ss.length+'">'+ss.map(card).join('')+'</div>'+
-   '<div class="h-row">'+rwMini()+
+   '<div class="h-row"><div class="h-g g1">'+rwMini()+
    (w?'<button class="mini weak" data-a="start" data-v="weak"><span class="mini-ic">💪</span><span class="mini-b"><span class="mini-l">{苦手|にがて} {問題|もんだい}</span><span class="mini-v">'+w+'<small> {問|もん}</small></span></span><span class="mini-go">ちょうせん ▶</span></button>'
      :'<div class="mini none"><span class="mini-ic">✨</span><span class="mini-b"><span class="mini-l">{苦手|にがて} {問題|もんだい}</span><span class="mini-v sm">いまは ないよ</span></span></div>')+
-   '<button class="mini rec" data-a="rec"><span class="mini-ic">📊</span><span class="mini-b"><span class="mini-l">がんばりの {記録|きろく}</span><span class="mini-v sm">グラフで {見|み}る</span></span><span class="mini-go">▶</span></button>'+
-   '<button class="mini free" data-a="wbFree"><span class="mini-ic">🎨</span><span class="mini-b"><span class="mini-l">ホワイトボード</span><span class="mini-v sm">じゆうちょう</span></span><span class="mini-go">▶</span></button>'+
+   '<button class="mini rec" data-a="rec"><span class="mini-ic">📊</span><span class="mini-b"><span class="mini-l">がんばりの {記録|きろく}</span><span class="mini-v sm">グラフで {見|み}る</span></span><span class="mini-go">▶</span></button></div><div class="h-g g2">'+
+   '<button class="mini free" data-a="wbFree"><span class="mini-ic">🎨</span><span class="mini-b"><span class="mini-l">ホワイトボード</span><span class="mini-v sm">じゆうちょう</span></span><span class="mini-go">▶</span></button>'+tyMini()+'</div>'+
    '</div></div>');
 }
 function rwMini(){var n=dayTotal(today()),ok=n>=STAMP_N;return '<button class="mini rw" data-a="rwd"><span class="mini-ic">'+(ok?'💮':'📅')+'</span><span class="mini-b"><span class="mini-l">{今日|きょう}の スタンプ</span><span class="mini-v">'+(ok?'ゲット<small> '+n+'{問|もん}</small>':n+'<small> / '+STAMP_N+'{問|もん}</small>')+'</span></span><span class="mini-go">▶</span></button>';}
@@ -2891,6 +2911,8 @@ function tyEnd(){tyStop();var d=tyData(),k=TY.k,old=d.best[k]||0,n=TY.ok,nb=n>ol
    '<div class="ty-tip">'+(nx?'あと <b>'+(nx[0]-n)+'</b> キーで '+nx[1]+' '+nx[2]+' レベル！':'すごい！ さいこうの レベルだよ！')+
    (mk.length?'<br>まちがえやすい キー：'+mk.map(function(x){return '<b class="f'+(TYFG[x]||0)+'">'+x.toUpperCase()+'</b>';}).join(' '):'')+'</div>'+
    '<div class="ty-btns"><button class="btn pri" data-a="tyGo" data-v="'+k+'">もう いちど ▶</button><button class="btn" data-a="tyMenu">コースを えらぶ</button><button class="btn" data-a="home">ホームへ</button></div></div></div>');}
+function tyMini(){var b=0,bs=(S.typing&&S.typing.best)||{};Object.keys(bs).forEach(function(k){if(bs[k]>b)b=bs[k];});
+  return '<button class="mini ty" data-a="typing"><span class="mini-ic">⌨️</span><span class="mini-b"><span class="mini-l">タイピング</span><span class="mini-v sm">'+(b?'さいこう '+b+'<small> キー</small>':'あそんでみよう')+'</span></span><span class="mini-go">▶</span></button>';}
 ACT.typing=function(){tyMenu();};
 ACT.tyMenu=function(){tyMenu();};
 ACT.tyGo=function(v){tyStart(v);};
@@ -2903,7 +2925,7 @@ if(typeof document!=='undefined')document.addEventListener('keydown',function(e)
   if(e.key==='Escape'){tyStop();tyMenu();return;}
   var k=e.key;if(!k||k.length!==1)return;k=k.toLowerCase();
   if(!/[a-z\-,.']/.test(k))return;e.preventDefault();initAudio();tyInput(k);});
-GUIDE.push(['⌨️','タイピング',['{上|うえ}の「⌨️ タイピング」から あそべるよ。'+TY_SEC+'びょうで いくつ キーを うてるか ちょうせん！','キーボードの ないときは、がめんの キーを タッチしてね。つぎに おす キーが ひかるよ。'],gBtn('blue','⌨️ タイピング')]);
+GUIDE.push(['⌨️','タイピング',['ホームの {下|した}の「⌨️ タイピング」から あそべるよ。'+TY_SEC+'びょうで いくつ キーを うてるか ちょうせん！','キーボードの ないときは、がめんの キーを タッチしてね。つぎに おす キーが ひかるよ。'],gBtn('blue','⌨️ タイピング')]);
 
 
 /* ========== オフライン対応（Service Worker） ========== */
